@@ -10,6 +10,27 @@ export function dividendMarket(region) {
   return 'cross-market';
 }
 
+const dividendStrategies = [
+  { label: '综合红利 / 高股息', description: '含中证红利、上证红利及从宽基指数中选股的红利指数' },
+  { label: '红利低波', description: '兼顾股息和股价波动', pattern: /低波|红利.*LV\b/i },
+  { label: '红利质量', description: '兼顾分红和企业质量', pattern: /红利质量|质量红利/ },
+  { label: '红利成长', description: '侧重分红的增长', pattern: /红利(?:增长|成长)/ },
+  { label: '红利价值', description: '兼顾分红和估值', pattern: /(?:红利|上红)价值/ },
+  { label: '央企 / 国企 / 民企红利', description: '按企业所有制划定选股范围', pattern: /央企|国企|民企|上[央国民]红利/ },
+  { label: '行业红利', description: '在能源、金融等单一行业内选股', pattern: /^(?:沪)?(?:能源|材料|工业|可选|消费|医药|金融|信息|通信|公用|地产)红/ },
+  { label: '其他红利策略', description: '含红利潜力、预期高股息、ESG 与组合策略', pattern: /潜力|红利回报|上红回报|预期高股息|高息策略|ESG|美股半导体/ },
+];
+
+export function groupDividendStrategies(indices) {
+  const groups = dividendStrategies.map(({ label, description }) => ({ label, description, indices: [] }));
+  for (const index of indices) {
+    const name = index.name.normalize('NFKC');
+    const match = dividendStrategies.findIndex(({ pattern }) => pattern?.test(name));
+    groups[Math.max(match, 0)].indices.push(index);
+  }
+  return groups.filter((group) => group.indices.length > 0);
+}
+
 export function dividendStockCode(rawCode, region) {
   const code = rawCode.trim().toUpperCase();
   const hongKong = /^(\d+)\.HK$/.exec(code);

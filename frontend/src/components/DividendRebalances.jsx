@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import report from '../data/dividendRebalances.json';
-import { analyzeRebalances, DECEMBER_2026_READINGS, DIVIDEND_MARKETS, dividendMarket, dividendStockCode, dividendStockName } from './dividendRebalanceAnalysis';
+import {
+  analyzeRebalances, DECEMBER_2026_READINGS, DIVIDEND_MARKETS,
+  dividendMarket, dividendStockCode, dividendStockName, groupDividendStrategies,
+} from './dividendRebalanceAnalysis';
 import '../styles/dividendRebalances.css';
 
 const marketReports = DIVIDEND_MARKETS.map((market) => {
@@ -133,6 +136,7 @@ export default function DividendRebalances() {
   }));
   const market = markets.find((item) => item.id === marketId);
   const matchCount = markets.reduce((count, item) => count + item.matches.length, 0);
+  const strategies = groupDividendStrategies(market.matches);
 
   return (
     <section id="sec-dividend-rebalances" aria-labelledby="dividend-heading">
@@ -159,9 +163,26 @@ export default function DividendRebalances() {
             {matchCount ? `全部市场匹配 ${matchCount} 条，${market.label}匹配 ${market.matches.length} 条。` : '没有符合条件的指数或股票。'}
           </p>
         )}
-        <div className="dividend-index-list">
-          {market.matches.map((index) => <IndexRebalance key={index.code} index={index} />)}
-        </div>
+        {strategies.length > 0 && (
+          <section className="dividend-strategies" aria-labelledby="dividend-strategies-heading">
+            <div className="dividend-strategies-heading">
+              <h3 id="dividend-strategies-heading">按红利策略查看调仓</h3>
+              <p className="dividend-meta">按指数名称归类，每条指数只列一次。兼有多种特征时，优先归入低波、质量、成长或价值。</p>
+            </div>
+            <div key={`${marketId}-${query}`}>
+              {strategies.map(({ label, description, indices }) => (
+                <details key={label} className="dividend-strategy" open={Boolean(query)}>
+                  <summary>
+                    <strong>{label}</strong>
+                    <span className="dividend-strategy-description">{description}</span>
+                    <span className="dividend-strategy-count">{indices.length} 条</span>
+                  </summary>
+                  {indices.map((index) => <IndexRebalance key={index.code} index={index} />)}
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
         {!query && market.unavailable.length > 0 && (
           <details className="dividend-unavailable">
             <summary>本组待核对的目录记录（{market.unavailable.length} 条）</summary>
