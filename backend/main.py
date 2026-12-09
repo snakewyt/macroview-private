@@ -8,23 +8,29 @@
 
 import os
 import json
+import hmac
 import subprocess
 import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
-from typing import Optional, Dict, Any, Callable
+from typing import Optional, Dict, Any, Callable, Literal
 
 import requests
 import yfinance as yf
-from fastapi import FastAPI
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 try:
     from backend.signal_engine import calculate_risk_score
 except ImportError:
     from signal_engine import calculate_risk_score
+
+try:
+    from backend.liquidity_proxy import build_liquidity_proxy, build_tv_proxy
+except ImportError:
+    from liquidity_proxy import build_liquidity_proxy, build_tv_proxy
 
 app = FastAPI(title="宏观仪表盘 API", version="2.1.0")
 
@@ -719,6 +725,142 @@ def get_events(days: int = 30):
     return {"events": build_macro_calendar(datetime.now().date(), days=safe_days)}
 
 
+def _frame_points(frame, date_name: str, value_name: str) -> list:
+    points = []
+    if frame is None or getattr(frame, "empty", True):
+        return points
+    for _, row in frame.iterrows():
+        raw = row.get(value_name)
+        if raw is None or str(raw).strip() in ("", "nan", "None"):
+            continue
+        text = str(row.get(date_name) or "")
+        if "." in text and "-" not in text[:7]:
+            parts = text.split(".")
+            if len(parts) < 2:
+                continue
+            date = f"{int(float(parts[0])):04d}-{int(float(parts[1])):02d}"
+        else:
+            date = text[:10]
+        try:
+            value = float(str(raw).replace(",", ""))
+        except ValueError:
+            continue
+        points.append({"date": date, "value": value})
+    points.sort(key=lambda item: item["date"])
+    return points
+
+
+def _pboc_total_assets() -> list:
+    try:
+        import akshare as ak
+        return _frame_points(ak.macro_china_central_bank_balance(), "统计时间", "总资产")
+    except Exception as exc:
+        print(f"PBOC balance sheet error: {exc}")
+        return []
+
+
+def _cn10y_history() -> list:
+    try:
+        from akshare.bond.bond_em import bond_zh_us_yield_em
+        return _frame_points(bond_zh_us_yield_em(start_date="20160101"), "日期", "中国国债收益率10年")
+    except Exception as exc:
+        print(f"CN10Y error: {exc}")
+        return []
+
+
+def _shibor_1w() -> list:
+    try:
+        import akshare as ak
+        return _frame_points(ak.interest_rate_shibor_js(), "日期", "1W-定价")
+    except Exception as exc:
+        print(f"Shibor error: {exc}")
+        return []
+
+
+def _china_m2_level() -> list:
+    """国家统计局 M2 期末存量。"""
+    try:
+        from scripts.fetch_bull_liquidity import _nbs_points
+        return _nbs_points("月度数据", "金融 > 货币供应量", "货币和准货币(M2)供应量__期末值")
+    except Exception as exc:
+        print(f"NBS M2 error: {exc}")
+        return []
+
+
+def _fred_csv(series_id: str) -> list:
+    """读取 FRED 公开 CSV 中可用的历史。"""
+    try:
+        resp = requests.get(
+            "https://fred.stlouisfed.org/graph/fredgraph.csv",
+            params={"id": series_id},
+            timeout=20,
+        )
+        resp.raise_for_status()
+    except Exception as exc:
+        print(f"FRED csv error for {series_id}: {exc}")
+        return []
+    points = []
+    for line in resp.text.strip().splitlines()[1:]:
+        date, _, raw = line.partition(",")
+        raw = raw.strip()
+        if not date or not raw or raw == ".":
+            continue
+        try:
+            points.append({"date": date[:10], "value": float(raw)})
+        except ValueError:
+            continue
+    return [point for point in points if point["date"] >= "2012-01-01"]
+
+
+_LIQUIDITY_INPUT_LOCK = threading.Lock()
+
+
+def _load_liquidity_inputs():
+    fred = {
+        "walcl": "WALCL", "jpn": "JPNASSETS", "ecb": "ECBASSETSW",
+        "dxy": "DTWEXBGS", "hy": "BAA10Y", "usdjpy": "DEXJPUS", "usdcny": "DEXCHUS", "eurusd": "DEXUSEU",
+    }
+    with ThreadPoolExecutor(max_workers=len(fred)) as pool:
+        jobs = {name: pool.submit(_fred_csv, series) for name, series in fred.items()}
+        # AKShare 取数沿用串行调用，FRED 与这批请求共用等待时间。
+        loaded = {"pboc": _pboc_total_assets(), "cn10y": _cn10y_history(), "shibor": _shibor_1w()}
+        dates = (load_bull_liquidity_report().get("release_dates") or {}).get("m2_yoy") or {}
+        loaded["m2"] = [
+            {**row, "available_date": dates.get(row["date"][:7])}
+            for row in _china_m2_level()
+        ]
+        loaded.update({name: job.result() for name, job in jobs.items()})
+    return loaded
+
+
+@app.get("/api/v1/liquidity-proxy")
+def get_liquidity_proxy(refresh: bool = False, period: Literal["day", "week", "month"] = "month"):
+    """用相同的公开数据源，分别计算全球与中国流动性的日、周、月线。"""
+    with _LIQUIDITY_INPUT_LOCK:
+        loaded = _cached("liquidity_proxy_inputs", CACHE_TTL_SECONDS, _load_liquidity_inputs, force_refresh=refresh)
+    core = load_public_snapshot().get("china_core") or {}
+    pmi = core.get("cn_pmi_official") or {}
+    cpi = core.get("cn_cpi_yy") or {}
+    report = build_tv_proxy(
+        loaded["walcl"], loaded["jpn"], loaded["pboc"], loaded["ecb"],
+        loaded["usdjpy"], loaded["usdcny"], loaded["eurusd"], loaded["m2"],
+        loaded["dxy"], loaded["hy"], loaded["cn10y"], loaded["shibor"],
+        pmi=pmi.get("value"), cpi=cpi.get("value"),
+        pmi_date=pmi.get("date"), cpi_date=cpi.get("date"), period=period,
+    )
+    missing = [
+        name for key, name in (
+            ("walcl", "美联储资产"), ("jpn", "日本央行资产"), ("ecb", "欧洲央行资产"),
+            ("pboc", "人民银行总资产"), ("m2", "中国 M2 存量"), ("dxy", "美元"),
+            ("hy", "信用利差"), ("cn10y", "中国10年国债"), ("shibor", "Shibor"),
+            ("usdjpy", "美元日元"), ("usdcny", "美元人民币"), ("eurusd", "欧元美元"),
+        ) if not loaded.get(key)
+    ]
+    if missing:
+        report["narrative"] = "这次没取到：" + "、".join(missing) + "。"
+    return report
+
+
 @app.get("/api/v1/vix-history")
 def get_vix_history(days: int = 30, refresh: bool = False):
     """VIX 历史数据（有 FRED Key 走 FRED，否则走 CBOE 公开 CSV）。"""
@@ -781,8 +923,20 @@ def _run_bull_liquidity_script() -> None:
 
 
 @app.post("/api/v1/bull-liquidity/refresh")
-def trigger_bull_liquidity_refresh():
+def trigger_bull_liquidity_refresh(
+    request: Request,
+    x_refresh_token: Optional[str] = Header(default=None),
+):
     """后台异步运行 fetch_bull_liquidity.py 生成最新条件与历史回测曲线。"""
+    if os.getenv("VERCEL"):
+        raise HTTPException(status_code=501, detail="Serverless 环境不支持后台刷新，请使用受保护的 GitHub Actions 手动工作流")
+    client_host = request.client.host if request.client else ""
+    local_hosts = {"127.0.0.1", "::1", "localhost", "testclient"}
+    configured_token = os.getenv("BULL_LIQUIDITY_REFRESH_TOKEN", "")
+    if client_host not in local_hosts and (
+        not configured_token or not x_refresh_token or not hmac.compare_digest(x_refresh_token, configured_token)
+    ):
+        raise HTTPException(status_code=401, detail="需要有效的 X-Refresh-Token")
     with _BULL_REFRESH_LOCK:
         if _BULL_REFRESH_STATE["running"]:
             return {"started": False, **_BULL_REFRESH_STATE}
@@ -879,14 +1033,27 @@ def get_daily_brief(refresh: bool = False):
 
 @app.get("/api/v1/health")
 def health_check():
-    """健康检查"""
+    """健康检查及快照生成时间、覆盖度。"""
     snapshot = load_public_snapshot()
     bull = load_bull_liquidity_report()
+    snapshot_age_days = None
+    if snapshot.get("updated_at"):
+        try:
+            updated_at = datetime.fromisoformat(snapshot["updated_at"])
+            snapshot_age_days = max(0, (datetime.now() - updated_at.replace(tzinfo=None)).days)
+        except (TypeError, ValueError):
+            pass
+    freshness = "missing" if snapshot.get("status") != "ok" else (
+        "stale" if snapshot_age_days is None or snapshot_age_days >= 4 else "fresh"
+    )
     return {
-        "status": "ok",
+        "status": "ok" if freshness == "fresh" else "degraded",
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "fred_connected": bool(FRED_API_KEY),
         "public_snapshot": snapshot.get("status"),
+        "snapshot_updated_at": snapshot.get("updated_at"),
+        "snapshot_age_days": snapshot_age_days,
+        "snapshot_freshness": freshness,
         "bull_liquidity": bull.get("status"),
     }
 

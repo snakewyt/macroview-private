@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { fetchBullLiquidityStatus, triggerBullLiquidityRefresh } from '../api/macroApi';
 
-export default function LiquidityBacktestChart({ history = [], onReload }) {
+export default function LiquidityBacktestChart({ history = [], method, onReload }) {
   const [hoverIdx, setHoverIdx] = useState(null);
   const [generating, setGenerating] = useState(false);
   const [genError, setGenError] = useState('');
@@ -110,7 +110,7 @@ export default function LiquidityBacktestChart({ history = [], onReload }) {
       .join(' ');
   }
 
-  const active = history[hoverIdx != null ? hoverIdx : history.length - 1];
+  const active = history[hoverIdx] || history[history.length - 1];
   const tickIndices = [0, Math.floor((history.length - 1) / 2), history.length - 1]
     .filter((v, i, arr) => arr.indexOf(v) === i);
 
@@ -118,7 +118,7 @@ export default function LiquidityBacktestChart({ history = [], onReload }) {
     <div className="backtest-card">
       <div className="vix-chart-head">
         <div>
-          <span className="vix-chart-title">牛熊流动性历史回测（无未来函数）</span>
+          <span className="vix-chart-title">牛熊流动性历史回测</span>
           <span className="vix-chart-source">绿线=牛市满足数 · 红线=熊市满足数{hasHs ? ' · 金虚线=沪深300' : ''}</span>
         </div>
         <div className="vix-chart-readout">
@@ -203,6 +203,11 @@ export default function LiquidityBacktestChart({ history = [], onReload }) {
           />
         ))}
       </svg>
+      <p className="bull-footnote">
+        {method === 'publication_cutoff'
+          ? '按每月末已公布数据计算。没有历史发布日期的宏观数据延后到次月末，历史值仍可能包含后续修订。'
+          : '当前为旧版历史，按观测月份计算。更新回测后将按数据可用日期计算。'}
+      </p>
     </div>
   );
 }

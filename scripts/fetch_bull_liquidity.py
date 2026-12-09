@@ -11,11 +11,17 @@ import os
 import re
 import sys
 from datetime import datetime, timedelta
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "backend"))
 
 from bull_liquidity import backtest_liquidity, evaluate_bear_liquidity, evaluate_bull_liquidity  # noqa: E402
+from scripts.fetch_liquidity_confirmations import fetch_confirmations, fetch_funds_data, fetch_release_dates  # noqa: E402
+from liquidity_confirmations import compare_confirmations, financing_series, financing_strength  # noqa: E402
 
 
 def _import_akshare():
@@ -180,6 +186,11 @@ def _newer_series(*candidates):
     return max(available, key=lambda item: item[0][-1]["date"])
 
 
+def _merge_series(older, newer):
+    by_date = {row["date"]: row for row in (*older, *newer)}
+    return [by_date[day] for day in sorted(by_date)]
+
+
 def _credit_yoy(shrzgm):
     stock = _points(shrzgm, ["月份", "日期"], ["社会融资规模存量同比"])
     if stock:
@@ -232,6 +243,26 @@ def _nbs_points(kind, path, indicator, period="2016-"):
         points.append({"date": _normalize_date(column), "value": value})
     points.sort(key=lambda item: item["date"])
     return points
+
+
+def _public_money_levels(series):
+    path = "金融 > 货币供应量"
+    m1 = _nbs_points("月度数据", path, "货币(M1)供应量__期末值", period="2025-")
+    m2 = _nbs_points("月度数据", path, "货币和准货币(M2)供应量__期末值", period="2025-")
+
+    def monthly(points):
+        return {point["date"][:7]: point["value"] for point in points}
+
+    m2_levels = monthly(m2)
+    m1_yoy = monthly(series.get("m1_yoy") or [])
+    m2_yoy = monthly(series.get("m2_yoy") or [])
+    return [
+        {
+            "month": month, "m1": amount, "m2": m2_levels[month],
+            "m1_yoy": m1_yoy.get(month), "m2_yoy": m2_yoy.get(month), "source": "国家统计局",
+        }
+        for month, amount in monthly(m1).items() if month in m2_levels
+    ]
 
 
 def _same_quarter_yoy(levels):
@@ -329,7 +360,7 @@ def _fallback_market_series():
     }
 
 
-def fetch_series():
+def fetch_series(snapshot=None):
     provenance = []
     fallback = None
 
@@ -360,16 +391,16 @@ def fetch_series():
         provenance.append("名义 GDP：统计局失败，退回东方财富累计额。")
 
     try:
-        lpr = _official_lpr()
-        provenance.append("一年期 LPR：中国货币网。")
+        lpr = _merge_series(market("lpr_1y"), _official_lpr())
+        provenance.append("一年期 LPR：中国货币网，较早历史由东方财富补充。")
     except Exception as exc:
         print(f"中国货币网 LPR 失败: {exc}")
         lpr = market("lpr_1y")
         provenance.append("一年期 LPR：货币网失败，退回东方财富。")
 
     try:
-        bond = _official_bond()
-        provenance.append("10 年国债：中债国债收益率曲线。")
+        bond = _merge_series(market("cn_10y"), _official_bond())
+        provenance.append("10 年国债：中债国债收益率曲线，较早历史由东方财富补充。")
     except Exception as exc:
         print(f"中债收益率失败: {exc}")
         bond = market("cn_10y")
@@ -394,10 +425,15 @@ def fetch_series():
         (social_points, social_name),
         (loan_points, "新增人民币贷款12个月滚动同比"),
     )
-    provenance.append("信贷：东方财富只有新增人民币贷款，没有社融存量同比。这里用新增贷款 12 个月滚动同比。")
+    if credit_name:
+        provenance.append(f"信贷条件使用{credit_name}，社融结构另按央行存量分项展示。")
 
-    sse = _points(_frame(_load_sources()["margin"], "沪市两融"), ["信用交易日期", "日期"], ["融资余额"])
-    margin, margin_note = _margin_with_szse(sse)
+    margin = financing_series(snapshot or {})
+    if margin:
+        margin_note = "融资余额：东方财富两融账户统计的融资分项，使用同口径历史。"
+    else:
+        sse = _points(_frame(_load_sources()["margin"], "沪市两融"), ["信用交易日期", "日期"], ["融资余额"])
+        margin, margin_note = _margin_with_szse(sse)
     provenance.append(margin_note)
 
     series = {
@@ -419,13 +455,14 @@ def fetch_series():
     }
 
 
-def _gc001_series():
-    path = os.path.join(ROOT, "data", "public_snapshot.json")
+def _read_data(filename):
     try:
-        with open(path, encoding="utf-8") as handle:
-            snapshot = json.load(handle)
+        return json.loads((Path(ROOT) / "data" / filename).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return []
+        return {}
+
+
+def _gc001_series(snapshot):
     point = ((snapshot.get("china_core") or {}).get("cn_repo_gc001")) or {}
     if point.get("value") is None:
         return []
@@ -436,7 +473,8 @@ def _hs300_monthly():
     """拉取沪深300历史收盘价（用于牛熊流动性回测对齐）。"""
     try:
         import akshare as ak
-        df = ak.stock_zh_index_daily(symbol="sh000300")
+        fetch = getattr(ak, "index_zh_daily_sina", None) or ak.stock_zh_index_daily
+        df = fetch(symbol="sh000300")
         if df is None or df.empty:
             return []
         return _points(df, ["date", "日期"], ["close", "收盘"])
@@ -445,9 +483,51 @@ def _hs300_monthly():
         return []
 
 
+def _save_report(report, path):
+    tmp = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=Path(path).parent, delete=False) as handle:
+            tmp = Path(handle.name)
+            json.dump(report, handle, ensure_ascii=False, indent=2, allow_nan=False)
+        tmp.replace(path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
 def main():
-    series, notes = fetch_series()
-    series["gc001"] = _gc001_series()
+    from dotenv import load_dotenv
+
+    load_dotenv(Path(ROOT) / ".env")
+    today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+    snapshot = _read_data("public_snapshot.json")
+    previous = _read_data("bull_liquidity.json")
+    series, notes = fetch_series(snapshot)
+    series["gc001"] = _gc001_series(snapshot)
+    hs300 = _hs300_monthly()
+    release_dates = previous.get("release_dates") or {}
+    for key, dates_by_month in fetch_release_dates().items():
+        release_dates.setdefault(key, {}).update(dates_by_month)
+    for key, dates_by_month in release_dates.items():
+        for row in series.get(key) or []:
+            published = dates_by_month.get(row["date"][:7])
+            if published:
+                row["available_date"] = published
+    confirmations = fetch_confirmations(
+        hs300, today, previous.get("confirmations") or {}, release_dates.get("credit_yoy", {}),
+    )
+    confirmations["financing"] = financing_strength(financing_series(snapshot))
+    latest_money_month = max((point["date"][:7] for point in series.get("m2_yoy") or []), default="")
+    confirmations.update(fetch_funds_data(
+        hs300, today, previous.get("confirmations") or {}, confirmations["credit_history"],
+        snapshot, latest_money_month, lambda: _public_money_levels(series),
+    ))
+    if not all(series.get(key) for key in ("m1_yoy", "m2_yoy", "nominal_gdp_yoy")) and previous.get("conditions"):
+        previous["confirmations"] = confirmations
+        previous["release_dates"] = release_dates
+        _save_report(previous, Path(ROOT) / "data" / "bull_liquidity.json")
+        print("宏观历史数据不完整，已保留上次牛熊条件与历史，仅更新观察指标。")
+        return
     report = evaluate_bull_liquidity(series)
     bear = evaluate_bear_liquidity(series)
     credit_name = notes.get("credit_name")
@@ -456,7 +536,16 @@ def main():
             if item["id"] in (4, 8):
                 item["detail"] = f"{credit_name}。{item['detail']}"
     report["bear"] = bear
-    report["history"] = backtest_liquidity(series, hs300=_hs300_monthly(), max_months=96)
+    report["history"] = backtest_liquidity(series, hs300=hs300, max_months=96, as_of=today)
+    report["history_method"] = "publication_cutoff"
+    report["release_dates"] = release_dates
+    report["release_dates_matched"] = sum(
+        bool(point.get("available_date")) for rows in series.values() for point in rows
+    )
+    report["confirmations"] = confirmations
+    report["confirmation_backtest"] = compare_confirmations(
+        report["history"], financing_series(snapshot), confirmations, hs300,
+    )
     report["updated_at"] = datetime.now().isoformat(timespec="seconds")
     report["source"] = "国家统计局 / 中国货币网 / 中债 / 交易所"
     report["notes"] = notes
@@ -466,8 +555,7 @@ def main():
     }
     path = os.path.join(ROOT, "data", "bull_liquidity.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as handle:
-        json.dump(report, handle, ensure_ascii=False, indent=2)
+    _save_report(report, path)
     print(f"已写入 {path}")
     print("牛市", report["stage"], report["met_count"])
     for item in report["conditions"]:

@@ -52,6 +52,7 @@ class ApiRouteTests(unittest.TestCase):
             "/api/v1/assets",
             "/api/v1/risk",
             "/api/v1/vix-history",
+            "/api/v1/liquidity-proxy",
             "/api/v1/public-snapshot",
             "/api/v1/bull-liquidity",
             "/api/v1/brief",

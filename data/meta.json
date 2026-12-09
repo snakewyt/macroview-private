@@ -1,31 +1,166 @@
 {
-  "data_date": "2026-10-31",
-  "updated_at": "2026-10-31T09:03:07.932779",
+  "data_date": "2026-12-07",
+  "updated_at": "2026-12-07T19:36:31",
   "data_freshness": "fresh",
   "source_status": {
-    "spx": "FRED",
-    "hs300": "AKShare",
-    "hsi": "AKShare",
-    "nk225": "YahooChart",
-    "gold_spot": "AKShare",
-    "wti_oil": "FRED",
-    "usd_cnh": "AKShare",
-    "usd_jpy": "FRED",
-    "btc_usd": "FRED",
-    "vix": "FRED",
-    "move_idx": "YahooChart",
-    "us_10y_yield": "FRED",
-    "us_2y_yield": "FRED",
-    "us_core_pce_yy": "FRED",
-    "us_cpi_yy": "FRED",
-    "us_ism_pmi": "AKShare",
-    "fed_balance_sheet": "FRED",
-    "on_rrp_balance": "FRED",
-    "fed_funds_rate": "FRED",
-    "dxy_idx": "FRED",
-    "hy_spread_oas": "FRED",
-    "ted_spread": "FRED"
+    "cn_pmi_official": "东方财富",
+    "cn_cpi_yy": "东方财富",
+    "cn_ppi_yy": "东方财富",
+    "cn_lpr_1y": "中国货币网",
+    "cn_social_financing": "人民银行",
+    "cn_pmi_caixin": "财新",
+    "cn_m1_m2_spread": "东方财富",
+    "cn_10y_yield": "东方财富",
+    "hs300_pe": "乐咕乐股",
+    "cn_repo_gc001": "上交所",
+    "cn_margin_balance": "东方财富两融账户统计",
+    "us_10y_yield": "东方财富",
+    "us_2y_yield": "东方财富",
+    "on_rrp_balance": "纽约联储",
+    "us_core_pce_yy": "美国商务部",
+    "fed_balance_sheet": "美联储",
+    "dxy_idx": "东方财富",
+    "usd_cnh": "东方财富",
+    "usd_jpy": "东方财富",
+    "spx": "东方财富",
+    "hs300": "东方财富",
+    "hsi": "东方财富",
+    "nk225": "东方财富",
+    "gold_spot": "东方财富",
+    "wti_oil": "东方财富",
+    "nasdaq": "新浪财经",
+    "vix": "芝加哥期权交易所",
+    "move_idx": "雅虎财经",
+    "cn_vix": "50ETF期权",
+    "hy_spread_oas": "ICE BofA",
+    "ted_spread": "美联储票据减国债"
   },
-  "coverage": "22/22",
-  "version": "2"
+  "coverage": "32/33",
+  "version": 3,
+  "metric_dates": {
+    "cn_pmi_official": {
+      "date": "2026年11月份",
+      "source": "东方财富"
+    },
+    "cn_cpi_yy": {
+      "date": "2026年10月份",
+      "source": "东方财富"
+    },
+    "cn_ppi_yy": {
+      "date": "2026年10月份",
+      "source": "东方财富"
+    },
+    "cn_lpr_1y": {
+      "date": "2026-11-20",
+      "source": "中国货币网"
+    },
+    "cn_social_financing": {
+      "date": "2026-10",
+      "source": "人民银行"
+    },
+    "cn_pmi_caixin": {
+      "date": "2026-11-30",
+      "source": "财新"
+    },
+    "cn_m1_m2_spread": {
+      "date": "2026年10月份",
+      "source": "东方财富"
+    },
+    "cn_10y_yield": {
+      "date": "2026-12-04",
+      "source": "东方财富"
+    },
+    "hs300_pe": {
+      "date": "2026-12-07",
+      "source": "乐咕乐股"
+    },
+    "cn_repo_gc001": {
+      "date": "2026-12-07",
+      "source": "上交所"
+    },
+    "cn_margin_balance": {
+      "date": "2026-12-07",
+      "source": "东方财富两融账户统计"
+    },
+    "us_10y_yield": {
+      "date": "2026-12-04",
+      "source": "东方财富"
+    },
+    "us_2y_yield": {
+      "date": "2026-12-04",
+      "source": "东方财富"
+    },
+    "on_rrp_balance": {
+      "date": "2026-12-04",
+      "source": "纽约联储"
+    },
+    "us_core_pce_yy": {
+      "date": "2026-10",
+      "source": "美国商务部"
+    },
+    "fed_balance_sheet": {
+      "date": "2026-12-02",
+      "source": "美联储"
+    },
+    "dxy_idx": {
+      "date": "2026-12-07",
+      "source": "东方财富"
+    },
+    "usd_cnh": {
+      "date": "2026-11-20",
+      "source": "东方财富"
+    },
+    "usd_jpy": {
+      "date": "2026-11-20",
+      "source": "东方财富"
+    },
+    "spx": {
+      "date": "2026-12-07",
+      "source": "东方财富"
+    },
+    "hs300": {
+      "date": "2026-12-07",
+      "source": "东方财富"
+    },
+    "hsi": {
+      "date": "2026-12-07",
+      "source": "东方财富"
+    },
+    "nk225": {
+      "date": "2026-12-07",
+      "source": "东方财富"
+    },
+    "gold_spot": {
+      "date": "2026-12-07",
+      "source": "东方财富"
+    },
+    "wti_oil": {
+      "date": "2026-11-20",
+      "source": "东方财富"
+    },
+    "nasdaq": {
+      "date": "2026-12-05",
+      "source": "新浪财经"
+    },
+    "vix": {
+      "date": "2026-12-04",
+      "source": "芝加哥期权交易所"
+    },
+    "move_idx": {
+      "date": "2026-12-04",
+      "source": "雅虎财经"
+    },
+    "cn_vix": {
+      "date": "2026-11-18",
+      "source": "50ETF期权"
+    },
+    "hy_spread_oas": {
+      "date": "2026-12-03",
+      "source": "ICE BofA"
+    },
+    "ted_spread": {
+      "date": "2026-12-03",
+      "source": "美联储票据减国债"
+    }
+  }
 }

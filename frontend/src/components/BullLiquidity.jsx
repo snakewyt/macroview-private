@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import LiquidityBacktestChart from './LiquidityBacktestChart';
+import LiquidityConfirmations from './LiquidityConfirmations';
 
 const STATUS_TEXT = {
   met: '满足',
@@ -73,7 +74,8 @@ export default function BullLiquidity({ report, onReload }) {
         </ul>
       )}
       {report.notes?.earnings_note && <p className="bull-footnote">{report.notes.earnings_note}</p>}
-      <LiquidityBacktestChart history={report.history} onReload={onReload} />
+      <LiquidityConfirmations data={report.confirmations} comparison={report.confirmation_backtest} mode={mode} />
+      <LiquidityBacktestChart history={report.history} method={report.history_method} onReload={onReload} />
     </section>
   );
 }

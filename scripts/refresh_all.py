@@ -29,7 +29,7 @@ def run_step(script_name: str) -> None:
 def git_push() -> None:
     print("\n=== 提交并推送 data/*.json ===")
     subprocess.run(
-        ["git", "add", "data/public_snapshot.json", "data/bull_liquidity.json"],
+        ["git", "add", "data/public_snapshot.json", "data/bull_liquidity.json", "data/meta.json"],
         cwd=ROOT,
         check=True,
     )

@@ -25,7 +25,12 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Refresh snapshot and liquidity reports
+        env:
+          TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
         run: python scripts/refresh_all.py
+
+      - name: Validate snapshot
+        run: python scripts/validate_snapshot.py
 
       - name: Send optional macro brief alert
         env:
@@ -37,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/public_snapshot.json data/bull_liquidity.json
+          git add data/public_snapshot.json data/bull_liquidity.json data/meta.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): automated macro data refresh"
             git push

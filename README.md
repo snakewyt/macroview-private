@@ -16,7 +16,7 @@
 
 ```text
 前端（React + Vite）
-   │  GET /api/v1/dashboard, /api/v1/bull-liquidity, /api/v1/vix-history
+   │  GET /api/v1/dashboard, /api/v1/bull-liquidity, /api/v1/liquidity-proxy, /api/v1/brief
    ▼
 后端（FastAPI，本地 uvicorn 或 Vercel Python Serverless api/index.py）
    │  TTL 缓存 + 并发补充 + 统一 signal_engine 评分
@@ -34,13 +34,19 @@
 | `GET /api/v1/dashboard` | 统一全景接口（`?refresh=true` 可跳过缓存强制刷新） |
 | `GET /api/v1/overview` | 顶层决策锚点（RISK ON/OFF、置信度、总分、仓位建议） |
 | `GET /api/v1/bull-liquidity` | A股牛市 / 熊市流动性 8 条条件及所处阶段 |
-| `GET /api/v1/china-core` | 中国内核（PMI、CPI/PPI、社融、M1-M2、LPR、中债、GC001） |
+| `GET /api/v1/bull-liquidity/status` | 本地刷新任务状态 |
+| `GET /api/v1/china-core` | 中国内核（PMI、CPI/PPI、社融、M1-M2、LPR、中债、GC001、两融余额） |
 | `GET /api/v1/global-macro` | 全球宏观（美国 ISM PMI、核心 PCE、CPI、联邦基金利率、H.4.1、ON RRP） |
 | `GET /api/v1/fx-liquidity` | 美元与流动性（DXY、中美利差、USD/CNH、USD/JPY） |
 | `GET /api/v1/assets` | 全球核心资产（标普500、纳斯达克、沪深300、恒指、日经、黄金、原油、美债） |
 | `GET /api/v1/risk` | 波动率与风险（VIX、MOVE、高收益债 OAS、TED 替代利差、50ETF 波动率） |
 | `GET /api/v1/vix-history` | VIX 历史曲线（有 FRED Key 走 FRED，否则自动走 CBOE 公开 CSV） |
-| `GET /api/v1/health` | 健康检查与快照状态 |
+| `GET /api/v1/liquidity-proxy` | 全球与中国流动性代理序列 |
+| `GET /api/v1/events` | 未来 7–90 天央行会议与宏观数据发布时间窗口 |
+| `GET /api/v1/brief` | 每日简报 Markdown 与摘要 |
+| `GET /api/v1/health` | 服务、快照生成时间及快照新鲜度 |
+
+> `POST /api/v1/bull-liquidity/refresh` 只允许本机请求或带 `X-Refresh-Token` 的受信请求；Vercel Serverless 不运行后台刷新，请从 GitHub Actions 手动触发 `Update Macro Data` 工作流。
 
 ---
 
@@ -94,3 +100,19 @@ python -m unittest discover -s backend -p "test_*.py" -v
 
 - **Vercel**：[vercel.json](vercel.json) 已配置前端静态构建（`frontend/package.json`）与后端 Serverless 入口（[api/index.py](api/index.py)）。
 - **定时数据更新**：[.github/workflows/update-data.yml](.github/workflows/update-data.yml) 支持工作日自动刷新或手动触发。
+- **PR 自动检查**：[.github/workflows/ci.yml](.github/workflows/ci.yml) 运行后端单元测试、快照结构检查和前端生产构建。
+
+### 环境变量
+
+复制 `.env.example` 为后端运行目录下的 `.env`，按需填写：`FRED_API_KEY`（可选）、`CORS_ORIGINS`、`CACHE_TTL_SECONDS`、`BULL_LIQUIDITY_REFRESH_TOKEN` 和告警 Webhook。跨域部署时，将 [frontend/.env.example](frontend/.env.example) 复制为 `frontend/.env.local` 并设置 `VITE_API_URL`。不要把真实密钥提交到仓库。GitHub Actions 告警使用仓库 Secret `ALERT_WEBHOOK_URL`；生产环境应将 `CORS_ORIGINS` 限制为实际前端域名。
+
+### 数据口径与限制
+
+- 两融数据来自东方财富融资融券账户统计，快照保留融资余额、融券余额、合计余额及最近 1,300 个交易日历史（约五年）；K 线支持日、周、月周期，可缩放查看历史。页面按实际指标日期展示，数据通常滞后交易日。
+- 事件日历中的央行议息日为已录入日程，常规经济数据发布日期是按历史规律估算的窗口，不能替代发布机构的正式日历。
+- 顶层 `updated_at` 表示快照生成时间，不代表所有指标同日更新；请以每张指标卡片的日期和来源为准。
+- 两融余额目前用于展示和趋势观察，不纳入现有五因子仓位模型。
+- A股流动性面板补充融资余额近 20 个交易日涨跌及历史分位、人民银行社融存量分项同比、沪深 A 股周度市场宽度。市场宽度使用具有 `stk_factor_pro` 权限的 Tushare Pro 令牌，本地设为 `TUSHARE_TOKEN`，线上用同名 GitHub Actions Secret。无令牌时继续刷新其余指标。
+- 本地也可用 NewTruView 日线计算市场宽度。在根目录 `.env` 填写 `NEWTRUVIEW_TOKEN`，并设 `NEWTRUVIEW_ENABLE=1` 后更新回测。该数据商要求 HTTP 和查询参数鉴权。限时数据卡首次成功取数后开始计时，默认关闭。
+- 宽基 ETF 面板显示 6 只样本的总份额及 1、5、20 个交易日变化，按 NewTruView 与交易所的份额数据比较。货币与社融面板优先用 NewTruView 的 M1、M2 存量和同比，缺少新月时从国家统计局补齐。社融优先采用人民银行更新到的最新月份，扣除政府债券后的同比由央行公布的分项余额计算。
+- 牛熊历史回测优先用数据的 `available_date`。没有发布日期的月度或季度宏观观测延至下一月月末，历史修订值仍可能影响结果。观测指标对照使用次月首个交易日收盘起算的沪深 300 后续 1、3、6 个月收益与最大回撤。

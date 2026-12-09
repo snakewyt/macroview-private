@@ -29,6 +29,16 @@ export const fetchBullLiquidityStatus = async () => {
   return resp.data;
 };
 
+export const fetchLiquidityProxy = async (period = 'month', signal) => {
+  const resp = await api.get('/api/v1/liquidity-proxy', {
+    params: { period },
+    signal,
+    timeout: 60000,
+    headers: { 'Cache-Control': 'no-cache' },
+  });
+  return resp.data;
+};
+
 export const fetchVixHistory = async (days = 30, refresh = false) => {
   const resp = await api.get('/api/v1/vix-history', {
     params: refresh ? { days, refresh: true } : { days },

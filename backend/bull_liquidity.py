@@ -7,7 +7,8 @@ A股牛市、熊市流动性条件。
 
 from __future__ import annotations
 
-from datetime import date
+from bisect import bisect_right
+from datetime import date, timedelta
 from typing import Optional
 
 
@@ -365,19 +366,19 @@ def evaluate_bull_liquidity(series: dict) -> dict:
     margin_prev = _months_before(margin, 1)
     if margin_now is not None and margin_prev is not None and margin_now["value"] > margin_prev["value"]:
         channels.append(
-            f"两融余额 {_balance_text(margin_prev['value'])} → {_balance_text(margin_now['value'])}"
+            f"融资余额 {_balance_text(margin_prev['value'])} → {_balance_text(margin_now['value'])}"
         )
     if margin_now is None or margin_prev is None:
         condition_7 = _condition(
             7, "进场", "增量资金渠道", "missing",
-            "两融余额一个月上升",
-            "缺两融余额，这条还不能判断。",
+            "融资余额一个月上升",
+            "缺融资余额，这条还不能判断。",
         )
     else:
         condition_7 = _condition(
             7, "进场", "增量资金渠道", "met" if channels else "unmet",
-            "两融余额一个月上升",
-            "；".join(channels) if channels else "两融余额没有上升。",
+            "融资余额一个月上升",
+            "；".join(channels) if channels else "融资余额没有上升。",
             margin_now["value"],
             "",
         )
@@ -687,24 +688,24 @@ def evaluate_bear_liquidity(series: dict) -> dict:
     )
     watched = []
     if margin_now is not None and margin_prev is not None:
-        watched.append("两融余额")
+        watched.append("融资余额")
     if gc001_now is not None:
         watched.append("GC001")
     if not watched:
         condition_7 = _condition(
             7, "离场", "增量资金撤出", "missing",
-            "两融余额一个月下降，或 GC001 不低于 3.0%（近5日均值不低于 2.5%）",
-            "缺两融和 GC001，这条还不能判断。",
+            "融资余额一个月下降，或 GC001 不低于 3.0%（近5日均值不低于 2.5%）",
+            "缺融资余额和 GC001，这条还不能判断。",
         )
     else:
         pieces = []
         if margin_now is not None and margin_prev is not None:
-            pieces.append(f"两融余额 {_balance_text(margin_prev['value'])} → {_balance_text(margin_now['value'])}")
+            pieces.append(f"融资余额 {_balance_text(margin_prev['value'])} → {_balance_text(margin_now['value'])}")
         if gc001_now is not None:
             pieces.append(f"GC001 {_num(gc001_now['value'], 3)}%")
         condition_7 = _condition(
             7, "离场", "增量资金撤出", "met" if margin_down or gc001_tight else "unmet",
-            "两融余额一个月下降，或 GC001 不低于 3.0%（近5日均值不低于 2.5%）",
+            "融资余额一个月下降，或 GC001 不低于 3.0%（近5日均值不低于 2.5%）",
             "；".join(pieces) + "。",
             gc001_now["value"] if gc001_now is not None else (margin_now or {}).get("value"),
             "",
@@ -757,49 +758,99 @@ def evaluate_bear_liquidity(series: dict) -> dict:
 
 
 
-def _slice_asof(series: dict, cutoff_iso: str) -> dict:
-    """只保留 <= cutoff_iso 的观测点，确保历史回测零未来函数。"""
-    sliced = {}
-    for key, points in (series or {}).items():
-        sliced[key] = [
-            p for p in _sorted(points)
-            if p["date"] <= cutoff_iso
-        ]
-    return sliced
+MONTHLY_RELEASES = {"m1_yoy", "m2_yoy", "nominal_gdp_yoy", "credit_yoy", "industrial_profit_yoy"}
+
+
+def _month_end(day: date) -> date:
+    return day.replace(day=_month_length(day.year, day.month))
+
+
+def _availability_table(series, trading_days):
+    table = {}
+    for key, points in series.items():
+        rows = []
+        for raw in points or []:
+            cleaned = _sorted([raw])
+            if not cleaned:
+                continue
+            point = cleaned[0]
+            observed = _parse(point["date"])
+            if raw.get("available_date"):
+                available = max(observed, _parse(raw["available_date"]))
+            elif key in MONTHLY_RELEASES:
+                available = _month_end(_add_months(observed, 1))
+            elif key == "margin_balance":
+                next_session = bisect_right(trading_days, observed)
+                available = trading_days[next_session] if next_session < len(trading_days) else observed + timedelta(days=7)
+            else:
+                available = observed
+            rows.append((available, point))
+        table[key] = rows
+    return table
+
+
+def _forward_index_stats(dates, prices, cutoff, as_of):
+    start = bisect_right(dates, cutoff)
+    if start >= len(dates) or (dates[start] - cutoff).days > 14:
+        return {}
+    results = {}
+    base = prices[start]
+    for months in (1, 3, 6):
+        horizon = _month_end(_add_months(cutoff, months))
+        if (as_of or dates[-1]) <= horizon:
+            continue
+        end = bisect_right(dates, horizon)
+        if end <= start or (horizon - dates[end - 1]).days > 14:
+            continue
+        peak, drawdown = base, 0.0
+        for price in prices[start:end]:
+            peak = max(peak, price)
+            drawdown = min(drawdown, price / peak - 1)
+        results[str(months)] = {
+            "return_pct": round((prices[end - 1] / base - 1) * 100, 2),
+            "drawdown_pct": round(drawdown * 100, 2),
+        }
+    return results
 
 
 def backtest_liquidity(
     series: dict,
     hs300: Optional[list] = None,
     max_months: int = 96,
+    as_of: date | None = None,
 ) -> list:
-    """
-    无未来函数月度回测：
-    按 M2 同比的月度时间轴，逐月截断序列并计算当月牛/熊流动性满足条数与阶段，
-    可选对齐沪深300月度收盘价，方便直观验证历史大拐点。
-    """
+    """按月末可用数据计算条件。缺实际发布日期时，宏观数据保守延至次月末。"""
     m2_points = _sorted(series.get("m2_yoy") or [])
     if len(m2_points) < 12:
         return []
 
-    hs300_sorted = _sorted(hs300 or [])
-    timeline = m2_points[-max_months:]
+    hs300_sorted = [
+        point for point in _sorted(hs300)
+        if point["value"] > 0 and (not as_of or _parse(point["date"]) <= as_of)
+    ]
+    dates = [_parse(point["date"]) for point in hs300_sorted]
+    prices = [point["value"] for point in hs300_sorted]
+    available_series = _availability_table(series, dates)
+    first, last = _parse(m2_points[0]["date"]), _parse(m2_points[-1]["date"])
+    if as_of:
+        last = _add_months(as_of.replace(day=1), -1)
+    start = max(first.replace(day=1), _add_months(last.replace(day=1), 1 - max_months))
     records = []
-    for point in timeline:
-        month_iso = point["date"]
-        # 取该月最后一天作为截断点，纳入当月公布的 LPR / 国债 / 两融数据
-        dt = _parse(month_iso)
-        month_end = date(dt.year, dt.month, _month_length(dt.year, dt.month)).isoformat()
-        sub = _slice_asof(series, month_end)
+    while start <= last:
+        cutoff = _month_end(start)
+        start = _add_months(start, 1)
+        sub = {key: [point for available, point in rows if available <= cutoff] for key, rows in available_series.items()}
         bull_res = evaluate_bull_liquidity(sub)
         bear_res = evaluate_bear_liquidity(sub)
-        hs_point = _asof(hs300_sorted, _parse(month_end)) if hs300_sorted else None
+        index = bisect_right(dates, cutoff) - 1
+        hs_price = prices[index] if index >= 0 and dates[index].replace(day=1) == cutoff.replace(day=1) else None
         records.append({
-            "date": month_iso[:7],
+            "date": cutoff.isoformat()[:7],
             "bull_met": bull_res["met_count"],
             "bear_met": bear_res["met_count"],
             "bull_stage": bull_res["stage"],
             "bear_stage": bear_res["stage"],
-            "hs300": round(hs_point["value"], 2) if hs_point else None,
+            "hs300": round(hs_price, 2) if hs_price is not None else None,
+            "forward": _forward_index_stats(dates, prices, cutoff, as_of),
         })
     return records

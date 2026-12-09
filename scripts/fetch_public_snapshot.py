@@ -22,6 +22,7 @@ import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "public_snapshot.json")
+META_OUT = os.path.join(ROOT, "data", "meta.json")
 EM = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 
 
@@ -310,6 +311,62 @@ def latest_social():
         extra["ytd_last_year"] = ytd_prev * 1e8
     # 央行表单位是亿元。卡片按元再换算成亿。
     return _point(value * 1e8, month, "人民银行", **extra)
+
+
+def latest_margin_balance():
+    """东方财富两融账户统计；保留最近 1,300 个交易日，接口亿元换算为元。"""
+    params = {
+        "reportName": "RPTA_WEB_MARGIN_DAILYTRADE",
+        "columns": "STATISTICS_DATE,FIN_BALANCE,LOAN_BALANCE",
+        "pageSize": "500",
+        "pageNumber": "1",
+        "sortColumns": "STATISTICS_DATE",
+        "sortTypes": "-1",
+        "source": "WEB",
+        "client": "WEB",
+    }
+    response = requests.get(EM, params=params, timeout=20)
+    response.raise_for_status()
+    rows = (response.json().get("result") or {}).get("data") or []
+    for page in (2, 3):
+        params["pageNumber"] = str(page)
+        try:
+            response = requests.get(EM, params=params, timeout=20)
+            response.raise_for_status()
+            rows.extend((response.json().get("result") or {}).get("data") or [])
+        except requests.RequestException as exc:
+            print(f"两融历史第 {page} 页未取到，保留已取数据: {exc}")
+            break
+    history = []
+    latest = None
+    for row in rows:
+        try:
+            financing = float(row["FIN_BALANCE"])
+            lending = float(row["LOAN_BALANCE"])
+            date = str(row.get("STATISTICS_DATE") or "")[:10].replace("/", "-")
+            if not date or financing < 0 or lending < 0:
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        point = {
+            "date": date,
+            "value": round((financing + lending) * 1e8, 2),
+            "financing_balance": round(financing * 1e8, 2),
+            "securities_lending_balance": round(lending * 1e8, 2),
+        }
+        history.append(point)
+        if latest is None or date > latest["date"]:
+            latest = point
+    if latest is None:
+        return None
+    history.sort(key=lambda item: item["date"])
+    history = history[-1300:]
+    return {
+        **latest,
+        "unit": "CNY",
+        "source": "东方财富两融账户统计",
+        "history": history,
+    }
 
 
 def latest_caixin():
@@ -654,6 +711,21 @@ def main():
         print(f"货币供应失败: {exc}")
         snapshot["china_core"]["cn_m1_m2_spread"] = None
 
+    previous = {}
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding="utf-8") as handle:
+                previous = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+    try:
+        margin = latest_margin_balance()
+        snapshot["china_core"]["cn_margin_balance"] = margin
+        print("margin", margin and {k: margin.get(k) for k in ("date", "value", "financing_balance", "securities_lending_balance")})
+    except Exception as exc:
+        print(f"两融余额失败: {exc}")
+        snapshot["china_core"]["cn_margin_balance"] = (previous.get("china_core") or {}).get("cn_margin_balance")
+
     try:
         yields = latest_yields()
         snapshot["china_core"]["cn_10y_yield"] = yields.get("cn_10y")
@@ -664,13 +736,6 @@ def main():
     except Exception as exc:
         print(f"国债收益率失败: {exc}")
 
-    previous = {}
-    if os.path.exists(OUT):
-        try:
-            with open(OUT, encoding="utf-8") as handle:
-                previous = json.load(handle)
-        except json.JSONDecodeError:
-            previous = {}
     if snapshot["china_core"].get("cn_social_financing") is None:
         old = (previous.get("china_core") or {}).get("cn_social_financing")
         if old:
@@ -779,7 +844,38 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as handle:
         json.dump(snapshot, handle, ensure_ascii=False, indent=2)
+    total_entries = 0
+    populated = 0
+    source_status = {}
+    for section, values in snapshot.items():
+        if not isinstance(values, dict):
+            continue
+        for key, item in values.items():
+            total_entries += 1
+            if not isinstance(item, dict):
+                continue
+            if item.get("value") is not None or item.get("spread") is not None or item.get("range") is not None:
+                populated += 1
+            if item.get("source"):
+                source_status[key] = item["source"]
+    meta = {
+        "data_date": snapshot["updated_at"][:10],
+        "updated_at": snapshot["updated_at"],
+        "data_freshness": "fresh",
+        "source_status": source_status,
+        "coverage": f"{populated}/{total_entries}",
+        "version": 3,
+        "metric_dates": {
+            key: {"date": item.get("date"), "source": item.get("source")}
+            for section in ("china_core", "global_macro", "fx_liquidity", "assets", "risk_monitor")
+            for key, item in (snapshot.get(section) or {}).items()
+            if isinstance(item, dict)
+        },
+    }
+    with open(META_OUT, "w", encoding="utf-8") as handle:
+        json.dump(meta, handle, ensure_ascii=False, indent=2)
     print("已写入", OUT)
+    print("已写入", META_OUT)
 
 
 if __name__ == "__main__":

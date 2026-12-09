@@ -1,9 +1,14 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { buildDailyBrief, fetchBullLiquidity, fetchDashboard, scissorsView } from '../api/macroApi';
 import BriefModal from './BriefModal';
 import BullLiquidity from './BullLiquidity';
+import DividendRebalances from './DividendRebalances';
 import FactorBreakdown from './FactorBreakdown';
+import { MoneyAndCredit } from './FundsMonitoring';
+import MetricHelp from './MetricHelp';
 import MacroCalendar from './MacroCalendar';
+import LiquidityProxyChart from './LiquidityProxyChart';
+import MarginBalanceTrend from './MarginBalanceTrend';
 import VIXChart from './VIXChart';
 import '../styles/dashboard.css';
 
@@ -16,6 +21,7 @@ const NAV_ITEMS = [
   { id: 'sec-assets', label: '全球资产' },
   { id: 'sec-risk', label: '波动与风险' },
   { id: 'sec-events', label: '事件日历' },
+  { id: 'sec-dividend-rebalances', label: '红利调仓' },
 ];
 
 // 指标解释数据
@@ -23,7 +29,7 @@ const FIELD_EXPLANATIONS = {
   // === 中国内核模块 ===
   '官方制造业PMI': '经济体温计。>50=经济在扩张（发热），<50=在收缩（发冷）。每月第一个公布，最领先指标。',
   '财新制造业PMI': '中小企业+出口景气度。与官方PMI背离时需警惕（可能反映结构分化）。',
-  'M1-M2剪刀差': '企业花钱意愿。拿最新月和六个月前比，变动不到 0.5 个百分点算持平。收窄=企业敢花钱，走阔=花钱变慢。',
+  'M1-M2剪刀差': <>企业花钱意愿。拿最新月和六个月前比，变动不到 0.5 个百分点算持平。<strong>收窄＝企业敢花钱</strong>，<strong>走阔＝花钱变慢</strong>。</>,
   'CPI同比': '物价涨速。<1%=通缩（东西太便宜），>3%=通胀（东西太贵），1-2%最舒服。',
   'PPI同比': '工厂产品卖得好不好。负值=打折也卖不动（利润承压），正值=能涨价（利润改善）。',
   'LPR (1年)': '企业贷款基准利率。下调=宽松（利好），上调=收紧（利空）。',
@@ -225,68 +231,37 @@ const getSignalInfo = (signal) => {
   return { class: 'signal-neutral', text: '中性', color: 'var(--yellow)' };
 };
 
+function staleLabel(item, title) {
+  const raw = String(item?.date || '').trim();
+  const match = raw.match(/^(\d{4})[-年](\d{1,2})(?:[-月](\d{1,2}))?/);
+  if (!match) return '';
+  const [, year, month, day] = match;
+  const observed = Date.UTC(Number(year), Number(month) - 1, Number(day || 1));
+  const ageDays = Math.max(0, Math.floor((Date.now() - observed) / 86400000));
+  const monthly = raw.includes('年') || /^\d{4}-\d{2}$/.test(raw) || [
+    '官方制造业PMI', 'M1-M2剪刀差', 'CPI同比', 'PPI同比', '社融增量', '财新制造业PMI',
+    '美国ISM PMI', '核心PCE', '美国CPI同比',
+  ].includes(title);
+  const thresholdDays = monthly ? 70 : 7;
+  return ageDays > thresholdDays ? `数据已滞后 ${ageDays} 天` : '';
+}
+
 // 单个指标卡片（支持点击外部/ESC 关闭 tooltip，自动防右侧溢出）
 function MetricCard({ title, value, unit = '', note, item, signal, explanation }) {
-  const [showTip, setShowTip] = useState(false);
-  const [alignRight, setAlignRight] = useState(false);
-  const tipWrapRef = useRef(null);
-
-  useEffect(() => {
-    if (!showTip) return undefined;
-    const handlePointerDown = (e) => {
-      if (tipWrapRef.current && !tipWrapRef.current.contains(e.target)) {
-        setShowTip(false);
-      }
-    };
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setShowTip(false);
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [showTip]);
-
-  const toggleTip = () => {
-    if (!showTip && tipWrapRef.current) {
-      const rect = tipWrapRef.current.getBoundingClientRect();
-      setAlignRight(rect.left + 270 > window.innerWidth);
-    }
-    setShowTip((v) => !v);
-  };
-
   const reading = readout(title, value, item);
   const signalInfo = !reading && signal != null ? getSignalInfo(signal) : null;
   const explanationText = FIELD_EXPLANATIONS[title] || explanation || '';
   const origin = reading?.tone === 'missing' && !item?.date
     ? ''
     : [item?.source, item?.date].filter(Boolean).join(' ');
-  const tail = origin || note || '';
+  const tail = [origin, note].filter(Boolean).join(' · ');
+  const stale = staleLabel(item, title);
 
   return (
     <div className="card">
       <div className="title-row">
         <div className="title">{title}</div>
-        {explanationText && (
-          <div className="tip-wrap" ref={tipWrapRef}>
-            <button
-              type="button"
-              className={`info-btn${showTip ? ' active' : ''}`}
-              onClick={toggleTip}
-              aria-label={`查看${title}的解释`}
-              aria-expanded={showTip}
-            >
-              ?
-            </button>
-            {showTip && (
-              <div className={`tooltip open${alignRight ? ' align-right' : ''}`} role="tooltip">
-                {explanationText}
-              </div>
-            )}
-          </div>
-        )}
+        <MetricHelp title={title} reading={reading?.tone === 'missing' ? undefined : reading}>{explanationText}</MetricHelp>
       </div>
       <div className="number">
         {value ?? '--'}
@@ -297,8 +272,10 @@ function MetricCard({ title, value, unit = '', note, item, signal, explanation }
           {reading && <span className={`verdict-${reading.tone}`}>{reading.text}</span>}
           {reading && tail ? ' · ' : ''}
           {tail}
+          {stale && <span className="metric-stale"> · {stale}</span>}
         </div>
       )}
+      {!reading && !tail && stale && <div className="note metric-stale">{stale}</div>}
       {signalInfo && (
         <span className={`signal ${signalInfo.class}`} style={{ color: signalInfo.color }}>
           {signalInfo.text}
@@ -405,7 +382,7 @@ export default function Dashboard() {
         <h1>📊 宏观量化仪表盘 · 中国视角</h1>
         <div className="header-actions">
           <span className={`update-time${isStale ? ' stale' : ''}`}>
-            📅 {meta.data_date || '--'}
+            📅 快照生成于 {meta.data_date || '--'}
             {isStale ? `（快照已距今 ${snapshotDaysOld} 天）` : ''}
           </span>
           <button type="button" className="action-btn" onClick={() => setBriefOpen(true)}>
@@ -480,6 +457,9 @@ export default function Dashboard() {
       </div>
 
       <FactorBreakdown factorDetails={overview.factor_details} />
+      <p className="model-disclosure">
+        仓位区间来自规则模型，仅供宏观研究参考，不构成个性化投资建议；五因子综合模型尚未完成收益回测验证。
+      </p>
 
       <div id="sec-liquidity">
         <BullLiquidity
@@ -515,6 +495,29 @@ export default function Dashboard() {
           note={china_core.hs300_erp?.pe ? `PE-TTM ${china_core.hs300_erp.pe}` : '刷新快照后自动计算'}
         />
       </div>
+      <div className="grid-4">
+        <MetricCard
+          title="融资余额"
+          value={china_core.cn_margin_balance?.financing_balance != null ? (china_core.cn_margin_balance.financing_balance / 1e12).toFixed(2) : '--'}
+          unit="万亿"
+          item={china_core.cn_margin_balance}
+        />
+        <MetricCard
+          title="融券余额"
+          value={china_core.cn_margin_balance?.securities_lending_balance != null ? (china_core.cn_margin_balance.securities_lending_balance / 1e8).toFixed(0) : '--'}
+          unit="亿"
+          item={china_core.cn_margin_balance}
+          note="融券余额规模较小，单独展示"
+        />
+        <MetricCard
+          title="两融余额合计"
+          value={china_core.cn_margin_balance?.value != null ? (china_core.cn_margin_balance.value / 1e12).toFixed(2) : '--'}
+          unit="万亿"
+          item={china_core.cn_margin_balance}
+        />
+      </div>
+      <MoneyAndCredit data={bull?.confirmations} />
+      <MarginBalanceTrend history={china_core.cn_margin_balance?.history || []} />
 
       {/* ========== 三、全球宏观 ========== */}
       <div id="sec-global" className="section-title">
@@ -548,6 +551,7 @@ export default function Dashboard() {
         💵 四、美元与流动性
         <span className="section-note">— 汇率与「水位」</span>
       </div>
+      <LiquidityProxyChart />
       <div className="grid-4">
         <MetricCard title="DXY美元指数" value={fx_liquidity.dxy_idx?.value?.toFixed(2)} item={fx_liquidity.dxy_idx} />
         <MetricCard title="中美利差" value={cnUsSpread} unit="bp" item={fx_liquidity.cn_us_10y_spread} note="10年中债减10年美债" />
@@ -602,6 +606,7 @@ export default function Dashboard() {
 
       {/* ========== 七、宏观事件日历 ========== */}
       <MacroCalendar events={events} />
+      <DividendRebalances />
 
       {/* 底部 */}
       <div className="footer">

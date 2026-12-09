@@ -2,3 +2,5 @@ akshare>=1.14.0
 requests>=2.32.0
 yfinance>=0.2.40
 pandas>=2.2.0
+xlrd>=2.0.1
+openpyxl>=3.1.0

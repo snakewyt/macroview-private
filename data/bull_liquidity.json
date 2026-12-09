@@ -1,7 +1,7 @@
 {
   "stage": "条件未齐",
-  "stage_detail": "尚未满足：剩余流动性走阔、宽松连续累积、政策工具点火、M1 见底回升、增量资金渠道、信贷回升且盈利跟上",
-  "met_count": 2,
+  "stage_detail": "尚未满足：剩余流动性走阔、宽松连续累积、政策工具点火、增量资金渠道、信贷回升且盈利跟上",
+  "met_count": 3,
   "conditions": [
     {
       "id": 1,
@@ -9,8 +9,8 @@
       "name": "剩余流动性走阔",
       "status": "partial",
       "rule": "M2 同比减名义 GDP 同比为正，且高于三个月前",
-      "detail": "最新 1.20 个百分点（M2 7.20% − 名义GDP 6.00%），三个月前 2.11 个百分点。",
-      "value": 1.1959,
+      "detail": "最新 1.10 个百分点（M2 7.10% − 名义GDP 6.00%），三个月前 1.81 个百分点。",
+      "value": 1.0959,
       "unit": "pct"
     },
     {
@@ -19,7 +19,7 @@
       "name": "政策利率转入下行",
       "status": "met",
       "rule": "一年期 LPR 六个月下行，或 LPR 不再上调且 10 年国债收益率三个月下行至少 10bp",
-      "detail": "一年期 LPR 3.00% → 3.00%。10 年国债 1.68% → 1.58%。",
+      "detail": "一年期 LPR 3.00% → 3.00%。10 年国债 1.68% → 1.55%。",
       "value": 3.0,
       "unit": "%"
     },
@@ -39,7 +39,7 @@
       "name": "钱宽、实体未接住",
       "status": "met",
       "rule": "剩余流动性为正，且社融或信贷同比三个月升幅不超过 0.3 个百分点",
-      "detail": "新增人民币贷款12个月滚动同比。剩余流动性 1.20 个百分点（截至 2026-09-01），信贷同比三个月变化 -3.69 个百分点（截至 2026-10-01）。",
+      "detail": "新增人民币贷款12个月滚动同比。剩余流动性 1.10 个百分点（截至 2026-10-01），信贷同比三个月变化 -3.69 个百分点（截至 2026-10-01）。",
       "value": -3.6913,
       "unit": "pct"
     },
@@ -57,10 +57,10 @@
       "id": 6,
       "group": "进场",
       "name": "M1 见底回升",
-      "status": "unmet",
+      "status": "met",
       "rule": "M1 同比高于三个月前，并且高于此前六个月的低点",
-      "detail": "M1 同比 4.00% → 3.20%，区间低点 4.00%。",
-      "value": 3.2,
+      "detail": "M1 同比 4.00% → 4.40%，区间低点 3.20%。",
+      "value": 4.4,
       "unit": "%"
     },
     {
@@ -68,9 +68,9 @@
       "group": "进场",
       "name": "增量资金渠道",
       "status": "unmet",
-      "rule": "两融余额一个月上升",
-      "detail": "两融余额没有上升。",
-      "value": 2143791038403.0,
+      "rule": "融资余额一个月上升",
+      "detail": "融资余额没有上升。",
+      "value": 2188012901797.0,
       "unit": ""
     },
     {
@@ -79,15 +79,15 @@
       "name": "信贷回升且盈利跟上",
       "status": "unmet",
       "rule": "信贷同比三个月上升至少 0.3 个百分点，且工业企业利润同比转正并高于三个月前",
-      "detail": "新增人民币贷款12个月滚动同比。信贷同比三个月变化 -3.69 个百分点（截至 2026-10-01）。工业企业利润同比 18.70% → 15.50%。",
+      "detail": "新增人民币贷款12个月滚动同比。信贷同比三个月变化 -3.69 个百分点（截至 2026-10-01）。工业企业利润同比 17.60% → 16.00%。",
       "value": -3.6913,
       "unit": "pct"
     }
   ],
   "bear": {
     "stage": "条件未齐",
-    "stage_detail": "尚未满足：剩余流动性转紧、利率不再向下、宽松中断、钱紧、信用在掉、没有新的宽松",
-    "met_count": 3,
+    "stage_detail": "尚未满足：剩余流动性转紧、利率不再向下、宽松中断、钱紧、信用在掉、没有新的宽松、M1 见顶回落",
+    "met_count": 2,
     "conditions": [
       {
         "id": 1,
@@ -95,8 +95,8 @@
         "name": "剩余流动性转紧",
         "status": "partial",
         "rule": "M2 同比减名义 GDP 同比不高于 0；仍为正但低于三个月前，只算一半",
-        "detail": "最新 1.20 个百分点（M2 7.20% − 名义GDP 6.00%），三个月前 2.11 个百分点。",
-        "value": 1.1959,
+        "detail": "最新 1.10 个百分点（M2 7.10% − 名义GDP 6.00%），三个月前 1.81 个百分点。",
+        "value": 1.0959,
         "unit": "pct"
       },
       {
@@ -105,7 +105,7 @@
         "name": "利率不再向下",
         "status": "unmet",
         "rule": "一年期 LPR 六个月上行，或 LPR 不再下调且 10 年国债三个月上行至少 10bp",
-        "detail": "一年期 LPR 3.00% → 3.00%。10 年国债 1.68% → 1.58%。",
+        "detail": "一年期 LPR 3.00% → 3.00%。10 年国债 1.68% → 1.55%。",
         "value": 3.0,
         "unit": "%"
       },
@@ -115,7 +115,7 @@
         "name": "宽松中断",
         "status": "unmet",
         "rule": "过去 12 个月没有降息、降准，同时 10 年国债收益率抬升（2% 以下低利率维持期除外）",
-        "detail": "过去 12 个月降息、降准合计 0 次。缺 12 个月前的 10 年国债，收益率是否抬升还看不了。 当前仍处 2% 以下低利率维持期，不判为宽松中断。",
+        "detail": "过去 12 个月降息、降准合计 0 次。10 年国债 1.85% → 1.55%。 当前仍处 2% 以下低利率维持期，不判为宽松中断。",
         "value": 0.0,
         "unit": "次"
       },
@@ -125,7 +125,7 @@
         "name": "钱紧、信用在掉",
         "status": "partial",
         "rule": "剩余流动性不高于 0，且信贷同比三个月下降超过 0.3 个百分点",
-        "detail": "新增人民币贷款12个月滚动同比。剩余流动性 1.20 个百分点（截至 2026-09-01），信贷同比三个月变化 -3.69 个百分点（截至 2026-10-01）。",
+        "detail": "新增人民币贷款12个月滚动同比。剩余流动性 1.10 个百分点（截至 2026-10-01），信贷同比三个月变化 -3.69 个百分点（截至 2026-10-01）。",
         "value": -3.6913,
         "unit": "pct"
       },
@@ -143,10 +143,10 @@
         "id": 6,
         "group": "离场",
         "name": "M1 见顶回落",
-        "status": "met",
+        "status": "unmet",
         "rule": "M1 同比低于三个月前，并且低于此前六个月的高点",
-        "detail": "M1 同比 4.00% → 3.20%，区间高点 5.50%。",
-        "value": 3.2,
+        "detail": "M1 同比 4.00% → 4.40%，区间高点 5.50%。",
+        "value": 4.4,
         "unit": "%"
       },
       {
@@ -154,9 +154,9 @@
         "group": "离场",
         "name": "增量资金撤出",
         "status": "met",
-        "rule": "两融余额一个月下降，或 GC001 不低于 3.0%（近5日均值不低于 2.5%）",
-        "detail": "两融余额 24434亿 → 21438亿；GC001 1.395%。",
-        "value": 1.395,
+        "rule": "融资余额一个月下降，或 GC001 不低于 3.0%（近5日均值不低于 2.5%）",
+        "detail": "融资余额 22549亿 → 21880亿；GC001 1.015%。",
+        "value": 1.015,
         "unit": ""
       },
       {
@@ -165,7 +165,7 @@
         "name": "信用下滑且盈利跟着掉",
         "status": "met",
         "rule": "信贷同比三个月下降至少 0.3 个百分点，且工业企业利润同比转负或低于三个月前",
-        "detail": "新增人民币贷款12个月滚动同比。信贷同比三个月变化 -3.69 个百分点（截至 2026-10-01）。工业企业利润同比 18.70% → 15.50%。",
+        "detail": "新增人民币贷款12个月滚动同比。信贷同比三个月变化 -3.69 个百分点（截至 2026-10-01）。工业企业利润同比 17.60% → 16.00%。",
         "value": -3.6913,
         "unit": "pct"
       }
@@ -173,212 +173,532 @@
   },
   "history": [
     {
-      "date": "2018-10",
-      "bull_met": 2,
-      "bear_met": 2,
-      "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
-    },
-    {
-      "date": "2018-11",
-      "bull_met": 2,
-      "bear_met": 2,
-      "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
-    },
-    {
       "date": "2018-12",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3010.65,
+      "forward": {
+        "1": {
+          "return_pct": 7.82,
+          "drawdown_pct": -1.4
+        },
+        "3": {
+          "return_pct": 30.4,
+          "drawdown_pct": -4.95
+        },
+        "6": {
+          "return_pct": 28.83,
+          "drawdown_pct": -13.49
+        }
+      }
     },
     {
       "date": "2019-01",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3201.63,
+      "forward": {
+        "1": {
+          "return_pct": 12.99,
+          "drawdown_pct": -1.86
+        },
+        "3": {
+          "return_pct": 20.5,
+          "drawdown_pct": -5.61
+        },
+        "6": {
+          "return_pct": 18.11,
+          "drawdown_pct": -13.49
+        }
+      }
     },
     {
       "date": "2019-02",
       "bull_met": 3,
-      "bear_met": 1,
-      "bull_stage": "信用接棒",
+      "bear_met": 2,
+      "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3669.37,
+      "forward": {
+        "1": {
+          "return_pct": 3.27,
+          "drawdown_pct": -4.95
+        },
+        "3": {
+          "return_pct": -3.2,
+          "drawdown_pct": -13.02
+        },
+        "6": {
+          "return_pct": 1.33,
+          "drawdown_pct": -13.49
+        }
+      }
     },
     {
       "date": "2019-03",
       "bull_met": 4,
-      "bear_met": 0,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3872.34,
+      "forward": {
+        "1": {
+          "return_pct": -1.53,
+          "drawdown_pct": -5.61
+        },
+        "3": {
+          "return_pct": -3.73,
+          "drawdown_pct": -13.49
+        },
+        "6": {
+          "return_pct": -4.01,
+          "drawdown_pct": -13.49
+        }
+      }
     },
     {
       "date": "2019-04",
-      "bull_met": 4,
-      "bear_met": 0,
+      "bull_met": 3,
+      "bear_met": 2,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3913.21,
+      "forward": {
+        "1": {
+          "return_pct": -1.49,
+          "drawdown_pct": -4.27
+        },
+        "3": {
+          "return_pct": 4.09,
+          "drawdown_pct": -4.79
+        },
+        "6": {
+          "return_pct": 5.49,
+          "drawdown_pct": -8.02
+        }
+      }
     },
     {
       "date": "2019-05",
-      "bull_met": 4,
-      "bear_met": 0,
+      "bull_met": 3,
+      "bear_met": 2,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3629.79,
+      "forward": {
+        "1": {
+          "return_pct": 5.33,
+          "drawdown_pct": -1.85
+        },
+        "3": {
+          "return_pct": 4.61,
+          "drawdown_pct": -8.02
+        },
+        "6": {
+          "return_pct": 5.41,
+          "drawdown_pct": -8.02
+        }
+      }
     },
     {
       "date": "2019-06",
       "bull_met": 3,
       "bear_met": 2,
-      "bull_stage": "条件未齐",
+      "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3825.59,
+      "forward": {
+        "1": {
+          "return_pct": -2.55,
+          "drawdown_pct": -4.29
+        },
+        "3": {
+          "return_pct": -3.08,
+          "drawdown_pct": -8.02
+        },
+        "6": {
+          "return_pct": 4.08,
+          "drawdown_pct": -8.02
+        }
+      }
     },
     {
       "date": "2019-07",
-      "bull_met": 4,
-      "bear_met": 1,
+      "bull_met": 3,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3835.36,
+      "forward": {
+        "1": {
+          "return_pct": -0.1,
+          "drawdown_pct": -4.79
+        },
+        "3": {
+          "return_pct": 2.19,
+          "drawdown_pct": -4.79
+        },
+        "6": {
+          "return_pct": 5.27,
+          "drawdown_pct": -4.79
+        }
+      }
     },
     {
       "date": "2019-08",
-      "bull_met": 3,
+      "bull_met": 5,
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3799.59,
+      "forward": {
+        "1": {
+          "return_pct": -0.88,
+          "drawdown_pct": -3.99
+        },
+        "3": {
+          "return_pct": -0.51,
+          "drawdown_pct": -4.35
+        },
+        "6": {
+          "return_pct": 2.38,
+          "drawdown_pct": -12.27
+        }
+      }
     },
     {
       "date": "2019-09",
       "bull_met": 4,
-      "bear_met": 2,
+      "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3814.53,
+      "forward": {
+        "1": {
+          "return_pct": 1.28,
+          "drawdown_pct": -2.12
+        },
+        "3": {
+          "return_pct": 6.75,
+          "drawdown_pct": -4.35
+        },
+        "6": {
+          "return_pct": -3.95,
+          "drawdown_pct": -16.08
+        }
+      }
     },
     {
       "date": "2019-10",
       "bull_met": 5,
-      "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bear_met": 2,
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3886.75,
+      "forward": {
+        "1": {
+          "return_pct": -3.13,
+          "drawdown_pct": -4.35
+        },
+        "3": {
+          "return_pct": 1.3,
+          "drawdown_pct": -4.76
+        },
+        "6": {
+          "return_pct": -1.01,
+          "drawdown_pct": -16.08
+        }
+      }
     },
     {
       "date": "2019-11",
-      "bull_met": 5,
+      "bull_met": 6,
       "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3828.67,
+      "forward": {
+        "1": {
+          "return_pct": 6.79,
+          "drawdown_pct": -1.85
+        },
+        "3": {
+          "return_pct": 2.71,
+          "drawdown_pct": -12.27
+        },
+        "6": {
+          "return_pct": 0.81,
+          "drawdown_pct": -16.08
+        }
+      }
     },
     {
       "date": "2019-12",
-      "bull_met": 5,
+      "bull_met": 6,
       "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4096.58,
+      "forward": {
+        "1": {
+          "return_pct": -3.57,
+          "drawdown_pct": -4.76
+        },
+        "3": {
+          "return_pct": -11.22,
+          "drawdown_pct": -16.08
+        },
+        "6": {
+          "return_pct": 0.28,
+          "drawdown_pct": -16.08
+        }
+      }
     },
     {
       "date": "2020-01",
-      "bull_met": 4,
-      "bear_met": 2,
-      "bull_stage": "条件未齐",
+      "bull_met": 6,
+      "bear_met": 1,
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4003.9,
+      "forward": {
+        "1": {
+          "return_pct": 6.82,
+          "drawdown_pct": -5.05
+        },
+        "3": {
+          "return_pct": 6.08,
+          "drawdown_pct": -16.08
+        },
+        "6": {
+          "return_pct": 27.29,
+          "drawdown_pct": -16.08
+        }
+      }
     },
     {
       "date": "2020-02",
       "bull_met": 5,
-      "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bear_met": 2,
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3940.05,
+      "forward": {
+        "1": {
+          "return_pct": -9.42,
+          "drawdown_pct": -16.08
+        },
+        "3": {
+          "return_pct": -4.98,
+          "drawdown_pct": -16.08
+        },
+        "6": {
+          "return_pct": 18.34,
+          "drawdown_pct": -16.08
+        }
+      }
     },
     {
       "date": "2020-03",
-      "bull_met": 5,
+      "bull_met": 6,
       "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3686.16,
+      "forward": {
+        "1": {
+          "return_pct": 6.46,
+          "drawdown_pct": -1.47
+        },
+        "3": {
+          "return_pct": 13.3,
+          "drawdown_pct": -3.63
+        },
+        "6": {
+          "return_pct": 24.82,
+          "drawdown_pct": -7.16
+        }
+      }
     },
     {
       "date": "2020-04",
-      "bull_met": 3,
+      "bull_met": 6,
       "bear_met": 1,
-      "bull_stage": "信用接棒",
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3912.58,
+      "forward": {
+        "1": {
+          "return_pct": -1.76,
+          "drawdown_pct": -3.63
+        },
+        "3": {
+          "return_pct": 19.28,
+          "drawdown_pct": -7.16
+        },
+        "6": {
+          "return_pct": 19.28,
+          "drawdown_pct": -7.16
+        }
+      }
     },
     {
       "date": "2020-05",
-      "bull_met": 3,
-      "bear_met": 1,
+      "bull_met": 5,
+      "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3867.02,
+      "forward": {
+        "1": {
+          "return_pct": 4.85,
+          "drawdown_pct": -2.27
+        },
+        "3": {
+          "return_pct": 21.27,
+          "drawdown_pct": -7.16
+        },
+        "6": {
+          "return_pct": 24.9,
+          "drawdown_pct": -7.16
+        }
+      }
     },
     {
       "date": "2020-06",
-      "bull_met": 2,
-      "bear_met": 1,
+      "bull_met": 5,
+      "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4163.96,
+      "forward": {
+        "1": {
+          "return_pct": 10.53,
+          "drawdown_pct": -7.16
+        },
+        "3": {
+          "return_pct": 8.0,
+          "drawdown_pct": -7.16
+        },
+        "6": {
+          "return_pct": 22.68,
+          "drawdown_pct": -7.16
+        }
+      }
     },
     {
       "date": "2020-07",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4695.05,
+      "forward": {
+        "1": {
+          "return_pct": 0.94,
+          "drawdown_pct": -2.96
+        },
+        "3": {
+          "return_pct": -1.59,
+          "drawdown_pct": -5.8
+        },
+        "6": {
+          "return_pct": 12.17,
+          "drawdown_pct": -5.8
+        }
+      }
     },
     {
       "date": "2020-08",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4816.22,
+      "forward": {
+        "1": {
+          "return_pct": -5.26,
+          "drawdown_pct": -5.8
+        },
+        "3": {
+          "return_pct": 2.44,
+          "drawdown_pct": -5.8
+        },
+        "6": {
+          "return_pct": 10.22,
+          "drawdown_pct": -8.11
+        }
+      }
     },
     {
       "date": "2020-09",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4587.4,
+      "forward": {
+        "1": {
+          "return_pct": 0.3,
+          "drawdown_pct": -3.06
+        },
+        "3": {
+          "return_pct": 11.33,
+          "drawdown_pct": -3.5
+        },
+        "6": {
+          "return_pct": 7.84,
+          "drawdown_pct": -15.18
+        }
+      }
     },
     {
       "date": "2020-10",
-      "bull_met": 3,
-      "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_met": 2,
+      "bear_met": 2,
+      "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4695.33,
+      "forward": {
+        "1": {
+          "return_pct": 5.07,
+          "drawdown_pct": -2.5
+        },
+        "3": {
+          "return_pct": 13.37,
+          "drawdown_pct": -4.87
+        },
+        "6": {
+          "return_pct": 8.53,
+          "drawdown_pct": -15.18
+        }
+      }
     },
     {
       "date": "2020-11",
       "bull_met": 3,
-      "bear_met": 1,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4960.25,
+      "forward": {
+        "1": {
+          "return_pct": 2.85,
+          "drawdown_pct": -3.5
+        },
+        "3": {
+          "return_pct": 5.32,
+          "drawdown_pct": -8.11
+        },
+        "6": {
+          "return_pct": 5.22,
+          "drawdown_pct": -15.18
+        }
+      }
     },
     {
       "date": "2020-12",
@@ -386,7 +706,21 @@
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 5211.29,
+      "forward": {
+        "1": {
+          "return_pct": 1.6,
+          "drawdown_pct": -4.87
+        },
+        "3": {
+          "return_pct": -4.16,
+          "drawdown_pct": -15.18
+        },
+        "6": {
+          "return_pct": -0.83,
+          "drawdown_pct": -15.18
+        }
+      }
     },
     {
       "date": "2021-01",
@@ -394,231 +728,637 @@
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 5351.97,
+      "forward": {
+        "1": {
+          "return_pct": -1.49,
+          "drawdown_pct": -8.11
+        },
+        "3": {
+          "return_pct": -5.43,
+          "drawdown_pct": -15.18
+        },
+        "6": {
+          "return_pct": -11.19,
+          "drawdown_pct": -18.19
+        }
+      }
     },
     {
       "date": "2021-02",
       "bull_met": 2,
-      "bear_met": 2,
+      "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 5336.76,
+      "forward": {
+        "1": {
+          "return_pct": -6.84,
+          "drawdown_pct": -9.65
+        },
+        "3": {
+          "return_pct": -1.61,
+          "drawdown_pct": -9.65
+        },
+        "6": {
+          "return_pct": -11.32,
+          "drawdown_pct": -12.86
+        }
+      }
     },
     {
       "date": "2021-03",
       "bull_met": 1,
-      "bear_met": 4,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
-      "bear_stage": "信用先缩",
-      "hs300": null
+      "bear_stage": "条件未齐",
+      "hs300": 5048.36,
+      "forward": {
+        "1": {
+          "return_pct": 0.25,
+          "drawdown_pct": -4.3
+        },
+        "3": {
+          "return_pct": 2.22,
+          "drawdown_pct": -4.89
+        },
+        "6": {
+          "return_pct": -4.78,
+          "drawdown_pct": -11.05
+        }
+      }
     },
     {
       "date": "2021-04",
-      "bull_met": 1,
-      "bear_met": 4,
+      "bull_met": 0,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
-      "hs300": null
+      "hs300": 5123.49,
+      "forward": {
+        "1": {
+          "return_pct": 5.34,
+          "drawdown_pct": -1.36
+        },
+        "3": {
+          "return_pct": -4.94,
+          "drawdown_pct": -11.05
+        },
+        "6": {
+          "return_pct": -3.01,
+          "drawdown_pct": -11.05
+        }
+      }
     },
     {
       "date": "2021-05",
       "bull_met": 1,
       "bear_met": 5,
       "bull_stage": "条件未齐",
-      "bear_stage": "主跌条件",
-      "hs300": null
+      "bear_stage": "信用先缩",
+      "hs300": 5331.57,
+      "forward": {
+        "1": {
+          "return_pct": -2.2,
+          "drawdown_pct": -4.89
+        },
+        "3": {
+          "return_pct": -10.04,
+          "drawdown_pct": -11.05
+        },
+        "6": {
+          "return_pct": -9.54,
+          "drawdown_pct": -11.05
+        }
+      }
     },
     {
       "date": "2021-06",
       "bull_met": 1,
-      "bear_met": 5,
+      "bear_met": 6,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 5224.04,
+      "forward": {
+        "1": {
+          "return_pct": -8.0,
+          "drawdown_pct": -9.15
+        },
+        "3": {
+          "return_pct": -6.95,
+          "drawdown_pct": -9.15
+        },
+        "6": {
+          "return_pct": -5.53,
+          "drawdown_pct": -9.15
+        }
+      }
     },
     {
       "date": "2021-07",
-      "bull_met": 1,
+      "bull_met": 2,
       "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 4811.17,
+      "forward": {
+        "1": {
+          "return_pct": -2.6,
+          "drawdown_pct": -5.43
+        },
+        "3": {
+          "return_pct": -0.51,
+          "drawdown_pct": -5.43
+        },
+        "6": {
+          "return_pct": -7.5,
+          "drawdown_pct": -10.23
+        }
+      }
     },
     {
       "date": "2021-08",
-      "bull_met": 1,
+      "bull_met": 3,
       "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 4805.61,
+      "forward": {
+        "1": {
+          "return_pct": -0.06,
+          "drawdown_pct": -4.11
+        },
+        "3": {
+          "return_pct": -0.77,
+          "drawdown_pct": -4.11
+        },
+        "6": {
+          "return_pct": -5.91,
+          "drawdown_pct": -10.91
+        }
+      }
     },
     {
       "date": "2021-09",
-      "bull_met": 1,
+      "bull_met": 3,
       "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 4866.38,
+      "forward": {
+        "1": {
+          "return_pct": -0.43,
+          "drawdown_pct": -2.32
+        },
+        "3": {
+          "return_pct": 0.21,
+          "drawdown_pct": -4.0
+        },
+        "6": {
+          "return_pct": -14.35,
+          "drawdown_pct": -21.64
+        }
+      }
     },
     {
       "date": "2021-10",
-      "bull_met": 1,
-      "bear_met": 4,
+      "bull_met": 0,
+      "bear_met": 6,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 4908.77,
+      "forward": {
+        "1": {
+          "return_pct": -1.2,
+          "drawdown_pct": -1.72
+        },
+        "3": {
+          "return_pct": -6.68,
+          "drawdown_pct": -10.23
+        },
+        "6": {
+          "return_pct": -17.88,
+          "drawdown_pct": -25.57
+        }
+      }
     },
     {
       "date": "2021-11",
       "bull_met": 1,
-      "bear_met": 4,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 4832.03,
+      "forward": {
+        "1": {
+          "return_pct": 1.99,
+          "drawdown_pct": -4.0
+        },
+        "3": {
+          "return_pct": -5.41,
+          "drawdown_pct": -10.91
+        },
+        "6": {
+          "return_pct": -15.53,
+          "drawdown_pct": -25.57
+        }
+      }
     },
     {
       "date": "2021-12",
-      "bull_met": 2,
-      "bear_met": 4,
+      "bull_met": 3,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 4940.37,
+      "forward": {
+        "1": {
+          "return_pct": -7.2,
+          "drawdown_pct": -7.2
+        },
+        "3": {
+          "return_pct": -14.14,
+          "drawdown_pct": -18.99
+        },
+        "6": {
+          "return_pct": -8.8,
+          "drawdown_pct": -23.05
+        }
+      }
     },
     {
       "date": "2022-01",
-      "bull_met": 2,
-      "bear_met": 4,
+      "bull_met": 3,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 4563.77,
+      "forward": {
+        "1": {
+          "return_pct": -1.13,
+          "drawdown_pct": -2.64
+        },
+        "3": {
+          "return_pct": -13.33,
+          "drawdown_pct": -18.66
+        },
+        "6": {
+          "return_pct": -10.01,
+          "drawdown_pct": -18.66
+        }
+      }
     },
     {
       "date": "2022-02",
       "bull_met": 3,
-      "bear_met": 3,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
-      "hs300": null
+      "hs300": 4581.65,
+      "forward": {
+        "1": {
+          "return_pct": -8.6,
+          "drawdown_pct": -13.76
+        },
+        "3": {
+          "return_pct": -11.43,
+          "drawdown_pct": -18.09
+        },
+        "6": {
+          "return_pct": -11.71,
+          "drawdown_pct": -18.09
+        }
+      }
     },
     {
       "date": "2022-03",
-      "bull_met": 5,
-      "bear_met": 1,
+      "bull_met": 4,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
+      "bear_stage": "主跌条件",
+      "hs300": 4222.6,
+      "forward": {
+        "1": {
+          "return_pct": -6.08,
+          "drawdown_pct": -11.51
+        },
+        "3": {
+          "return_pct": 4.88,
+          "drawdown_pct": -11.51
+        },
+        "6": {
+          "return_pct": -11.02,
+          "drawdown_pct": -15.37
+        }
+      }
     },
     {
       "date": "2022-04",
-      "bull_met": 5,
-      "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_met": 6,
+      "bear_met": 2,
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4016.24,
+      "forward": {
+        "1": {
+          "return_pct": 2.03,
+          "drawdown_pct": -3.31
+        },
+        "3": {
+          "return_pct": 3.99,
+          "drawdown_pct": -7.25
+        },
+        "6": {
+          "return_pct": -12.51,
+          "drawdown_pct": -21.96
+        }
+      }
     },
     {
       "date": "2022-05",
-      "bull_met": 3,
+      "bull_met": 7,
       "bear_met": 1,
-      "bull_stage": "信用接棒",
+      "bull_stage": "资金进场",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4091.52,
+      "forward": {
+        "1": {
+          "return_pct": 9.84,
+          "drawdown_pct": -1.54
+        },
+        "3": {
+          "return_pct": -0.11,
+          "drawdown_pct": -9.54
+        },
+        "6": {
+          "return_pct": -5.64,
+          "drawdown_pct": -21.96
+        }
+      }
     },
     {
       "date": "2022-06",
-      "bull_met": 4,
-      "bear_met": 0,
+      "bull_met": 5,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4485.01,
+      "forward": {
+        "1": {
+          "return_pct": -6.64,
+          "drawdown_pct": -7.25
+        },
+        "3": {
+          "return_pct": -14.82,
+          "drawdown_pct": -15.37
+        },
+        "6": {
+          "return_pct": -13.32,
+          "drawdown_pct": -21.96
+        }
+      }
     },
     {
       "date": "2022-07",
       "bull_met": 4,
-      "bear_met": 0,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4170.1,
+      "forward": {
+        "1": {
+          "return_pct": -2.62,
+          "drawdown_pct": -3.35
+        },
+        "3": {
+          "return_pct": -16.23,
+          "drawdown_pct": -16.8
+        },
+        "6": {
+          "return_pct": -0.76,
+          "drawdown_pct": -16.8
+        }
+      }
     },
     {
       "date": "2022-08",
-      "bull_met": 4,
-      "bear_met": 0,
+      "bull_met": 5,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4078.84,
+      "forward": {
+        "1": {
+          "return_pct": -5.91,
+          "drawdown_pct": -7.45
+        },
+        "3": {
+          "return_pct": -4.72,
+          "drawdown_pct": -14.65
+        },
+        "6": {
+          "return_pct": 0.64,
+          "drawdown_pct": -14.65
+        }
+      }
     },
     {
       "date": "2022-09",
-      "bull_met": 3,
-      "bear_met": 0,
+      "bull_met": 5,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3804.89,
+      "forward": {
+        "1": {
+          "return_pct": -5.7,
+          "drawdown_pct": -8.78
+        },
+        "3": {
+          "return_pct": 4.05,
+          "drawdown_pct": -8.78
+        },
+        "6": {
+          "return_pct": 8.87,
+          "drawdown_pct": -8.78
+        }
+      }
     },
     {
       "date": "2022-10",
-      "bull_met": 2,
+      "bull_met": 4,
       "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3508.7,
+      "forward": {
+        "1": {
+          "return_pct": 6.02,
+          "drawdown_pct": -3.43
+        },
+        "3": {
+          "return_pct": 14.38,
+          "drawdown_pct": -4.25
+        },
+        "6": {
+          "return_pct": 10.87,
+          "drawdown_pct": -6.24
+        }
+      }
     },
     {
       "date": "2022-11",
-      "bull_met": 2,
-      "bear_met": 1,
+      "bull_met": 3,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3853.04,
+      "forward": {
+        "1": {
+          "return_pct": -0.59,
+          "drawdown_pct": -4.25
+        },
+        "3": {
+          "return_pct": 4.49,
+          "drawdown_pct": -4.25
+        },
+        "6": {
+          "return_pct": -2.47,
+          "drawdown_pct": -9.59
+        }
+      }
     },
     {
       "date": "2022-12",
       "bull_met": 3,
-      "bear_met": 1,
-      "bull_stage": "信用接棒",
+      "bear_met": 2,
+      "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3871.63,
+      "forward": {
+        "1": {
+          "return_pct": 6.92,
+          "drawdown_pct": -1.06
+        },
+        "3": {
+          "return_pct": 4.19,
+          "drawdown_pct": -6.24
+        },
+        "6": {
+          "return_pct": -1.17,
+          "drawdown_pct": -9.81
+        }
+      }
     },
     {
       "date": "2023-01",
       "bull_met": 4,
-      "bear_met": 0,
+      "bear_met": 2,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4156.86,
+      "forward": {
+        "1": {
+          "return_pct": -3.01,
+          "drawdown_pct": -3.85
+        },
+        "3": {
+          "return_pct": -3.98,
+          "drawdown_pct": -6.12
+        },
+        "6": {
+          "return_pct": -4.32,
+          "drawdown_pct": -9.69
+        }
+      }
     },
     {
       "date": "2023-02",
-      "bull_met": 4,
+      "bull_met": 6,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4069.46,
+      "forward": {
+        "1": {
+          "return_pct": -1.84,
+          "drawdown_pct": -4.64
+        },
+        "3": {
+          "return_pct": -7.96,
+          "drawdown_pct": -8.73
+        },
+        "6": {
+          "return_pct": -8.76,
+          "drawdown_pct": -11.18
+        }
+      }
     },
     {
       "date": "2023-03",
-      "bull_met": 3,
+      "bull_met": 5,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4050.93,
+      "forward": {
+        "1": {
+          "return_pct": -1.5,
+          "drawdown_pct": -4.87
+        },
+        "3": {
+          "return_pct": -6.07,
+          "drawdown_pct": -8.95
+        },
+        "6": {
+          "return_pct": -9.8,
+          "drawdown_pct": -11.76
+        }
+      }
     },
     {
       "date": "2023-04",
-      "bull_met": 2,
-      "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_met": 5,
+      "bear_met": 0,
+      "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4029.09,
+      "forward": {
+        "1": {
+          "return_pct": -5.75,
+          "drawdown_pct": -6.5
+        },
+        "3": {
+          "return_pct": -0.39,
+          "drawdown_pct": -6.73
+        },
+        "6": {
+          "return_pct": -11.36,
+          "drawdown_pct": -14.48
+        }
+      }
     },
     {
       "date": "2023-05",
-      "bull_met": 2,
+      "bull_met": 4,
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3798.54,
+      "forward": {
+        "1": {
+          "return_pct": 0.93,
+          "drawdown_pct": -3.88
+        },
+        "3": {
+          "return_pct": -1.09,
+          "drawdown_pct": -8.06
+        },
+        "6": {
+          "return_pct": -8.16,
+          "drawdown_pct": -13.59
+        }
+      }
     },
     {
       "date": "2023-06",
@@ -626,349 +1366,4530 @@
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3842.45,
+      "forward": {
+        "1": {
+          "return_pct": 3.13,
+          "drawdown_pct": -2.41
+        },
+        "3": {
+          "return_pct": -5.22,
+          "drawdown_pct": -8.66
+        },
+        "6": {
+          "return_pct": -11.86,
+          "drawdown_pct": -17.98
+        }
+      }
     },
     {
       "date": "2023-07",
-      "bull_met": 3,
-      "bear_met": 2,
+      "bull_met": 4,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4014.63,
+      "forward": {
+        "1": {
+          "return_pct": -5.82,
+          "drawdown_pct": -8.06
+        },
+        "3": {
+          "return_pct": -10.64,
+          "drawdown_pct": -13.59
+        },
+        "6": {
+          "return_pct": -19.58,
+          "drawdown_pct": -20.03
+        }
+      }
     },
     {
       "date": "2023-08",
-      "bull_met": 3,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3765.27,
+      "forward": {
+        "1": {
+          "return_pct": -2.69,
+          "drawdown_pct": -4.59
+        },
+        "3": {
+          "return_pct": -7.79,
+          "drawdown_pct": -9.74
+        },
+        "6": {
+          "return_pct": -7.26,
+          "drawdown_pct": -17.39
+        }
+      }
     },
     {
       "date": "2023-09",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3689.52,
+      "forward": {
+        "1": {
+          "return_pct": -3.05,
+          "drawdown_pct": -6.16
+        },
+        "3": {
+          "return_pct": -6.88,
+          "drawdown_pct": -10.94
+        },
+        "6": {
+          "return_pct": -4.0,
+          "drawdown_pct": -14.12
+        }
+      }
     },
     {
       "date": "2023-10",
-      "bull_met": 4,
+      "bull_met": 6,
       "bear_met": 2,
-      "bull_stage": "条件未齐",
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3572.51,
+      "forward": {
+        "1": {
+          "return_pct": -2.1,
+          "drawdown_pct": -3.97
+        },
+        "3": {
+          "return_pct": -9.96,
+          "drawdown_pct": -11.49
+        },
+        "6": {
+          "return_pct": 0.93,
+          "drawdown_pct": -12.47
+        }
+      }
     },
     {
       "date": "2023-11",
-      "bull_met": 4,
+      "bull_met": 6,
       "bear_met": 2,
-      "bull_stage": "条件未齐",
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3496.2,
+      "forward": {
+        "1": {
+          "return_pct": -1.49,
+          "drawdown_pct": -5.32
+        },
+        "3": {
+          "return_pct": 0.95,
+          "drawdown_pct": -8.71
+        },
+        "6": {
+          "return_pct": 2.79,
+          "drawdown_pct": -8.71
+        }
+      }
     },
     {
       "date": "2023-12",
-      "bull_met": 3,
-      "bear_met": 2,
+      "bull_met": 4,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3431.11,
+      "forward": {
+        "1": {
+          "return_pct": -5.05,
+          "drawdown_pct": -5.05
+        },
+        "3": {
+          "return_pct": 4.46,
+          "drawdown_pct": -6.1
+        },
+        "6": {
+          "return_pct": 2.22,
+          "drawdown_pct": -6.42
+        }
+      }
     },
     {
       "date": "2024-01",
-      "bull_met": 4,
-      "bear_met": 1,
+      "bull_met": 3,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3215.35,
+      "forward": {
+        "1": {
+          "return_pct": 9.27,
+          "drawdown_pct": -1.27
+        },
+        "3": {
+          "return_pct": 12.02,
+          "drawdown_pct": -3.54
+        },
+        "6": {
+          "return_pct": 6.97,
+          "drawdown_pct": -8.71
+        }
+      }
     },
     {
       "date": "2024-02",
-      "bull_met": 3,
-      "bear_met": 1,
+      "bull_met": 5,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
-      "bear_stage": "信用先缩",
-      "hs300": null
+      "bear_stage": "条件未齐",
+      "hs300": 3516.08,
+      "forward": {
+        "1": {
+          "return_pct": -0.01,
+          "drawdown_pct": -2.8
+        },
+        "3": {
+          "return_pct": 1.19,
+          "drawdown_pct": -3.54
+        },
+        "6": {
+          "return_pct": -6.12,
+          "drawdown_pct": -11.2
+        }
+      }
     },
     {
       "date": "2024-03",
-      "bull_met": 3,
+      "bull_met": 5,
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
-      "hs300": null
+      "hs300": 3537.48,
+      "forward": {
+        "1": {
+          "return_pct": 0.24,
+          "drawdown_pct": -3.33
+        },
+        "3": {
+          "return_pct": -3.73,
+          "drawdown_pct": -6.42
+        },
+        "6": {
+          "return_pct": 11.74,
+          "drawdown_pct": -14.41
+        }
+      }
     },
     {
       "date": "2024-04",
-      "bull_met": 3,
-      "bear_met": 1,
+      "bull_met": 4,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
-      "hs300": null
+      "hs300": 3604.39,
+      "forward": {
+        "1": {
+          "return_pct": -2.13,
+          "drawdown_pct": -3.01
+        },
+        "3": {
+          "return_pct": -5.9,
+          "drawdown_pct": -8.71
+        },
+        "6": {
+          "return_pct": 6.37,
+          "drawdown_pct": -14.41
+        }
+      }
     },
     {
       "date": "2024-05",
       "bull_met": 3,
       "bear_met": 2,
       "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
+      "bear_stage": "信用先缩",
+      "hs300": 3579.93,
+      "forward": {
+        "1": {
+          "return_pct": -3.54,
+          "drawdown_pct": -4.47
+        },
+        "3": {
+          "return_pct": -7.45,
+          "drawdown_pct": -9.35
+        },
+        "6": {
+          "return_pct": 9.14,
+          "drawdown_pct": -12.62
+        }
+      }
     },
     {
       "date": "2024-06",
-      "bull_met": 3,
-      "bear_met": 2,
+      "bull_met": 2,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3461.66,
+      "forward": {
+        "1": {
+          "return_pct": -1.04,
+          "drawdown_pct": -4.79
+        },
+        "3": {
+          "return_pct": 15.52,
+          "drawdown_pct": -10.73
+        },
+        "6": {
+          "return_pct": 13.13,
+          "drawdown_pct": -10.99
+        }
+      }
     },
     {
       "date": "2024-07",
-      "bull_met": 3,
-      "bear_met": 2,
+      "bull_met": 4,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3442.08,
+      "forward": {
+        "1": {
+          "return_pct": -2.86,
+          "drawdown_pct": -4.14
+        },
+        "3": {
+          "return_pct": 13.8,
+          "drawdown_pct": -10.99
+        },
+        "6": {
+          "return_pct": 11.63,
+          "drawdown_pct": -12.54
+        }
+      }
     },
     {
       "date": "2024-08",
-      "bull_met": 3,
-      "bear_met": 2,
+      "bull_met": 4,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3321.43,
+      "forward": {
+        "1": {
+          "return_pct": 23.06,
+          "drawdown_pct": -3.49
+        },
+        "3": {
+          "return_pct": 19.96,
+          "drawdown_pct": -10.99
+        },
+        "6": {
+          "return_pct": 19.14,
+          "drawdown_pct": -12.54
+        }
+      }
     },
     {
       "date": "2024-09",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4017.86,
+      "forward": {
+        "1": {
+          "return_pct": -8.58,
+          "drawdown_pct": -10.99
+        },
+        "3": {
+          "return_pct": -7.55,
+          "drawdown_pct": -10.99
+        },
+        "6": {
+          "return_pct": -8.66,
+          "drawdown_pct": -12.54
+        }
+      }
     },
     {
       "date": "2024-10",
-      "bull_met": 5,
-      "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_met": 6,
+      "bear_met": 2,
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3891.04,
+      "forward": {
+        "1": {
+          "return_pct": 0.68,
+          "drawdown_pct": -7.37
+        },
+        "3": {
+          "return_pct": -1.88,
+          "drawdown_pct": -10.21
+        },
+        "6": {
+          "return_pct": -3.07,
+          "drawdown_pct": -13.42
+        }
+      }
     },
     {
       "date": "2024-11",
-      "bull_met": 5,
+      "bull_met": 7,
       "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_stage": "资金进场",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3916.58,
+      "forward": {
+        "1": {
+          "return_pct": -0.32,
+          "drawdown_pct": -2.9
+        },
+        "3": {
+          "return_pct": -1.46,
+          "drawdown_pct": -7.6
+        },
+        "6": {
+          "return_pct": -2.72,
+          "drawdown_pct": -10.9
+        }
+      }
     },
     {
       "date": "2024-12",
-      "bull_met": 4,
+      "bull_met": 7,
       "bear_met": 1,
-      "bull_stage": "条件未齐",
+      "bull_stage": "资金进场",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3934.91,
+      "forward": {
+        "1": {
+          "return_pct": -0.09,
+          "drawdown_pct": -2.56
+        },
+        "3": {
+          "return_pct": 1.75,
+          "drawdown_pct": -3.06
+        },
+        "6": {
+          "return_pct": 3.03,
+          "drawdown_pct": -10.49
+        }
+      }
     },
     {
       "date": "2025-01",
       "bull_met": 4,
-      "bear_met": 1,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3817.08,
+      "forward": {
+        "1": {
+          "return_pct": 2.5,
+          "drawdown_pct": -2.22
+        },
+        "3": {
+          "return_pct": -0.65,
+          "drawdown_pct": -10.49
+        },
+        "6": {
+          "return_pct": 7.39,
+          "drawdown_pct": -10.49
+        }
+      }
     },
     {
       "date": "2025-02",
-      "bull_met": 3,
-      "bear_met": 0,
-      "bull_stage": "信用接棒",
+      "bull_met": 5,
+      "bear_met": 1,
+      "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3890.05,
+      "forward": {
+        "1": {
+          "return_pct": -0.03,
+          "drawdown_pct": -3.06
+        },
+        "3": {
+          "return_pct": -1.24,
+          "drawdown_pct": -10.49
+        },
+        "6": {
+          "return_pct": 15.64,
+          "drawdown_pct": -10.49
+        }
+      }
     },
     {
       "date": "2025-03",
       "bull_met": 4,
       "bear_met": 0,
-      "bull_stage": "条件未齐",
+      "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3887.31,
+      "forward": {
+        "1": {
+          "return_pct": -3.01,
+          "drawdown_pct": -7.67
+        },
+        "3": {
+          "return_pct": 1.24,
+          "drawdown_pct": -7.67
+        },
+        "6": {
+          "return_pct": 19.37,
+          "drawdown_pct": -7.67
+        }
+      }
     },
     {
       "date": "2025-04",
-      "bull_met": 5,
-      "bear_met": 0,
-      "bull_stage": "主升条件",
+      "bull_met": 3,
+      "bear_met": 1,
+      "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3770.57,
+      "forward": {
+        "1": {
+          "return_pct": 0.83,
+          "drawdown_pct": -2.71
+        },
+        "3": {
+          "return_pct": 7.01,
+          "drawdown_pct": -2.71
+        },
+        "6": {
+          "return_pct": 21.85,
+          "drawdown_pct": -4.15
+        }
+      }
     },
     {
       "date": "2025-05",
-      "bull_met": 4,
+      "bull_met": 7,
       "bear_met": 0,
-      "bull_stage": "信用接棒",
+      "bull_stage": "主升条件",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3840.23,
+      "forward": {
+        "1": {
+          "return_pct": 2.18,
+          "drawdown_pct": -1.32
+        },
+        "3": {
+          "return_pct": 16.74,
+          "drawdown_pct": -2.34
+        },
+        "6": {
+          "return_pct": 17.51,
+          "drawdown_pct": -6.31
+        }
+      }
     },
     {
       "date": "2025-06",
-      "bull_met": 4,
+      "bull_met": 6,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 3936.08,
+      "forward": {
+        "1": {
+          "return_pct": 3.37,
+          "drawdown_pct": -1.84
+        },
+        "3": {
+          "return_pct": 17.7,
+          "drawdown_pct": -3.5
+        },
+        "6": {
+          "return_pct": 17.43,
+          "drawdown_pct": -6.31
+        }
+      }
     },
     {
       "date": "2025-07",
-      "bull_met": 4,
+      "bull_met": 6,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4075.59,
+      "forward": {
+        "1": {
+          "return_pct": 10.9,
+          "drawdown_pct": -1.86
+        },
+        "3": {
+          "return_pct": 14.45,
+          "drawdown_pct": -4.15
+        },
+        "6": {
+          "return_pct": 16.06,
+          "drawdown_pct": -6.31
+        }
+      }
     },
     {
       "date": "2025-08",
       "bull_met": 5,
       "bear_met": 0,
-      "bull_stage": "主升条件",
+      "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4496.76,
+      "forward": {
+        "1": {
+          "return_pct": 2.59,
+          "drawdown_pct": -3.5
+        },
+        "3": {
+          "return_pct": 0.07,
+          "drawdown_pct": -6.31
+        },
+        "6": {
+          "return_pct": 4.13,
+          "drawdown_pct": -6.31
+        }
+      }
     },
     {
       "date": "2025-09",
-      "bull_met": 5,
-      "bear_met": 0,
-      "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
-    },
-    {
-      "date": "2025-10",
-      "bull_met": 4,
-      "bear_met": 0,
-      "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
-    },
-    {
-      "date": "2025-11",
-      "bull_met": 2,
-      "bear_met": 1,
-      "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
-    },
-    {
-      "date": "2025-12",
-      "bull_met": 0,
-      "bear_met": 2,
-      "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
-    },
-    {
-      "date": "2026-01",
-      "bull_met": 1,
-      "bear_met": 1,
-      "bull_stage": "信用接棒",
-      "bear_stage": "条件未齐",
-      "hs300": null
-    },
-    {
-      "date": "2026-02",
-      "bull_met": 3,
+      "bull_met": 6,
       "bear_met": 0,
       "bull_stage": "主升条件",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4640.69,
+      "forward": {
+        "1": {
+          "return_pct": -1.46,
+          "drawdown_pct": -4.15
+        },
+        "3": {
+          "return_pct": -1.69,
+          "drawdown_pct": -6.31
+        },
+        "6": {
+          "return_pct": -5.51,
+          "drawdown_pct": -7.78
+        }
+      }
+    },
+    {
+      "date": "2025-10",
+      "bull_met": 6,
+      "bear_met": 0,
+      "bull_stage": "资金进场",
+      "bear_stage": "条件未齐",
+      "hs300": 4640.67,
+      "forward": {
+        "1": {
+          "return_pct": -2.72,
+          "drawdown_pct": -5.4
+        },
+        "3": {
+          "return_pct": 1.14,
+          "drawdown_pct": -5.4
+        },
+        "6": {
+          "return_pct": 3.31,
+          "drawdown_pct": -7.78
+        }
+      }
+    },
+    {
+      "date": "2025-11",
+      "bull_met": 3,
+      "bear_met": 1,
+      "bull_stage": "条件未齐",
+      "bear_stage": "条件未齐",
+      "hs300": 4526.66,
+      "forward": {
+        "1": {
+          "return_pct": 1.17,
+          "drawdown_pct": -2.69
+        },
+        "3": {
+          "return_pct": 2.93,
+          "drawdown_pct": -3.86
+        },
+        "6": {
+          "return_pct": 6.9,
+          "drawdown_pct": -7.78
+        }
+      }
+    },
+    {
+      "date": "2025-12",
+      "bull_met": 2,
+      "bear_met": 2,
+      "bull_stage": "条件未齐",
+      "bear_stage": "条件未齐",
+      "hs300": 4629.94,
+      "forward": {
+        "1": {
+          "return_pct": -0.24,
+          "drawdown_pct": -1.84
+        },
+        "3": {
+          "return_pct": -5.67,
+          "drawdown_pct": -7.78
+        },
+        "6": {
+          "return_pct": 5.55,
+          "drawdown_pct": -7.78
+        }
+      }
+    },
+    {
+      "date": "2026-01",
+      "bull_met": 2,
+      "bear_met": 2,
+      "bull_stage": "条件未齐",
+      "bear_stage": "条件未齐",
+      "hs300": 4706.34,
+      "forward": {
+        "1": {
+          "return_pct": 2.27,
+          "drawdown_pct": -1.35
+        },
+        "3": {
+          "return_pct": 4.37,
+          "drawdown_pct": -6.71
+        },
+        "6": {
+          "return_pct": -0.39,
+          "drawdown_pct": -10.49
+        }
+      }
+    },
+    {
+      "date": "2026-02",
+      "bull_met": 2,
+      "bear_met": 3,
+      "bull_stage": "信用接棒",
+      "bear_stage": "条件未齐",
+      "hs300": 4710.65,
+      "forward": {
+        "1": {
+          "return_pct": -5.89,
+          "drawdown_pct": -6.57
+        },
+        "3": {
+          "return_pct": 3.46,
+          "drawdown_pct": -6.57
+        },
+        "6": {
+          "return_pct": -2.19,
+          "drawdown_pct": -10.49
+        }
+      }
     },
     {
       "date": "2026-03",
-      "bull_met": 2,
-      "bear_met": 0,
-      "bull_stage": "条件未齐",
+      "bull_met": 4,
+      "bear_met": 2,
+      "bull_stage": "主升条件",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4450.05,
+      "forward": {
+        "1": {
+          "return_pct": 6.21,
+          "drawdown_pct": -1.89
+        },
+        "3": {
+          "return_pct": 10.02,
+          "drawdown_pct": -5.7
+        },
+        "6": {
+          "return_pct": -3.72,
+          "drawdown_pct": -14.21
+        }
+      }
     },
     {
       "date": "2026-04",
-      "bull_met": 2,
-      "bear_met": 0,
+      "bull_met": 4,
+      "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4807.31,
+      "forward": {
+        "1": {
+          "return_pct": 0.31,
+          "drawdown_pct": -4.31
+        },
+        "3": {
+          "return_pct": -5.92,
+          "drawdown_pct": -10.49
+        },
+        "6": {
+          "return_pct": -18.28,
+          "drawdown_pct": -21.23
+        }
+      }
     },
     {
       "date": "2026-05",
-      "bull_met": 1,
-      "bear_met": 1,
+      "bull_met": 3,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
-      "bear_stage": "信用先缩",
-      "hs300": null
+      "bear_stage": "条件未齐",
+      "hs300": 4892.12,
+      "forward": {
+        "1": {
+          "return_pct": 2.79,
+          "drawdown_pct": -4.56
+        },
+        "3": {
+          "return_pct": -4.52,
+          "drawdown_pct": -10.49
+        },
+        "6": {
+          "return_pct": -15.07,
+          "drawdown_pct": -22.95
+        }
+      }
     },
     {
       "date": "2026-06",
-      "bull_met": 1,
-      "bear_met": 1,
+      "bull_met": 2,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
-      "hs300": null
+      "hs300": 4979.43,
+      "forward": {
+        "1": {
+          "return_pct": -7.48,
+          "drawdown_pct": -8.67
+        },
+        "3": {
+          "return_pct": -12.13,
+          "drawdown_pct": -12.47
+        }
+      }
     },
     {
       "date": "2026-07",
       "bull_met": 1,
-      "bear_met": 2,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
-      "bear_stage": "条件未齐",
-      "hs300": null
+      "bear_stage": "信用先缩",
+      "hs300": 4588.2,
+      "forward": {
+        "1": {
+          "return_pct": 1.8,
+          "drawdown_pct": -3.99
+        },
+        "3": {
+          "return_pct": -12.28,
+          "drawdown_pct": -15.94
+        }
+      }
     },
     {
       "date": "2026-08",
       "bull_met": 1,
-      "bear_met": 2,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4625.09,
+      "forward": {
+        "1": {
+          "return_pct": -5.5,
+          "drawdown_pct": -5.87
+        },
+        "3": {
+          "return_pct": -10.78,
+          "drawdown_pct": -15.47
+        }
+      }
     },
     {
       "date": "2026-09",
       "bull_met": 1,
+      "bear_met": 3,
+      "bull_stage": "条件未齐",
+      "bear_stage": "条件未齐",
+      "hs300": 4357.62,
+      "forward": {
+        "1": {
+          "return_pct": -7.53,
+          "drawdown_pct": -7.68
+        }
+      }
+    },
+    {
+      "date": "2026-10",
+      "bull_met": 1,
+      "bear_met": 3,
+      "bull_stage": "条件未齐",
+      "bear_stage": "条件未齐",
+      "hs300": 3985.5,
+      "forward": {
+        "1": {
+          "return_pct": 2.42,
+          "drawdown_pct": -5.23
+        }
+      }
+    },
+    {
+      "date": "2026-11",
+      "bull_met": 3,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
-      "hs300": null
+      "hs300": 4114.32,
+      "forward": {}
     }
   ],
-  "updated_at": "2026-11-23T15:50:00",
+  "history_method": "publication_cutoff",
+  "release_dates": {
+    "m1_yoy": {
+      "2026-10": "2026-11-13",
+      "2026-09": "2026-10-14",
+      "2026-08": "2026-09-14",
+      "2026-07": "2026-08-14",
+      "2026-06": "2026-07-15",
+      "2026-05": "2026-06-12",
+      "2026-04": "2026-05-14",
+      "2026-03": "2026-04-13",
+      "2026-02": "2026-03-13",
+      "2026-01": "2026-02-13",
+      "2025-12": "2026-01-15",
+      "2025-11": "2025-12-12"
+    },
+    "m2_yoy": {
+      "2026-10": "2026-11-13",
+      "2026-09": "2026-10-14",
+      "2026-08": "2026-09-14",
+      "2026-07": "2026-08-14",
+      "2026-06": "2026-07-15",
+      "2026-05": "2026-06-12",
+      "2026-04": "2026-05-14",
+      "2026-03": "2026-04-13",
+      "2026-02": "2026-03-13",
+      "2026-01": "2026-02-13",
+      "2025-12": "2026-01-15",
+      "2025-11": "2025-12-12"
+    },
+    "credit_yoy": {
+      "2026-10": "2026-11-13",
+      "2026-09": "2026-10-14",
+      "2026-08": "2026-09-14",
+      "2026-07": "2026-08-14",
+      "2026-06": "2026-07-15",
+      "2026-05": "2026-06-12",
+      "2026-04": "2026-05-14",
+      "2026-03": "2026-04-13",
+      "2026-02": "2026-03-13",
+      "2026-01": "2026-02-13",
+      "2025-12": "2026-01-15",
+      "2025-11": "2025-12-12"
+    },
+    "industrial_profit_yoy": {
+      "2026-10": "2026-11-27",
+      "2026-09": "2026-10-27",
+      "2026-08": "2026-09-28",
+      "2026-07": "2026-08-27",
+      "2026-06": "2026-07-27"
+    },
+    "nominal_gdp_yoy": {
+      "2026-09": "2026-10-20",
+      "2026-06": "2026-07-16"
+    }
+  },
+  "release_dates_matched": 43,
+  "confirmations": {
+    "credit_history": [
+      {
+        "date": "2024-01",
+        "available_date": null,
+        "total_trillion": 384.32,
+        "government_trillion": 70.09,
+        "ex_government_trillion": 314.23,
+        "total_yoy": 9.5,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 10.1
+      },
+      {
+        "date": "2024-02",
+        "available_date": null,
+        "total_trillion": 385.71,
+        "government_trillion": 70.69,
+        "ex_government_trillion": 315.02,
+        "total_yoy": 9.0,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 9.7
+      },
+      {
+        "date": "2024-03",
+        "available_date": null,
+        "total_trillion": 390.32,
+        "government_trillion": 71.15,
+        "ex_government_trillion": 319.17,
+        "total_yoy": 8.7,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 9.2
+      },
+      {
+        "date": "2024-04",
+        "available_date": null,
+        "total_trillion": 389.93,
+        "government_trillion": 71.06,
+        "ex_government_trillion": 318.87,
+        "total_yoy": 8.3,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 9.1
+      },
+      {
+        "date": "2024-05",
+        "available_date": null,
+        "total_trillion": 391.93,
+        "government_trillion": 72.28,
+        "ex_government_trillion": 319.65,
+        "total_yoy": 8.4,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 8.9
+      },
+      {
+        "date": "2024-06",
+        "available_date": null,
+        "total_trillion": 395.1,
+        "government_trillion": 73.13,
+        "ex_government_trillion": 321.97,
+        "total_yoy": 8.1,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 8.3
+      },
+      {
+        "date": "2024-07",
+        "available_date": null,
+        "total_trillion": 395.72,
+        "government_trillion": 73.82,
+        "ex_government_trillion": 321.9,
+        "total_yoy": 8.2,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 8.3
+      },
+      {
+        "date": "2024-08",
+        "available_date": null,
+        "total_trillion": 398.56,
+        "government_trillion": 75.44,
+        "ex_government_trillion": 323.12,
+        "total_yoy": 8.1,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 8.1
+      },
+      {
+        "date": "2024-09",
+        "available_date": null,
+        "total_trillion": 402.19,
+        "government_trillion": 76.97,
+        "ex_government_trillion": 325.22,
+        "total_yoy": 8.0,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 7.8
+      },
+      {
+        "date": "2024-10",
+        "available_date": null,
+        "total_trillion": 403.45,
+        "government_trillion": 78.02,
+        "ex_government_trillion": 325.43,
+        "total_yoy": 7.8,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 7.7
+      },
+      {
+        "date": "2024-11",
+        "available_date": null,
+        "total_trillion": 405.6,
+        "government_trillion": 79.33,
+        "ex_government_trillion": 326.27,
+        "total_yoy": 7.8,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 7.4
+      },
+      {
+        "date": "2024-12",
+        "available_date": null,
+        "total_trillion": 408.34,
+        "government_trillion": 81.09,
+        "ex_government_trillion": 327.25,
+        "total_yoy": 8.0,
+        "ex_government_yoy": null,
+        "rmb_loans_yoy": 7.2
+      },
+      {
+        "date": "2025-01",
+        "available_date": null,
+        "total_trillion": 415.19,
+        "government_trillion": 81.78,
+        "ex_government_trillion": 333.41,
+        "total_yoy": 8.0,
+        "ex_government_yoy": 6.1,
+        "rmb_loans_yoy": 7.2
+      },
+      {
+        "date": "2025-02",
+        "available_date": null,
+        "total_trillion": 417.29,
+        "government_trillion": 83.47,
+        "ex_government_trillion": 333.82,
+        "total_yoy": 8.2,
+        "ex_government_yoy": 5.97,
+        "rmb_loans_yoy": 7.1
+      },
+      {
+        "date": "2025-03",
+        "available_date": null,
+        "total_trillion": 422.97,
+        "government_trillion": 84.96,
+        "ex_government_trillion": 338.01,
+        "total_yoy": 8.4,
+        "ex_government_yoy": 5.9,
+        "rmb_loans_yoy": 7.2
+      },
+      {
+        "date": "2025-04",
+        "available_date": null,
+        "total_trillion": 424.0,
+        "government_trillion": 85.93,
+        "ex_government_trillion": 338.07,
+        "total_yoy": 8.7,
+        "ex_government_yoy": 6.02,
+        "rmb_loans_yoy": 7.1
+      },
+      {
+        "date": "2025-05",
+        "available_date": null,
+        "total_trillion": 426.16,
+        "government_trillion": 87.39,
+        "ex_government_trillion": 338.77,
+        "total_yoy": 8.7,
+        "ex_government_yoy": 5.98,
+        "rmb_loans_yoy": 7.0
+      },
+      {
+        "date": "2025-06",
+        "available_date": null,
+        "total_trillion": 430.24,
+        "government_trillion": 88.74,
+        "ex_government_trillion": 341.5,
+        "total_yoy": 8.9,
+        "ex_government_yoy": 6.07,
+        "rmb_loans_yoy": 7.0
+      },
+      {
+        "date": "2025-07",
+        "available_date": null,
+        "total_trillion": 431.25,
+        "government_trillion": 89.99,
+        "ex_government_trillion": 341.26,
+        "total_yoy": 9.0,
+        "ex_government_yoy": 6.01,
+        "rmb_loans_yoy": 6.8
+      },
+      {
+        "date": "2025-08",
+        "available_date": null,
+        "total_trillion": 433.65,
+        "government_trillion": 91.36,
+        "ex_government_trillion": 342.29,
+        "total_yoy": 8.8,
+        "ex_government_yoy": 5.93,
+        "rmb_loans_yoy": 6.6
+      },
+      {
+        "date": "2025-09",
+        "available_date": null,
+        "total_trillion": 437.08,
+        "government_trillion": 92.55,
+        "ex_government_trillion": 344.53,
+        "total_yoy": 8.7,
+        "ex_government_yoy": 5.94,
+        "rmb_loans_yoy": 6.4
+      },
+      {
+        "date": "2025-10",
+        "available_date": null,
+        "total_trillion": 437.71,
+        "government_trillion": 93.03,
+        "ex_government_trillion": 344.68,
+        "total_yoy": 8.5,
+        "ex_government_yoy": 5.92,
+        "rmb_loans_yoy": 6.3
+      },
+      {
+        "date": "2025-11",
+        "available_date": "2025-12-12",
+        "total_trillion": 440.07,
+        "government_trillion": 94.24,
+        "ex_government_trillion": 345.83,
+        "total_yoy": 8.5,
+        "ex_government_yoy": 6.0,
+        "rmb_loans_yoy": 6.3
+      },
+      {
+        "date": "2025-12",
+        "available_date": "2026-01-15",
+        "total_trillion": 442.12,
+        "government_trillion": 94.92,
+        "ex_government_trillion": 347.2,
+        "total_yoy": 8.3,
+        "ex_government_yoy": 6.1,
+        "rmb_loans_yoy": 6.3
+      },
+      {
+        "date": "2026-01",
+        "available_date": "2026-02-13",
+        "total_trillion": 449.11,
+        "government_trillion": 95.9,
+        "ex_government_trillion": 353.21,
+        "total_yoy": 8.2,
+        "ex_government_yoy": 5.94,
+        "rmb_loans_yoy": 6.1
+      },
+      {
+        "date": "2026-02",
+        "available_date": "2026-03-13",
+        "total_trillion": 451.4,
+        "government_trillion": 97.3,
+        "ex_government_trillion": 354.1,
+        "total_yoy": 8.2,
+        "ex_government_yoy": 6.08,
+        "rmb_loans_yoy": 6.1
+      },
+      {
+        "date": "2026-03",
+        "available_date": "2026-04-13",
+        "total_trillion": 456.46,
+        "government_trillion": 98.47,
+        "ex_government_trillion": 357.99,
+        "total_yoy": 7.9,
+        "ex_government_yoy": 5.91,
+        "rmb_loans_yoy": 5.8
+      },
+      {
+        "date": "2026-04",
+        "available_date": "2026-05-14",
+        "total_trillion": 456.88,
+        "government_trillion": 99.37,
+        "ex_government_trillion": 357.51,
+        "total_yoy": 7.8,
+        "ex_government_yoy": 5.75,
+        "rmb_loans_yoy": 5.6
+      },
+      {
+        "date": "2026-05",
+        "available_date": "2026-06-12",
+        "total_trillion": 458.81,
+        "government_trillion": 100.6,
+        "ex_government_trillion": 358.21,
+        "total_yoy": 7.7,
+        "ex_government_yoy": 5.74,
+        "rmb_loans_yoy": 5.5
+      },
+      {
+        "date": "2026-06",
+        "available_date": "2026-07-15",
+        "total_trillion": 462.06,
+        "government_trillion": 101.36,
+        "ex_government_trillion": 360.7,
+        "total_yoy": 7.4,
+        "ex_government_yoy": 5.62,
+        "rmb_loans_yoy": 5.3
+      },
+      {
+        "date": "2026-07",
+        "available_date": "2026-08-14",
+        "total_trillion": 463.28,
+        "government_trillion": 102.68,
+        "ex_government_trillion": 360.6,
+        "total_yoy": 7.4,
+        "ex_government_yoy": 5.67,
+        "rmb_loans_yoy": 5.2
+      },
+      {
+        "date": "2026-08",
+        "available_date": "2026-09-14",
+        "total_trillion": 464.8,
+        "government_trillion": 103.69,
+        "ex_government_trillion": 361.11,
+        "total_yoy": 7.2,
+        "ex_government_yoy": 5.5,
+        "rmb_loans_yoy": 5.0
+      },
+      {
+        "date": "2026-09",
+        "available_date": "2026-10-14",
+        "total_trillion": 468.17,
+        "government_trillion": 105.23,
+        "ex_government_trillion": 362.94,
+        "total_yoy": 7.1,
+        "ex_government_yoy": 5.34,
+        "rmb_loans_yoy": 4.8
+      },
+      {
+        "date": "2026-10",
+        "available_date": "2026-11-13",
+        "total_trillion": 469.16,
+        "government_trillion": 106.41,
+        "ex_government_trillion": 362.75,
+        "total_yoy": 7.2,
+        "ex_government_yoy": 5.24,
+        "rmb_loans_yoy": 4.6
+      }
+    ],
+    "credit": {
+      "date": "2026-10",
+      "available_date": "2026-11-13",
+      "total_trillion": 469.16,
+      "government_trillion": 106.41,
+      "ex_government_trillion": 362.75,
+      "total_yoy": 7.2,
+      "ex_government_yoy": 5.24,
+      "rmb_loans_yoy": 4.6
+    },
+    "breadth_history": [
+      {
+        "date": "2026-10-30",
+        "eligible": 5192,
+        "above": 613,
+        "pct": 11.81,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-11-06",
+        "eligible": 5195,
+        "above": 1109,
+        "pct": 21.35,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-11-13",
+        "eligible": 5195,
+        "above": 1011,
+        "pct": 19.46,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-11-20",
+        "eligible": 5198,
+        "above": 410,
+        "pct": 7.89,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-11-27",
+        "eligible": 5202,
+        "above": 680,
+        "pct": 13.07,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-12-04",
+        "eligible": 5202,
+        "above": 750,
+        "pct": 14.42,
+        "source": "NewTruView"
+      }
+    ],
+    "breadth": {
+      "date": "2026-12-04",
+      "eligible": 5202,
+      "above": 750,
+      "pct": 14.42,
+      "source": "NewTruView",
+      "change_pp": -6.93,
+      "view": "参与面收窄"
+    },
+    "financing": {
+      "date": "2026-12-07",
+      "change_pct": -3.2,
+      "prior_percentile": 25.8,
+      "prior_count": 252
+    },
+    "etf_share_history": {
+      "510050.SH": [
+        {
+          "date": "2026-07-16",
+          "shares": 8150166800
+        },
+        {
+          "date": "2026-07-17",
+          "shares": 8237466800
+        },
+        {
+          "date": "2026-07-20",
+          "shares": 8322066800
+        },
+        {
+          "date": "2026-07-21",
+          "shares": 7476066800
+        },
+        {
+          "date": "2026-07-22",
+          "shares": 7475166800
+        },
+        {
+          "date": "2026-07-23",
+          "shares": 7829766800
+        },
+        {
+          "date": "2026-07-24",
+          "shares": 7440066800
+        },
+        {
+          "date": "2026-07-27",
+          "shares": 7619166800
+        },
+        {
+          "date": "2026-07-28",
+          "shares": 7530966800
+        },
+        {
+          "date": "2026-07-29",
+          "shares": 7340166800
+        },
+        {
+          "date": "2026-07-30",
+          "shares": 7144866800
+        },
+        {
+          "date": "2026-07-31",
+          "shares": 7214166800
+        },
+        {
+          "date": "2026-08-03",
+          "shares": 7677666800
+        },
+        {
+          "date": "2026-08-04",
+          "shares": 7635366800
+        },
+        {
+          "date": "2026-08-05",
+          "shares": 7147566800
+        },
+        {
+          "date": "2026-08-06",
+          "shares": 7107966800
+        },
+        {
+          "date": "2026-08-07",
+          "shares": 6894666800
+        },
+        {
+          "date": "2026-08-10",
+          "shares": 6778566800
+        },
+        {
+          "date": "2026-08-11",
+          "shares": 7146666800
+        },
+        {
+          "date": "2026-08-12",
+          "shares": 7004466800
+        },
+        {
+          "date": "2026-08-13",
+          "shares": 6966666800
+        },
+        {
+          "date": "2026-08-14",
+          "shares": 7081866800
+        },
+        {
+          "date": "2026-08-17",
+          "shares": 6919866800
+        },
+        {
+          "date": "2026-08-18",
+          "shares": 6703866800
+        },
+        {
+          "date": "2026-08-19",
+          "shares": 6940566800
+        },
+        {
+          "date": "2026-08-20",
+          "shares": 7292466800
+        },
+        {
+          "date": "2026-08-21",
+          "shares": 7325766800
+        },
+        {
+          "date": "2026-08-24",
+          "shares": 7521066800
+        },
+        {
+          "date": "2026-08-25",
+          "shares": 7633566800
+        },
+        {
+          "date": "2026-08-26",
+          "shares": 7246566800
+        },
+        {
+          "date": "2026-08-27",
+          "shares": 6909966800
+        },
+        {
+          "date": "2026-08-28",
+          "shares": 6826266800
+        },
+        {
+          "date": "2026-08-31",
+          "shares": 6793866800
+        },
+        {
+          "date": "2026-09-01",
+          "shares": 6533766800
+        },
+        {
+          "date": "2026-09-02",
+          "shares": 6472566800
+        },
+        {
+          "date": "2026-09-03",
+          "shares": 6560766800
+        },
+        {
+          "date": "2026-09-04",
+          "shares": 6810966800
+        },
+        {
+          "date": "2026-09-07",
+          "shares": 7018866800
+        },
+        {
+          "date": "2026-09-08",
+          "shares": 6847866800
+        },
+        {
+          "date": "2026-09-09",
+          "shares": 6846966800
+        },
+        {
+          "date": "2026-09-10",
+          "shares": 6718266800
+        },
+        {
+          "date": "2026-09-11",
+          "shares": 7031466800
+        },
+        {
+          "date": "2026-09-14",
+          "shares": 7046766800
+        },
+        {
+          "date": "2026-09-15",
+          "shares": 7189866800
+        },
+        {
+          "date": "2026-09-16",
+          "shares": 7591266800
+        },
+        {
+          "date": "2026-09-17",
+          "shares": 7790166800
+        },
+        {
+          "date": "2026-09-18",
+          "shares": 7960266800
+        },
+        {
+          "date": "2026-09-21",
+          "shares": 7689366800
+        },
+        {
+          "date": "2026-09-22",
+          "shares": 7476066800
+        },
+        {
+          "date": "2026-09-23",
+          "shares": 7379766800
+        },
+        {
+          "date": "2026-09-24",
+          "shares": 7167366800
+        },
+        {
+          "date": "2026-09-28",
+          "shares": 7363566800
+        },
+        {
+          "date": "2026-09-29",
+          "shares": 7248366800
+        },
+        {
+          "date": "2026-09-30",
+          "shares": 6938766800
+        },
+        {
+          "date": "2026-10-08",
+          "shares": 6935166800
+        },
+        {
+          "date": "2026-10-09",
+          "shares": 7122366800
+        },
+        {
+          "date": "2026-10-12",
+          "shares": 7119666800
+        },
+        {
+          "date": "2026-10-13",
+          "shares": 7298766800
+        },
+        {
+          "date": "2026-10-14",
+          "shares": 7315866800
+        },
+        {
+          "date": "2026-10-15",
+          "shares": 7602966800
+        },
+        {
+          "date": "2026-10-16",
+          "shares": 8916066800
+        },
+        {
+          "date": "2026-10-19",
+          "shares": 9619866800
+        },
+        {
+          "date": "2026-10-20",
+          "shares": 11160666800
+        },
+        {
+          "date": "2026-10-21",
+          "shares": 11390166800
+        },
+        {
+          "date": "2026-10-22",
+          "shares": 12983166800
+        },
+        {
+          "date": "2026-10-23",
+          "shares": 12993066800
+        },
+        {
+          "date": "2026-10-26",
+          "shares": 12657366800
+        },
+        {
+          "date": "2026-10-27",
+          "shares": 12791466800
+        },
+        {
+          "date": "2026-10-28",
+          "shares": 12556566800
+        },
+        {
+          "date": "2026-10-29",
+          "shares": 12319866800
+        },
+        {
+          "date": "2026-10-30",
+          "shares": 12321666800
+        },
+        {
+          "date": "2026-11-02",
+          "shares": 12866166800
+        },
+        {
+          "date": "2026-11-03",
+          "shares": 16460766800
+        },
+        {
+          "date": "2026-11-04",
+          "shares": 16333866800
+        },
+        {
+          "date": "2026-11-05",
+          "shares": 16190766800
+        },
+        {
+          "date": "2026-11-06",
+          "shares": 16326666800
+        },
+        {
+          "date": "2026-11-09",
+          "shares": 16642566800
+        },
+        {
+          "date": "2026-11-10",
+          "shares": 16817166800
+        },
+        {
+          "date": "2026-11-11",
+          "shares": 16710966800
+        },
+        {
+          "date": "2026-11-12",
+          "shares": 16396866800
+        },
+        {
+          "date": "2026-11-13",
+          "shares": 16198866800
+        },
+        {
+          "date": "2026-11-16",
+          "shares": 16526466800
+        },
+        {
+          "date": "2026-11-17",
+          "shares": 16458066800
+        },
+        {
+          "date": "2026-11-18",
+          "shares": 16479666800
+        },
+        {
+          "date": "2026-11-19",
+          "shares": 16660566800
+        },
+        {
+          "date": "2026-11-20",
+          "shares": 24134166800
+        },
+        {
+          "date": "2026-11-23",
+          "shares": 24378966800
+        },
+        {
+          "date": "2026-11-24",
+          "shares": 24143166800
+        },
+        {
+          "date": "2026-11-30",
+          "shares": 25030566800
+        },
+        {
+          "date": "2026-12-01",
+          "shares": 25013466800
+        },
+        {
+          "date": "2026-12-03",
+          "shares": 25261866800
+        },
+        {
+          "date": "2026-12-04",
+          "shares": 24889266800
+        },
+        {
+          "date": "2026-12-07",
+          "shares": 25213266800
+        }
+      ],
+      "510300.SH": [
+        {
+          "date": "2026-07-16",
+          "shares": 19701487700
+        },
+        {
+          "date": "2026-07-17",
+          "shares": 21716587700
+        },
+        {
+          "date": "2026-07-20",
+          "shares": 24421987700
+        },
+        {
+          "date": "2026-07-21",
+          "shares": 24357187700
+        },
+        {
+          "date": "2026-07-22",
+          "shares": 24044887700
+        },
+        {
+          "date": "2026-07-23",
+          "shares": 24026887700
+        },
+        {
+          "date": "2026-07-24",
+          "shares": 24380587700
+        },
+        {
+          "date": "2026-07-27",
+          "shares": 24641587700
+        },
+        {
+          "date": "2026-07-28",
+          "shares": 25334587700
+        },
+        {
+          "date": "2026-07-29",
+          "shares": 25947487700
+        },
+        {
+          "date": "2026-07-30",
+          "shares": 26483887700
+        },
+        {
+          "date": "2026-07-31",
+          "shares": 26466787700
+        },
+        {
+          "date": "2026-08-03",
+          "shares": 27058087700
+        },
+        {
+          "date": "2026-08-04",
+          "shares": 26530687700
+        },
+        {
+          "date": "2026-08-05",
+          "shares": 25937587700
+        },
+        {
+          "date": "2026-08-06",
+          "shares": 25705387700
+        },
+        {
+          "date": "2026-08-07",
+          "shares": 25128487700
+        },
+        {
+          "date": "2026-08-10",
+          "shares": 24861187700
+        },
+        {
+          "date": "2026-08-11",
+          "shares": 24824287700
+        },
+        {
+          "date": "2026-08-12",
+          "shares": 24168187700
+        },
+        {
+          "date": "2026-08-13",
+          "shares": 23678587700
+        },
+        {
+          "date": "2026-08-14",
+          "shares": 23501287700
+        },
+        {
+          "date": "2026-08-17",
+          "shares": 23044087700
+        },
+        {
+          "date": "2026-08-18",
+          "shares": 22693987700
+        },
+        {
+          "date": "2026-08-19",
+          "shares": 23858587700
+        },
+        {
+          "date": "2026-08-20",
+          "shares": 23743387700
+        },
+        {
+          "date": "2026-08-21",
+          "shares": 23481487700
+        },
+        {
+          "date": "2026-08-24",
+          "shares": 23809087700
+        },
+        {
+          "date": "2026-08-25",
+          "shares": 24052987700
+        },
+        {
+          "date": "2026-08-26",
+          "shares": 23853187700
+        },
+        {
+          "date": "2026-08-27",
+          "shares": 23578687700
+        },
+        {
+          "date": "2026-08-28",
+          "shares": 23295187700
+        },
+        {
+          "date": "2026-08-31",
+          "shares": 23503987700
+        },
+        {
+          "date": "2026-09-01",
+          "shares": 22999987700
+        },
+        {
+          "date": "2026-09-02",
+          "shares": 22956787700
+        },
+        {
+          "date": "2026-09-03",
+          "shares": 23120587700
+        },
+        {
+          "date": "2026-09-04",
+          "shares": 23377087700
+        },
+        {
+          "date": "2026-09-07",
+          "shares": 23648887700
+        },
+        {
+          "date": "2026-09-08",
+          "shares": 23468887700
+        },
+        {
+          "date": "2026-09-09",
+          "shares": 23185387700
+        },
+        {
+          "date": "2026-09-10",
+          "shares": 23190787700
+        },
+        {
+          "date": "2026-09-11",
+          "shares": 23398687700
+        },
+        {
+          "date": "2026-09-14",
+          "shares": 23403187700
+        },
+        {
+          "date": "2026-09-15",
+          "shares": 23542687700
+        },
+        {
+          "date": "2026-09-16",
+          "shares": 23794687700
+        },
+        {
+          "date": "2026-09-17",
+          "shares": 23701087700
+        },
+        {
+          "date": "2026-09-18",
+          "shares": 23659687700
+        },
+        {
+          "date": "2026-09-21",
+          "shares": 23713687700
+        },
+        {
+          "date": "2026-09-22",
+          "shares": 23737987700
+        },
+        {
+          "date": "2026-09-23",
+          "shares": 24005287700
+        },
+        {
+          "date": "2026-09-24",
+          "shares": 23904487700
+        },
+        {
+          "date": "2026-09-28",
+          "shares": 24178087700
+        },
+        {
+          "date": "2026-09-29",
+          "shares": 24164587700
+        },
+        {
+          "date": "2026-09-30",
+          "shares": 24119587700
+        },
+        {
+          "date": "2026-10-08",
+          "shares": 24063787700
+        },
+        {
+          "date": "2026-10-09",
+          "shares": 24392287700
+        },
+        {
+          "date": "2026-10-12",
+          "shares": 24529987700
+        },
+        {
+          "date": "2026-10-13",
+          "shares": 24897187700
+        },
+        {
+          "date": "2026-10-14",
+          "shares": 24690187700
+        },
+        {
+          "date": "2026-10-15",
+          "shares": 25484887700
+        },
+        {
+          "date": "2026-10-16",
+          "shares": 28552987700
+        },
+        {
+          "date": "2026-10-19",
+          "shares": 29195587700
+        },
+        {
+          "date": "2026-10-20",
+          "shares": 29400787700
+        },
+        {
+          "date": "2026-10-21",
+          "shares": 30199087700
+        },
+        {
+          "date": "2026-10-22",
+          "shares": 32729887700
+        },
+        {
+          "date": "2026-10-23",
+          "shares": 35242687700
+        },
+        {
+          "date": "2026-10-26",
+          "shares": 35446987700
+        },
+        {
+          "date": "2026-10-27",
+          "shares": 36238087700
+        },
+        {
+          "date": "2026-10-28",
+          "shares": 36377587700
+        },
+        {
+          "date": "2026-10-29",
+          "shares": 37475587700
+        },
+        {
+          "date": "2026-10-30",
+          "shares": 38866987700
+        },
+        {
+          "date": "2026-11-02",
+          "shares": 41401387700
+        },
+        {
+          "date": "2026-11-03",
+          "shares": 44587387700
+        },
+        {
+          "date": "2026-11-04",
+          "shares": 46363087700
+        },
+        {
+          "date": "2026-11-05",
+          "shares": 46491787700
+        },
+        {
+          "date": "2026-11-06",
+          "shares": 46640287700
+        },
+        {
+          "date": "2026-11-09",
+          "shares": 46668187700
+        },
+        {
+          "date": "2026-11-10",
+          "shares": 46342387700
+        },
+        {
+          "date": "2026-11-11",
+          "shares": 46104787700
+        },
+        {
+          "date": "2026-11-12",
+          "shares": 45817687700
+        },
+        {
+          "date": "2026-11-13",
+          "shares": 45623287700
+        },
+        {
+          "date": "2026-11-16",
+          "shares": 47001187700
+        },
+        {
+          "date": "2026-11-17",
+          "shares": 48343087700
+        },
+        {
+          "date": "2026-11-18",
+          "shares": 49684087700
+        },
+        {
+          "date": "2026-11-19",
+          "shares": 51540787700
+        },
+        {
+          "date": "2026-11-20",
+          "shares": 55184887700
+        },
+        {
+          "date": "2026-11-23",
+          "shares": 55587187700
+        },
+        {
+          "date": "2026-11-24",
+          "shares": 54810487700
+        },
+        {
+          "date": "2026-11-30",
+          "shares": 55663687700
+        },
+        {
+          "date": "2026-12-01",
+          "shares": 56102887700
+        },
+        {
+          "date": "2026-12-03",
+          "shares": 55731187700
+        },
+        {
+          "date": "2026-12-04",
+          "shares": 57934387700
+        },
+        {
+          "date": "2026-12-07",
+          "shares": 59671387700
+        }
+      ],
+      "510500.SH": [
+        {
+          "date": "2026-07-16",
+          "shares": 5722168600
+        },
+        {
+          "date": "2026-07-17",
+          "shares": 5923768600
+        },
+        {
+          "date": "2026-07-20",
+          "shares": 6172568600
+        },
+        {
+          "date": "2026-07-21",
+          "shares": 6140568600
+        },
+        {
+          "date": "2026-07-22",
+          "shares": 5786968600
+        },
+        {
+          "date": "2026-07-23",
+          "shares": 5733768600
+        },
+        {
+          "date": "2026-07-24",
+          "shares": 5680568600
+        },
+        {
+          "date": "2026-07-27",
+          "shares": 6136568600
+        },
+        {
+          "date": "2026-07-28",
+          "shares": 5654168600
+        },
+        {
+          "date": "2026-07-29",
+          "shares": 6234968600
+        },
+        {
+          "date": "2026-07-30",
+          "shares": 5988168600
+        },
+        {
+          "date": "2026-07-31",
+          "shares": 6188168600
+        },
+        {
+          "date": "2026-08-03",
+          "shares": 6311768600
+        },
+        {
+          "date": "2026-08-04",
+          "shares": 6252968600
+        },
+        {
+          "date": "2026-08-05",
+          "shares": 6104968600
+        },
+        {
+          "date": "2026-08-06",
+          "shares": 5732168600
+        },
+        {
+          "date": "2026-08-07",
+          "shares": 5572568600
+        },
+        {
+          "date": "2026-08-10",
+          "shares": 5366168600
+        },
+        {
+          "date": "2026-08-11",
+          "shares": 5319368600
+        },
+        {
+          "date": "2026-08-12",
+          "shares": 5281768600
+        },
+        {
+          "date": "2026-08-13",
+          "shares": 5153368600
+        },
+        {
+          "date": "2026-08-14",
+          "shares": 5092168600
+        },
+        {
+          "date": "2026-08-17",
+          "shares": 5141768600
+        },
+        {
+          "date": "2026-08-18",
+          "shares": 4948568600
+        },
+        {
+          "date": "2026-08-19",
+          "shares": 5164568600
+        },
+        {
+          "date": "2026-08-20",
+          "shares": 5069768600
+        },
+        {
+          "date": "2026-08-21",
+          "shares": 5050968600
+        },
+        {
+          "date": "2026-08-24",
+          "shares": 4926568600
+        },
+        {
+          "date": "2026-08-25",
+          "shares": 5176168600
+        },
+        {
+          "date": "2026-08-26",
+          "shares": 5173368600
+        },
+        {
+          "date": "2026-08-27",
+          "shares": 5406968600
+        },
+        {
+          "date": "2026-08-28",
+          "shares": 5334168600
+        },
+        {
+          "date": "2026-08-31",
+          "shares": 5402568600
+        },
+        {
+          "date": "2026-09-01",
+          "shares": 5189368600
+        },
+        {
+          "date": "2026-09-02",
+          "shares": 5063368600
+        },
+        {
+          "date": "2026-09-03",
+          "shares": 5059368600
+        },
+        {
+          "date": "2026-09-04",
+          "shares": 5219368600
+        },
+        {
+          "date": "2026-09-07",
+          "shares": 5531368600
+        },
+        {
+          "date": "2026-09-08",
+          "shares": 5500968600
+        },
+        {
+          "date": "2026-09-09",
+          "shares": 5380168600
+        },
+        {
+          "date": "2026-09-10",
+          "shares": 5442968600
+        },
+        {
+          "date": "2026-09-11",
+          "shares": 5232168600
+        },
+        {
+          "date": "2026-09-14",
+          "shares": 5295368600
+        },
+        {
+          "date": "2026-09-15",
+          "shares": 5509768600
+        },
+        {
+          "date": "2026-09-16",
+          "shares": 5703368600
+        },
+        {
+          "date": "2026-09-17",
+          "shares": 5690168600
+        },
+        {
+          "date": "2026-09-18",
+          "shares": 5722568600
+        },
+        {
+          "date": "2026-09-21",
+          "shares": 5606968600
+        },
+        {
+          "date": "2026-09-22",
+          "shares": 5718568600
+        },
+        {
+          "date": "2026-09-23",
+          "shares": 5764968600
+        },
+        {
+          "date": "2026-09-24",
+          "shares": 5487368600
+        },
+        {
+          "date": "2026-09-28",
+          "shares": 5518968600
+        },
+        {
+          "date": "2026-09-29",
+          "shares": 5613768600
+        },
+        {
+          "date": "2026-09-30",
+          "shares": 5611368600
+        },
+        {
+          "date": "2026-10-08",
+          "shares": 5594968600
+        },
+        {
+          "date": "2026-10-09",
+          "shares": 5720168600
+        },
+        {
+          "date": "2026-10-12",
+          "shares": 5677768600
+        },
+        {
+          "date": "2026-10-13",
+          "shares": 5706168600
+        },
+        {
+          "date": "2026-10-14",
+          "shares": 5571768600
+        },
+        {
+          "date": "2026-10-15",
+          "shares": 5659768600
+        },
+        {
+          "date": "2026-10-16",
+          "shares": 5774168600
+        },
+        {
+          "date": "2026-10-19",
+          "shares": 6381368600
+        },
+        {
+          "date": "2026-10-20",
+          "shares": 6110568600
+        },
+        {
+          "date": "2026-10-21",
+          "shares": 6099768600
+        },
+        {
+          "date": "2026-10-22",
+          "shares": 6448168600
+        },
+        {
+          "date": "2026-10-23",
+          "shares": 7301368600
+        },
+        {
+          "date": "2026-10-26",
+          "shares": 7051768600
+        },
+        {
+          "date": "2026-10-27",
+          "shares": 7022968600
+        },
+        {
+          "date": "2026-10-28",
+          "shares": 7088968600
+        },
+        {
+          "date": "2026-10-29",
+          "shares": 6779368600
+        },
+        {
+          "date": "2026-10-30",
+          "shares": 6884968600
+        },
+        {
+          "date": "2026-11-02",
+          "shares": 7910168600
+        },
+        {
+          "date": "2026-11-03",
+          "shares": 8802168600
+        },
+        {
+          "date": "2026-11-04",
+          "shares": 9963368600
+        },
+        {
+          "date": "2026-11-05",
+          "shares": 9895368600
+        },
+        {
+          "date": "2026-11-06",
+          "shares": 9892168600
+        },
+        {
+          "date": "2026-11-09",
+          "shares": 9776568600
+        },
+        {
+          "date": "2026-11-10",
+          "shares": 9629368600
+        },
+        {
+          "date": "2026-11-11",
+          "shares": 9762968600
+        },
+        {
+          "date": "2026-11-12",
+          "shares": 9252568600
+        },
+        {
+          "date": "2026-11-13",
+          "shares": 8938168600
+        },
+        {
+          "date": "2026-11-16",
+          "shares": 9072568600
+        },
+        {
+          "date": "2026-11-17",
+          "shares": 9458168600
+        },
+        {
+          "date": "2026-11-18",
+          "shares": 9424168600
+        },
+        {
+          "date": "2026-11-19",
+          "shares": 10674168600
+        },
+        {
+          "date": "2026-11-20",
+          "shares": 12130168600
+        },
+        {
+          "date": "2026-11-23",
+          "shares": 12510168600
+        },
+        {
+          "date": "2026-11-24",
+          "shares": 12508168600
+        },
+        {
+          "date": "2026-11-30",
+          "shares": 14554568600
+        },
+        {
+          "date": "2026-12-01",
+          "shares": 14254168600
+        },
+        {
+          "date": "2026-12-03",
+          "shares": 13979368600
+        },
+        {
+          "date": "2026-12-04",
+          "shares": 14555768600
+        },
+        {
+          "date": "2026-12-07",
+          "shares": 14471768600
+        }
+      ],
+      "512100.SH": [
+        {
+          "date": "2026-07-16",
+          "shares": 8705217600
+        },
+        {
+          "date": "2026-07-17",
+          "shares": 9741217600
+        },
+        {
+          "date": "2026-07-20",
+          "shares": 10447217600
+        },
+        {
+          "date": "2026-07-21",
+          "shares": 10693217600
+        },
+        {
+          "date": "2026-07-22",
+          "shares": 8671217600
+        },
+        {
+          "date": "2026-07-23",
+          "shares": 8625217600
+        },
+        {
+          "date": "2026-07-24",
+          "shares": 8381217600
+        },
+        {
+          "date": "2026-07-27",
+          "shares": 9413217600
+        },
+        {
+          "date": "2026-07-28",
+          "shares": 9051217600
+        },
+        {
+          "date": "2026-07-29",
+          "shares": 11055217600
+        },
+        {
+          "date": "2026-07-30",
+          "shares": 11331217600
+        },
+        {
+          "date": "2026-07-31",
+          "shares": 11401217600
+        },
+        {
+          "date": "2026-08-03",
+          "shares": 11741217600
+        },
+        {
+          "date": "2026-08-04",
+          "shares": 12251217600
+        },
+        {
+          "date": "2026-08-05",
+          "shares": 11873217600
+        },
+        {
+          "date": "2026-08-06",
+          "shares": 10557217600
+        },
+        {
+          "date": "2026-08-07",
+          "shares": 8957217600
+        },
+        {
+          "date": "2026-08-10",
+          "shares": 8029217600
+        },
+        {
+          "date": "2026-08-11",
+          "shares": 7799217600
+        },
+        {
+          "date": "2026-08-12",
+          "shares": 7199217600
+        },
+        {
+          "date": "2026-08-13",
+          "shares": 6887217600
+        },
+        {
+          "date": "2026-08-14",
+          "shares": 6665217600
+        },
+        {
+          "date": "2026-08-17",
+          "shares": 6681217600
+        },
+        {
+          "date": "2026-08-18",
+          "shares": 6277217600
+        },
+        {
+          "date": "2026-08-19",
+          "shares": 7341217600
+        },
+        {
+          "date": "2026-08-20",
+          "shares": 6787217600
+        },
+        {
+          "date": "2026-08-21",
+          "shares": 6571217600
+        },
+        {
+          "date": "2026-08-24",
+          "shares": 6437217600
+        },
+        {
+          "date": "2026-08-25",
+          "shares": 6881217600
+        },
+        {
+          "date": "2026-08-26",
+          "shares": 6623217600
+        },
+        {
+          "date": "2026-08-27",
+          "shares": 6793217600
+        },
+        {
+          "date": "2026-08-28",
+          "shares": 6677217600
+        },
+        {
+          "date": "2026-08-31",
+          "shares": 6547217600
+        },
+        {
+          "date": "2026-09-01",
+          "shares": 6237217600
+        },
+        {
+          "date": "2026-09-02",
+          "shares": 6065217600
+        },
+        {
+          "date": "2026-09-03",
+          "shares": 6111217600
+        },
+        {
+          "date": "2026-09-04",
+          "shares": 6557217600
+        },
+        {
+          "date": "2026-09-07",
+          "shares": 6575217600
+        },
+        {
+          "date": "2026-09-08",
+          "shares": 6439217600
+        },
+        {
+          "date": "2026-09-09",
+          "shares": 6265217600
+        },
+        {
+          "date": "2026-09-10",
+          "shares": 6245217600
+        },
+        {
+          "date": "2026-09-11",
+          "shares": 6087217600
+        },
+        {
+          "date": "2026-09-14",
+          "shares": 5885217600
+        },
+        {
+          "date": "2026-09-15",
+          "shares": 5857217600
+        },
+        {
+          "date": "2026-09-16",
+          "shares": 6449217600
+        },
+        {
+          "date": "2026-09-17",
+          "shares": 6391217600
+        },
+        {
+          "date": "2026-09-18",
+          "shares": 6387217600
+        },
+        {
+          "date": "2026-09-21",
+          "shares": 6299217600
+        },
+        {
+          "date": "2026-09-22",
+          "shares": 6539217600
+        },
+        {
+          "date": "2026-09-23",
+          "shares": 6471217600
+        },
+        {
+          "date": "2026-09-24",
+          "shares": 6453217600
+        },
+        {
+          "date": "2026-09-28",
+          "shares": 7041217600
+        },
+        {
+          "date": "2026-09-29",
+          "shares": 6975217600
+        },
+        {
+          "date": "2026-09-30",
+          "shares": 6951217600
+        },
+        {
+          "date": "2026-10-08",
+          "shares": 7215217600
+        },
+        {
+          "date": "2026-10-09",
+          "shares": 7883217600
+        },
+        {
+          "date": "2026-10-12",
+          "shares": 8065217600
+        },
+        {
+          "date": "2026-10-13",
+          "shares": 8209217600
+        },
+        {
+          "date": "2026-10-14",
+          "shares": 7773217600
+        },
+        {
+          "date": "2026-10-15",
+          "shares": 7943217600
+        },
+        {
+          "date": "2026-10-16",
+          "shares": 8081217600
+        },
+        {
+          "date": "2026-10-19",
+          "shares": 8821217600
+        },
+        {
+          "date": "2026-10-20",
+          "shares": 8333217600
+        },
+        {
+          "date": "2026-10-21",
+          "shares": 8457217600
+        },
+        {
+          "date": "2026-10-22",
+          "shares": 9681217600
+        },
+        {
+          "date": "2026-10-23",
+          "shares": 10877217600
+        },
+        {
+          "date": "2026-10-26",
+          "shares": 11017217600
+        },
+        {
+          "date": "2026-10-27",
+          "shares": 11257217600
+        },
+        {
+          "date": "2026-10-28",
+          "shares": 11671217600
+        },
+        {
+          "date": "2026-10-29",
+          "shares": 11215217600
+        },
+        {
+          "date": "2026-10-30",
+          "shares": 11435217600
+        },
+        {
+          "date": "2026-11-02",
+          "shares": 14247217600
+        },
+        {
+          "date": "2026-11-03",
+          "shares": 16915217600
+        },
+        {
+          "date": "2026-11-04",
+          "shares": 19759217600
+        },
+        {
+          "date": "2026-11-05",
+          "shares": 19431217600
+        },
+        {
+          "date": "2026-11-06",
+          "shares": 19595217600
+        },
+        {
+          "date": "2026-11-09",
+          "shares": 19505217600
+        },
+        {
+          "date": "2026-11-10",
+          "shares": 19313217600
+        },
+        {
+          "date": "2026-11-11",
+          "shares": 19669217600
+        },
+        {
+          "date": "2026-11-12",
+          "shares": 18603217600
+        },
+        {
+          "date": "2026-11-13",
+          "shares": 17135217600
+        },
+        {
+          "date": "2026-11-16",
+          "shares": 17197217600
+        },
+        {
+          "date": "2026-11-17",
+          "shares": 17909217600
+        },
+        {
+          "date": "2026-11-18",
+          "shares": 18367217600
+        },
+        {
+          "date": "2026-11-19",
+          "shares": 20575217600
+        },
+        {
+          "date": "2026-11-20",
+          "shares": 24001217600
+        },
+        {
+          "date": "2026-11-23",
+          "shares": 25501217600
+        },
+        {
+          "date": "2026-11-24",
+          "shares": 25567217600
+        },
+        {
+          "date": "2026-11-30",
+          "shares": 32707217600
+        },
+        {
+          "date": "2026-12-01",
+          "shares": 33007217600
+        },
+        {
+          "date": "2026-12-03",
+          "shares": 34041217600
+        },
+        {
+          "date": "2026-12-04",
+          "shares": 33119217600
+        },
+        {
+          "date": "2026-12-07",
+          "shares": 33159217600
+        }
+      ],
+      "159915.SZ": [
+        {
+          "date": "2026-07-16",
+          "shares": 13024454936
+        },
+        {
+          "date": "2026-07-17",
+          "shares": 14920454936
+        },
+        {
+          "date": "2026-07-20",
+          "shares": 17639454936
+        },
+        {
+          "date": "2026-07-21",
+          "shares": 17043454936
+        },
+        {
+          "date": "2026-07-22",
+          "shares": 16626454936
+        },
+        {
+          "date": "2026-07-23",
+          "shares": 16619454936
+        },
+        {
+          "date": "2026-07-24",
+          "shares": 16653454936
+        },
+        {
+          "date": "2026-07-27",
+          "shares": 16973454936
+        },
+        {
+          "date": "2026-07-28",
+          "shares": 18974454936
+        },
+        {
+          "date": "2026-07-29",
+          "shares": 20048454936
+        },
+        {
+          "date": "2026-07-30",
+          "shares": 21996454936
+        },
+        {
+          "date": "2026-07-31",
+          "shares": 20397454936
+        },
+        {
+          "date": "2026-08-03",
+          "shares": 20359454936
+        },
+        {
+          "date": "2026-08-04",
+          "shares": 19404454936
+        },
+        {
+          "date": "2026-08-05",
+          "shares": 18978454936
+        },
+        {
+          "date": "2026-08-06",
+          "shares": 18768454936
+        },
+        {
+          "date": "2026-08-07",
+          "shares": 18339454936
+        },
+        {
+          "date": "2026-08-10",
+          "shares": 18574454936
+        },
+        {
+          "date": "2026-08-11",
+          "shares": 18167454936
+        },
+        {
+          "date": "2026-08-12",
+          "shares": 17981454936
+        },
+        {
+          "date": "2026-08-13",
+          "shares": 17660454936
+        },
+        {
+          "date": "2026-08-14",
+          "shares": 17460454936
+        },
+        {
+          "date": "2026-08-17",
+          "shares": 17114454936
+        },
+        {
+          "date": "2026-08-18",
+          "shares": 17191454936
+        },
+        {
+          "date": "2026-08-19",
+          "shares": 18410454936
+        },
+        {
+          "date": "2026-08-20",
+          "shares": 18160454936
+        },
+        {
+          "date": "2026-08-21",
+          "shares": 17745454936
+        },
+        {
+          "date": "2026-08-24",
+          "shares": 18316454936
+        },
+        {
+          "date": "2026-08-25",
+          "shares": 19004454936
+        },
+        {
+          "date": "2026-08-26",
+          "shares": 18722454936
+        },
+        {
+          "date": "2026-08-27",
+          "shares": 18791454936
+        },
+        {
+          "date": "2026-08-28",
+          "shares": 18762454936
+        },
+        {
+          "date": "2026-08-31",
+          "shares": 18916454936
+        },
+        {
+          "date": "2026-09-01",
+          "shares": 19044454936
+        },
+        {
+          "date": "2026-09-02",
+          "shares": 19480454936
+        },
+        {
+          "date": "2026-09-03",
+          "shares": 19828454936
+        },
+        {
+          "date": "2026-09-04",
+          "shares": 20089454936
+        },
+        {
+          "date": "2026-09-07",
+          "shares": 19291454936
+        },
+        {
+          "date": "2026-09-08",
+          "shares": 19364454936
+        },
+        {
+          "date": "2026-09-09",
+          "shares": 19356454936
+        },
+        {
+          "date": "2026-09-10",
+          "shares": 19448454936
+        },
+        {
+          "date": "2026-09-11",
+          "shares": 19682454936
+        },
+        {
+          "date": "2026-09-14",
+          "shares": 19778454936
+        },
+        {
+          "date": "2026-09-15",
+          "shares": 20305454936
+        },
+        {
+          "date": "2026-09-16",
+          "shares": 20283454936
+        },
+        {
+          "date": "2026-09-17",
+          "shares": 19995454936
+        },
+        {
+          "date": "2026-09-18",
+          "shares": 19859454936
+        },
+        {
+          "date": "2026-09-21",
+          "shares": 19630454936
+        },
+        {
+          "date": "2026-09-22",
+          "shares": 19627454936
+        },
+        {
+          "date": "2026-09-23",
+          "shares": 19648454936
+        },
+        {
+          "date": "2026-09-24",
+          "shares": 19963454936
+        },
+        {
+          "date": "2026-09-28",
+          "shares": 20864454936
+        },
+        {
+          "date": "2026-09-29",
+          "shares": 20730454936
+        },
+        {
+          "date": "2026-09-30",
+          "shares": 20609454936
+        },
+        {
+          "date": "2026-10-08",
+          "shares": 21308454936
+        },
+        {
+          "date": "2026-10-09",
+          "shares": 22022454936
+        },
+        {
+          "date": "2026-10-12",
+          "shares": 22226454936
+        },
+        {
+          "date": "2026-10-13",
+          "shares": 22959454936
+        },
+        {
+          "date": "2026-10-14",
+          "shares": 23497454936
+        },
+        {
+          "date": "2026-10-15",
+          "shares": 25470454936
+        },
+        {
+          "date": "2026-10-16",
+          "shares": 25936454936
+        },
+        {
+          "date": "2026-10-19",
+          "shares": 26736454936
+        },
+        {
+          "date": "2026-10-20",
+          "shares": 27343454936
+        },
+        {
+          "date": "2026-10-21",
+          "shares": 29204454936
+        },
+        {
+          "date": "2026-10-22",
+          "shares": 31305454936
+        },
+        {
+          "date": "2026-10-23",
+          "shares": 33757454936
+        },
+        {
+          "date": "2026-10-26",
+          "shares": 34707454936
+        },
+        {
+          "date": "2026-10-27",
+          "shares": 35144454936
+        },
+        {
+          "date": "2026-10-28",
+          "shares": 34903454936
+        },
+        {
+          "date": "2026-10-29",
+          "shares": 36384454936
+        },
+        {
+          "date": "2026-10-30",
+          "shares": 38001454936
+        },
+        {
+          "date": "2026-11-02",
+          "shares": 39168454936
+        },
+        {
+          "date": "2026-11-03",
+          "shares": 42941454936
+        },
+        {
+          "date": "2026-11-04",
+          "shares": 44909454936
+        },
+        {
+          "date": "2026-11-05",
+          "shares": 44914454936
+        },
+        {
+          "date": "2026-11-06",
+          "shares": 45372454936
+        },
+        {
+          "date": "2026-11-09",
+          "shares": 45862454936
+        },
+        {
+          "date": "2026-11-10",
+          "shares": 45501454936
+        },
+        {
+          "date": "2026-11-11",
+          "shares": 44626454936
+        },
+        {
+          "date": "2026-11-12",
+          "shares": 44783454936
+        },
+        {
+          "date": "2026-11-13",
+          "shares": 45200454936
+        },
+        {
+          "date": "2026-11-16",
+          "shares": 46202454936
+        },
+        {
+          "date": "2026-11-17",
+          "shares": 46859454936
+        },
+        {
+          "date": "2026-11-18",
+          "shares": 49020454936
+        },
+        {
+          "date": "2026-11-19",
+          "shares": 49907454936
+        },
+        {
+          "date": "2026-11-20",
+          "shares": 53174454936
+        },
+        {
+          "date": "2026-11-23",
+          "shares": 53915454936
+        },
+        {
+          "date": "2026-11-24",
+          "shares": 53463454936
+        },
+        {
+          "date": "2026-11-25",
+          "shares": 54886454936
+        },
+        {
+          "date": "2026-11-26",
+          "shares": 56987454936
+        },
+        {
+          "date": "2026-11-27",
+          "shares": 57747454936
+        },
+        {
+          "date": "2026-11-30",
+          "shares": 57728454936
+        },
+        {
+          "date": "2026-12-01",
+          "shares": 57934454936
+        },
+        {
+          "date": "2026-12-02",
+          "shares": 58605454936
+        },
+        {
+          "date": "2026-12-03",
+          "shares": 57817454936
+        },
+        {
+          "date": "2026-12-04",
+          "shares": 58493454936
+        },
+        {
+          "date": "2026-12-07",
+          "shares": 59989454936
+        }
+      ],
+      "588000.SH": [
+        {
+          "date": "2026-07-16",
+          "shares": 34646668200
+        },
+        {
+          "date": "2026-07-17",
+          "shares": 37424668200
+        },
+        {
+          "date": "2026-07-20",
+          "shares": 45053668200
+        },
+        {
+          "date": "2026-07-21",
+          "shares": 45512668200
+        },
+        {
+          "date": "2026-07-22",
+          "shares": 44360668200
+        },
+        {
+          "date": "2026-07-23",
+          "shares": 46145668200
+        },
+        {
+          "date": "2026-07-24",
+          "shares": 45560668200
+        },
+        {
+          "date": "2026-07-27",
+          "shares": 46094668200
+        },
+        {
+          "date": "2026-07-28",
+          "shares": 48173668200
+        },
+        {
+          "date": "2026-07-29",
+          "shares": 50474668200
+        },
+        {
+          "date": "2026-07-30",
+          "shares": 53900668200
+        },
+        {
+          "date": "2026-07-31",
+          "shares": 51434668200
+        },
+        {
+          "date": "2026-08-03",
+          "shares": 53840668200
+        },
+        {
+          "date": "2026-08-04",
+          "shares": 52859668200
+        },
+        {
+          "date": "2026-08-05",
+          "shares": 50768668200
+        },
+        {
+          "date": "2026-08-06",
+          "shares": 50288668200
+        },
+        {
+          "date": "2026-08-07",
+          "shares": 49250668200
+        },
+        {
+          "date": "2026-08-10",
+          "shares": 49574668200
+        },
+        {
+          "date": "2026-08-11",
+          "shares": 49364668200
+        },
+        {
+          "date": "2026-08-12",
+          "shares": 48722668200
+        },
+        {
+          "date": "2026-08-13",
+          "shares": 48332668200
+        },
+        {
+          "date": "2026-08-14",
+          "shares": 48860668200
+        },
+        {
+          "date": "2026-08-17",
+          "shares": 47030668200
+        },
+        {
+          "date": "2026-08-18",
+          "shares": 47138668200
+        },
+        {
+          "date": "2026-08-19",
+          "shares": 49604668200
+        },
+        {
+          "date": "2026-08-20",
+          "shares": 49868668200
+        },
+        {
+          "date": "2026-08-21",
+          "shares": 49766668200
+        },
+        {
+          "date": "2026-08-24",
+          "shares": 51035668200
+        },
+        {
+          "date": "2026-08-25",
+          "shares": 51773668200
+        },
+        {
+          "date": "2026-08-26",
+          "shares": 51002668200
+        },
+        {
+          "date": "2026-08-27",
+          "shares": 50045668200
+        },
+        {
+          "date": "2026-08-28",
+          "shares": 50336668200
+        },
+        {
+          "date": "2026-08-31",
+          "shares": 50540668200
+        },
+        {
+          "date": "2026-09-01",
+          "shares": 51146668200
+        },
+        {
+          "date": "2026-09-02",
+          "shares": 51419668200
+        },
+        {
+          "date": "2026-09-03",
+          "shares": 52256668200
+        },
+        {
+          "date": "2026-09-04",
+          "shares": 54095668200
+        },
+        {
+          "date": "2026-09-07",
+          "shares": 53534668200
+        },
+        {
+          "date": "2026-09-08",
+          "shares": 53858668200
+        },
+        {
+          "date": "2026-09-09",
+          "shares": 54245668200
+        },
+        {
+          "date": "2026-09-10",
+          "shares": 54758668200
+        },
+        {
+          "date": "2026-09-11",
+          "shares": 56072668200
+        },
+        {
+          "date": "2026-09-14",
+          "shares": 56591668200
+        },
+        {
+          "date": "2026-09-15",
+          "shares": 55643668200
+        },
+        {
+          "date": "2026-09-16",
+          "shares": 55382668200
+        },
+        {
+          "date": "2026-09-17",
+          "shares": 55592668200
+        },
+        {
+          "date": "2026-09-18",
+          "shares": 54998668200
+        },
+        {
+          "date": "2026-09-21",
+          "shares": 55277668200
+        },
+        {
+          "date": "2026-09-22",
+          "shares": 54374668200
+        },
+        {
+          "date": "2026-09-23",
+          "shares": 54290668200
+        },
+        {
+          "date": "2026-09-24",
+          "shares": 55052668200
+        },
+        {
+          "date": "2026-09-28",
+          "shares": 56375668200
+        },
+        {
+          "date": "2026-09-29",
+          "shares": 56555668200
+        },
+        {
+          "date": "2026-09-30",
+          "shares": 58238668200
+        },
+        {
+          "date": "2026-10-08",
+          "shares": 60542668200
+        },
+        {
+          "date": "2026-10-09",
+          "shares": 62978668200
+        },
+        {
+          "date": "2026-10-12",
+          "shares": 63233668200
+        },
+        {
+          "date": "2026-10-13",
+          "shares": 63962668200
+        },
+        {
+          "date": "2026-10-14",
+          "shares": 64958668200
+        },
+        {
+          "date": "2026-10-15",
+          "shares": 69572668200
+        },
+        {
+          "date": "2026-10-16",
+          "shares": 70196668200
+        },
+        {
+          "date": "2026-10-19",
+          "shares": 71591668200
+        },
+        {
+          "date": "2026-10-20",
+          "shares": 73718668200
+        },
+        {
+          "date": "2026-10-21",
+          "shares": 74765668200
+        },
+        {
+          "date": "2026-10-22",
+          "shares": 79532668200
+        },
+        {
+          "date": "2026-10-23",
+          "shares": 82292668200
+        },
+        {
+          "date": "2026-10-26",
+          "shares": 85229668200
+        },
+        {
+          "date": "2026-10-27",
+          "shares": 85778668200
+        },
+        {
+          "date": "2026-10-28",
+          "shares": 85136668200
+        },
+        {
+          "date": "2026-10-29",
+          "shares": 87797668200
+        },
+        {
+          "date": "2026-10-30",
+          "shares": 90068668200
+        },
+        {
+          "date": "2026-11-02",
+          "shares": 95612668200
+        },
+        {
+          "date": "2026-11-03",
+          "shares": 104771668200
+        },
+        {
+          "date": "2026-11-04",
+          "shares": 107174668200
+        },
+        {
+          "date": "2026-11-05",
+          "shares": 108473668200
+        },
+        {
+          "date": "2026-11-06",
+          "shares": 107723668200
+        },
+        {
+          "date": "2026-11-09",
+          "shares": 107648668200
+        },
+        {
+          "date": "2026-11-10",
+          "shares": 107630668200
+        },
+        {
+          "date": "2026-11-11",
+          "shares": 107432668200
+        },
+        {
+          "date": "2026-11-12",
+          "shares": 104297668200
+        },
+        {
+          "date": "2026-11-13",
+          "shares": 103391668200
+        },
+        {
+          "date": "2026-11-16",
+          "shares": 103469668200
+        },
+        {
+          "date": "2026-11-17",
+          "shares": 103550668200
+        },
+        {
+          "date": "2026-11-18",
+          "shares": 103187668200
+        },
+        {
+          "date": "2026-11-19",
+          "shares": 102434668200
+        },
+        {
+          "date": "2026-11-20",
+          "shares": 103628668200
+        },
+        {
+          "date": "2026-11-23",
+          "shares": 105170668200
+        },
+        {
+          "date": "2026-11-24",
+          "shares": 104315668200
+        },
+        {
+          "date": "2026-11-30",
+          "shares": 104378668200
+        },
+        {
+          "date": "2026-12-01",
+          "shares": 104516668200
+        },
+        {
+          "date": "2026-12-03",
+          "shares": 104765668200
+        },
+        {
+          "date": "2026-12-04",
+          "shares": 104183668200
+        },
+        {
+          "date": "2026-12-07",
+          "shares": 103973668200
+        }
+      ]
+    },
+    "etf_sessions": [
+      "2026-04-15",
+      "2026-04-16",
+      "2026-04-17",
+      "2026-04-20",
+      "2026-04-21",
+      "2026-04-22",
+      "2026-04-23",
+      "2026-04-24",
+      "2026-04-27",
+      "2026-04-28",
+      "2026-04-29",
+      "2026-04-30",
+      "2026-05-06",
+      "2026-05-07",
+      "2026-05-08",
+      "2026-05-11",
+      "2026-05-12",
+      "2026-05-13",
+      "2026-05-14",
+      "2026-05-15",
+      "2026-05-18",
+      "2026-05-19",
+      "2026-05-20",
+      "2026-05-21",
+      "2026-05-22",
+      "2026-05-25",
+      "2026-05-26",
+      "2026-05-27",
+      "2026-05-28",
+      "2026-05-29",
+      "2026-06-01",
+      "2026-06-02",
+      "2026-06-03",
+      "2026-06-04",
+      "2026-06-05",
+      "2026-06-08",
+      "2026-06-09",
+      "2026-06-10",
+      "2026-06-11",
+      "2026-06-12",
+      "2026-06-15",
+      "2026-06-16",
+      "2026-06-17",
+      "2026-06-18",
+      "2026-06-22",
+      "2026-06-23",
+      "2026-06-24",
+      "2026-06-25",
+      "2026-06-26",
+      "2026-06-29",
+      "2026-06-30",
+      "2026-07-01",
+      "2026-07-02",
+      "2026-07-03",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10",
+      "2026-07-13",
+      "2026-07-14",
+      "2026-07-15",
+      "2026-07-16",
+      "2026-07-17",
+      "2026-07-20",
+      "2026-07-21",
+      "2026-07-22",
+      "2026-07-23",
+      "2026-07-24",
+      "2026-07-27",
+      "2026-07-28",
+      "2026-07-29",
+      "2026-07-30",
+      "2026-07-31",
+      "2026-08-03",
+      "2026-08-04",
+      "2026-08-05",
+      "2026-08-06",
+      "2026-08-07",
+      "2026-08-10",
+      "2026-08-11",
+      "2026-08-12",
+      "2026-08-13",
+      "2026-08-14",
+      "2026-08-17",
+      "2026-08-18",
+      "2026-08-19",
+      "2026-08-20",
+      "2026-08-21",
+      "2026-08-24",
+      "2026-08-25",
+      "2026-08-26",
+      "2026-08-27",
+      "2026-08-28",
+      "2026-08-31",
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-07",
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08"
+    ],
+    "etf_shares": [
+      {
+        "code": "510050.SH",
+        "label": "上证50ETF",
+        "date": "2026-12-07",
+        "shares": 25213266800,
+        "changes": {
+          "1": {
+            "shares": 324000000,
+            "pct": 1.3018
+          },
+          "5": {
+            "shares": 182700000,
+            "pct": 0.7299
+          },
+          "20": {
+            "shares": 8570700000,
+            "pct": 51.4987
+          }
+        }
+      },
+      {
+        "code": "510300.SH",
+        "label": "沪深300ETF",
+        "date": "2026-12-07",
+        "shares": 59671387700,
+        "changes": {
+          "1": {
+            "shares": 1737000000,
+            "pct": 2.9982
+          },
+          "5": {
+            "shares": 4007700000,
+            "pct": 7.1998
+          },
+          "20": {
+            "shares": 13003200000,
+            "pct": 27.8631
+          }
+        }
+      },
+      {
+        "code": "510500.SH",
+        "label": "中证500ETF",
+        "date": "2026-12-07",
+        "shares": 14471768600,
+        "changes": {
+          "1": {
+            "shares": -84000000,
+            "pct": -0.5771
+          },
+          "5": {
+            "shares": -82800000,
+            "pct": -0.5689
+          },
+          "20": {
+            "shares": 4695200000,
+            "pct": 48.025
+          }
+        }
+      },
+      {
+        "code": "512100.SH",
+        "label": "中证1000ETF",
+        "date": "2026-12-07",
+        "shares": 33159217600,
+        "changes": {
+          "1": {
+            "shares": 40000000,
+            "pct": 0.1208
+          },
+          "5": {
+            "shares": 452000000,
+            "pct": 1.382
+          },
+          "20": {
+            "shares": 13654000000,
+            "pct": 70.0018
+          }
+        }
+      },
+      {
+        "code": "159915.SZ",
+        "label": "创业板ETF",
+        "date": "2026-12-07",
+        "shares": 59989454936,
+        "changes": {
+          "1": {
+            "shares": 1496000000,
+            "pct": 2.5576
+          },
+          "5": {
+            "shares": 2261000000,
+            "pct": 3.9166
+          },
+          "20": {
+            "shares": 14127000000,
+            "pct": 30.803
+          }
+        }
+      },
+      {
+        "code": "588000.SH",
+        "label": "科创50ETF",
+        "date": "2026-12-07",
+        "shares": 103973668200,
+        "changes": {
+          "1": {
+            "shares": -210000000,
+            "pct": -0.2016
+          },
+          "5": {
+            "shares": -405000000,
+            "pct": -0.388
+          },
+          "20": {
+            "shares": -3675000000,
+            "pct": -3.4139
+          }
+        }
+      }
+    ],
+    "money_history": [
+      {
+        "date": "2025-01",
+        "m1_trillion": 112.4457,
+        "m2_trillion": 318.5247,
+        "m1_yoy": 0.4,
+        "m2_yoy": 7.0,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-02",
+        "m1_trillion": 109.437,
+        "m2_trillion": 320.5173,
+        "m1_yoy": 0.1,
+        "m2_yoy": 7.0,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-03",
+        "m1_trillion": 113.4863,
+        "m2_trillion": 326.0555,
+        "m1_yoy": 1.6,
+        "m2_yoy": 7.0,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-04",
+        "m1_trillion": 109.1407,
+        "m2_trillion": 325.1739,
+        "m1_yoy": 1.5,
+        "m2_yoy": 8.0,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-05",
+        "m1_trillion": 108.91,
+        "m2_trillion": 325.78,
+        "m1_yoy": 2.3,
+        "m2_yoy": 7.9,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-06",
+        "m1_trillion": 113.9494,
+        "m2_trillion": 330.2868,
+        "m1_yoy": 4.6,
+        "m2_yoy": 8.3,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-07",
+        "m1_trillion": 111.06,
+        "m2_trillion": 329.94,
+        "m1_yoy": 5.6,
+        "m2_yoy": 8.8,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-08",
+        "m1_trillion": 111.2256,
+        "m2_trillion": 331.9831,
+        "m1_yoy": 6.0,
+        "m2_yoy": 8.8,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-09",
+        "m1_trillion": 113.1455,
+        "m2_trillion": 335.3771,
+        "m1_yoy": 7.2,
+        "m2_yoy": 8.4,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-10",
+        "m1_trillion": 111.9963,
+        "m2_trillion": 335.1312,
+        "m1_yoy": 6.2,
+        "m2_yoy": 8.2,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-11",
+        "m1_trillion": 112.8867,
+        "m2_trillion": 336.9891,
+        "m1_yoy": 4.9,
+        "m2_yoy": 8.0,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2025-12",
+        "m1_trillion": 115.5147,
+        "m2_trillion": 340.2948,
+        "m1_yoy": 3.8,
+        "m2_yoy": 8.5,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-01",
+        "m1_trillion": 117.9681,
+        "m2_trillion": 347.186,
+        "m1_yoy": 4.9,
+        "m2_yoy": 9.0,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-02",
+        "m1_trillion": 115.93,
+        "m2_trillion": 349.22,
+        "m1_yoy": 5.9,
+        "m2_yoy": 9.0,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-03",
+        "m1_trillion": 119.32,
+        "m2_trillion": 353.86,
+        "m1_yoy": 5.1,
+        "m2_yoy": 8.5,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-04",
+        "m1_trillion": 114.5834,
+        "m2_trillion": 353.0425,
+        "m1_yoy": 5.0,
+        "m2_yoy": 8.6,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-05",
+        "m1_trillion": 114.8891,
+        "m2_trillion": 353.6689,
+        "m1_yoy": 5.5,
+        "m2_yoy": 8.6,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-06",
+        "m1_trillion": 118.4776,
+        "m2_trillion": 356.7108,
+        "m1_yoy": 4.0,
+        "m2_yoy": 8.0,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-07",
+        "m1_trillion": 115.4623,
+        "m2_trillion": 355.5077,
+        "m1_yoy": 4.0,
+        "m2_yoy": 7.7,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-08",
+        "m1_trillion": 115.7741,
+        "m2_trillion": 356.8084,
+        "m1_yoy": 4.1,
+        "m2_yoy": 7.5,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-09",
+        "m1_trillion": 116.7564,
+        "m2_trillion": 359.629,
+        "m1_yoy": 3.2,
+        "m2_yoy": 7.2,
+        "source": "NewTruView"
+      },
+      {
+        "date": "2026-10",
+        "m1_trillion": 116.896,
+        "m2_trillion": 359.0551,
+        "m1_yoy": 4.4,
+        "m2_yoy": 7.1,
+        "source": "NewTruView"
+      }
+    ],
+    "money": {
+      "date": "2026-10",
+      "m1_trillion": 116.896,
+      "m2_trillion": 359.0551,
+      "m1_yoy": 4.4,
+      "m2_yoy": 7.1,
+      "source": "NewTruView"
+    },
+    "newtruview_social_history": [
+      {
+        "date": "2023-01",
+        "total_trillion": 350.93,
+        "flow_trillion": 5.9956
+      },
+      {
+        "date": "2023-02",
+        "total_trillion": 353.97,
+        "flow_trillion": 3.161
+      },
+      {
+        "date": "2023-03",
+        "total_trillion": 359.02,
+        "flow_trillion": 5.3867
+      },
+      {
+        "date": "2023-04",
+        "total_trillion": 359.95,
+        "flow_trillion": 1.2249
+      },
+      {
+        "date": "2023-05",
+        "total_trillion": 361.42,
+        "flow_trillion": 1.556
+      },
+      {
+        "date": "2023-06",
+        "total_trillion": 365.45,
+        "flow_trillion": 4.2265
+      },
+      {
+        "date": "2023-07",
+        "total_trillion": 365.77,
+        "flow_trillion": 0.5366
+      },
+      {
+        "date": "2023-08",
+        "total_trillion": 368.61,
+        "flow_trillion": 3.1279
+      },
+      {
+        "date": "2023-09",
+        "total_trillion": 372.5,
+        "flow_trillion": 4.1326
+      },
+      {
+        "date": "2023-10",
+        "total_trillion": 374.17,
+        "flow_trillion": 1.8441
+      },
+      {
+        "date": "2023-11",
+        "total_trillion": 376.39,
+        "flow_trillion": 2.4554
+      },
+      {
+        "date": "2023-12",
+        "total_trillion": 378.08,
+        "flow_trillion": 1.9326
+      },
+      {
+        "date": "2024-01",
+        "total_trillion": 384.32,
+        "flow_trillion": 6.4734
+      },
+      {
+        "date": "2024-02",
+        "total_trillion": 385.71,
+        "flow_trillion": 1.4959
+      },
+      {
+        "date": "2024-03",
+        "total_trillion": 390.32,
+        "flow_trillion": 4.8335
+      },
+      {
+        "date": "2024-04",
+        "total_trillion": 389.93,
+        "flow_trillion": -0.0658
+      },
+      {
+        "date": "2024-05",
+        "total_trillion": 391.93,
+        "flow_trillion": 2.0623
+      },
+      {
+        "date": "2024-06",
+        "total_trillion": 395.1,
+        "flow_trillion": 3.2985
+      },
+      {
+        "date": "2024-07",
+        "total_trillion": 395.72,
+        "flow_trillion": 0.7707
+      },
+      {
+        "date": "2024-08",
+        "total_trillion": 398.56,
+        "flow_trillion": 3.0323
+      },
+      {
+        "date": "2024-09",
+        "total_trillion": 402.19,
+        "flow_trillion": 3.7635
+      },
+      {
+        "date": "2024-10",
+        "total_trillion": 403.45,
+        "flow_trillion": 1.412
+      },
+      {
+        "date": "2024-11",
+        "total_trillion": 405.6,
+        "flow_trillion": 2.3288
+      },
+      {
+        "date": "2024-12",
+        "total_trillion": 408.34,
+        "flow_trillion": 2.8537
+      },
+      {
+        "date": "2025-01",
+        "total_trillion": 415.19,
+        "flow_trillion": 7.0546
+      },
+      {
+        "date": "2025-02",
+        "total_trillion": 417.29,
+        "flow_trillion": 2.2331
+      },
+      {
+        "date": "2025-03",
+        "total_trillion": 422.97,
+        "flow_trillion": 5.8961
+      },
+      {
+        "date": "2025-04",
+        "total_trillion": 424.0,
+        "flow_trillion": 1.1599
+      },
+      {
+        "date": "2025-05",
+        "total_trillion": 426.16,
+        "flow_trillion": 2.2899
+      },
+      {
+        "date": "2025-06",
+        "total_trillion": 430.24,
+        "flow_trillion": 4.2251
+      },
+      {
+        "date": "2025-07",
+        "total_trillion": 431.25,
+        "flow_trillion": 1.1307
+      },
+      {
+        "date": "2025-08",
+        "total_trillion": 433.65,
+        "flow_trillion": 2.566
+      },
+      {
+        "date": "2025-09",
+        "total_trillion": 437.08,
+        "flow_trillion": 3.5299
+      },
+      {
+        "date": "2025-10",
+        "total_trillion": 437.71,
+        "flow_trillion": 0.8178
+      },
+      {
+        "date": "2025-11",
+        "total_trillion": 440.07,
+        "flow_trillion": 2.4926
+      },
+      {
+        "date": "2025-12",
+        "total_trillion": 442.12,
+        "flow_trillion": 2.2075
+      },
+      {
+        "date": "2026-01",
+        "total_trillion": 449.11,
+        "flow_trillion": 7.2185
+      },
+      {
+        "date": "2026-02",
+        "total_trillion": 451.4,
+        "flow_trillion": 2.3837
+      },
+      {
+        "date": "2026-03",
+        "total_trillion": 456.46,
+        "flow_trillion": 5.224
+      },
+      {
+        "date": "2026-04",
+        "total_trillion": 456.88,
+        "flow_trillion": 0.6238
+      },
+      {
+        "date": "2026-05",
+        "total_trillion": 458.81,
+        "flow_trillion": 2.0293
+      },
+      {
+        "date": "2026-06",
+        "total_trillion": 462.06,
+        "flow_trillion": 3.3671
+      },
+      {
+        "date": "2026-07",
+        "total_trillion": 463.28,
+        "flow_trillion": 1.4068
+      },
+      {
+        "date": "2026-08",
+        "total_trillion": 464.8,
+        "flow_trillion": 1.6581
+      },
+      {
+        "date": "2026-09",
+        "total_trillion": 468.17,
+        "flow_trillion": 3.5476
+      }
+    ],
+    "social_financing": {
+      "stock": {
+        "date": "2026-10",
+        "available_date": "2026-11-13",
+        "total_trillion": 469.16,
+        "government_trillion": 106.41,
+        "ex_government_trillion": 362.75,
+        "total_yoy": 7.2,
+        "ex_government_yoy": 5.24,
+        "rmb_loans_yoy": 4.6,
+        "source": "人民银行"
+      },
+      "flow": {
+        "date": "2026-10",
+        "value_trillion": 1.1429,
+        "source": "人民银行"
+      },
+      "government_adjusted": {
+        "date": "2026-10",
+        "available_date": "2026-11-13",
+        "total_trillion": 469.16,
+        "government_trillion": 106.41,
+        "ex_government_trillion": 362.75,
+        "total_yoy": 7.2,
+        "ex_government_yoy": 5.24,
+        "rmb_loans_yoy": 4.6
+      }
+    }
+  },
+  "confirmation_backtest": {
+    "bear": {
+      "credit": {
+        "1": {
+          "baseline": {
+            "count": 6,
+            "return_pct": -5.7,
+            "drawdown_pct": -6.22
+          },
+          "confirmed": {
+            "count": 5,
+            "return_pct": -5.5,
+            "drawdown_pct": -5.87
+          }
+        },
+        "3": {
+          "baseline": {
+            "count": 4,
+            "return_pct": -11.46,
+            "drawdown_pct": -13.97
+          },
+          "confirmed": {
+            "count": 3,
+            "return_pct": -12.13,
+            "drawdown_pct": -15.47
+          }
+        },
+        "6": {
+          "baseline": {
+            "count": 1,
+            "return_pct": -2.19,
+            "drawdown_pct": -10.49
+          },
+          "confirmed": {
+            "count": 0,
+            "return_pct": null,
+            "drawdown_pct": null
+          }
+        }
+      },
+      "financing": {
+        "1": {
+          "baseline": {
+            "count": 15,
+            "return_pct": -1.13,
+            "drawdown_pct": -4.79
+          },
+          "confirmed": {
+            "count": 11,
+            "return_pct": -1.13,
+            "drawdown_pct": -4.79
+          }
+        },
+        "3": {
+          "baseline": {
+            "count": 13,
+            "return_pct": -6.68,
+            "drawdown_pct": -10.91
+          },
+          "confirmed": {
+            "count": 9,
+            "return_pct": -6.68,
+            "drawdown_pct": -10.73
+          }
+        },
+        "6": {
+          "baseline": {
+            "count": 10,
+            "return_pct": -9.41,
+            "drawdown_pct": -18.38
+          },
+          "confirmed": {
+            "count": 8,
+            "return_pct": -9.41,
+            "drawdown_pct": -18.38
+          }
+        }
+      }
+    },
+    "bull": {
+      "credit": {
+        "1": {
+          "baseline": {
+            "count": 10,
+            "return_pct": 2.38,
+            "drawdown_pct": -3.09
+          },
+          "confirmed": {
+            "count": 0,
+            "return_pct": null,
+            "drawdown_pct": null
+          }
+        },
+        "3": {
+          "baseline": {
+            "count": 10,
+            "return_pct": 2.04,
+            "drawdown_pct": -5.55
+          },
+          "confirmed": {
+            "count": 0,
+            "return_pct": null,
+            "drawdown_pct": null
+          }
+        },
+        "6": {
+          "baseline": {
+            "count": 10,
+            "return_pct": 3.72,
+            "drawdown_pct": -7.78
+          },
+          "confirmed": {
+            "count": 0,
+            "return_pct": null,
+            "drawdown_pct": null
+          }
+        }
+      },
+      "financing": {
+        "1": {
+          "baseline": {
+            "count": 44,
+            "return_pct": -0.21,
+            "drawdown_pct": -3.87
+          },
+          "confirmed": {
+            "count": 26,
+            "return_pct": -1.48,
+            "drawdown_pct": -4.39
+          }
+        },
+        "3": {
+          "baseline": {
+            "count": 44,
+            "return_pct": -0.87,
+            "drawdown_pct": -8.69
+          },
+          "confirmed": {
+            "count": 26,
+            "return_pct": -1.78,
+            "drawdown_pct": -8.72
+          }
+        },
+        "6": {
+          "baseline": {
+            "count": 44,
+            "return_pct": -0.96,
+            "drawdown_pct": -12.12
+          },
+          "confirmed": {
+            "count": 26,
+            "return_pct": -0.06,
+            "drawdown_pct": -11.47
+          }
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-08T21:18:31",
   "source": "国家统计局 / 中国货币网 / 中债 / 交易所",
   "notes": {
     "credit_name": "新增人民币贷款12个月滚动同比",
     "sources": [
       "M1、M2：国家统计局「金融 > 货币供应量」。",
       "名义 GDP：国家统计局现价当季值，同比按四个季度前同季计算。",
-      "一年期 LPR：中国货币网。",
-      "10 年国债：中债国债收益率曲线。",
+      "一年期 LPR：中国货币网，较早历史由东方财富补充。",
+      "10 年国债：中债国债收益率曲线，较早历史由东方财富补充。",
       "工业企业利润：国家统计局利润总额累计增长。",
       "存款准备金率：没有稳定的央行开放接口，仍用东方财富整理的调整记录。",
-      "信贷：东方财富只有新增人民币贷款，没有社融存量同比。这里用新增贷款 12 个月滚动同比。",
-      "两融是上交所加深交所融资余额。"
+      "信贷条件使用新增人民币贷款12个月滚动同比，社融结构另按央行存量分项展示。",
+      "融资余额：东方财富两融账户统计的融资分项，使用同口径历史。"
     ],
     "earnings_note": ""
   },
   "latest": {
     "m2_yoy": {
-      "date": "2026-09",
-      "value": 7.2
+      "date": "2026-10",
+      "value": 7.1,
+      "available_date": "2026-11-13"
     },
     "m1_yoy": {
-      "date": "2026-09",
-      "value": 3.2
+      "date": "2026-10",
+      "value": 4.4,
+      "available_date": "2026-11-13"
     },
     "nominal_gdp_yoy": {
       "date": "2026-09",
-      "value": 6.0041
+      "value": 6.0041,
+      "available_date": "2026-10-20"
     },
     "lpr_1y": {
       "date": "2026-11-20",
@@ -979,25 +5900,27 @@
       "value": 9.0
     },
     "cn_10y": {
-      "date": "2026-11-20",
-      "value": 1.5803
+      "date": "2026-12-08",
+      "value": 1.5461
     },
     "credit_yoy": {
       "date": "2026-10",
-      "value": -22.5449
+      "value": -22.5449,
+      "available_date": "2026-11-13"
     },
     "industrial_profit_yoy": {
-      "date": "2026-09",
-      "value": 15.5
+      "date": "2026-10",
+      "value": 16.0,
+      "available_date": "2026-11-27"
     },
     "margin_balance": {
-      "date": "2026-11-20",
-      "value": 2143791038403.0
+      "date": "2026-12-07",
+      "value": 2188012901797.0
     },
     "north_money": null,
     "gc001": {
-      "date": "2026-11-20",
-      "value": 1.395
+      "date": "2026-12-07",
+      "value": 1.015
     }
   }
 }

@@ -1,0 +1,138 @@
+#sec-dividend-rebalances { scroll-margin-top: 56px; }
+
+.dividend-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dividend-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 18px 8px;
+}
+
+.dividend-toolbar input {
+  width: min(100%, 300px);
+  border: 1px solid var(--border-hover);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+}
+
+.dividend-toolbar input::placeholder { color: var(--text-secondary); }
+.dividend-meta { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.dividend-scope { padding: 0 18px 12px; }
+.dividend-market-controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px; }
+.dividend-market-controls button {
+  border: 1px solid var(--border-hover);
+  border-radius: 7px;
+  padding: 7px 11px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.dividend-market-controls button span { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.dividend-market-controls button[aria-pressed="true"], .dividend-market-controls button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(240, 194, 127, .08);
+}
+.dividend-analysis { display: grid; gap: 12px; border-top: 1px solid var(--border); padding: 15px 18px; }
+.dividend-analysis h3 { font-size: 15px; }
+.dividend-stat-grid, .dividend-rank-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dividend-stat-grid > div, .dividend-rank {
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-primary);
+}
+.dividend-stat-grid dt { color: var(--text-secondary); font-size: 12px; }
+.dividend-stat-grid dd { margin-top: 3px; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dividend-stat-grid small { color: var(--text-secondary); font-size: 12px; font-weight: 400; }
+.dividend-readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 8px 16px; list-style: none; }
+.dividend-readings li { border-left: 2px solid var(--gold); padding: 2px 10px; }
+.dividend-readings h4, .dividend-rank h4 { font-size: 13px; }
+.dividend-readings p { margin: 4px 0; color: var(--text-secondary); line-height: 1.6; font-size: 13px; }
+.dividend-readings a, .dividend-unavailable a { color: var(--blue); font-size: 12px; }
+.dividend-rank h4 span { margin-left: 4px; color: var(--text-secondary); font-size: 11px; font-weight: 400; }
+.dividend-rank ul { list-style: none; margin-top: 4px; }
+.dividend-rank button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.dividend-rank button:hover { color: var(--gold); }
+.dividend-rank button code { color: var(--text-secondary); white-space: nowrap; }
+.dividend-rank button strong { white-space: nowrap; font-weight: 500; }
+.dividend-rank li:last-child button { border-bottom: 0; }
+.dividend-split { color: var(--gold); }
+.dividend-search-feedback, .dividend-unavailable { padding: 12px 18px; border-top: 1px solid var(--border); color: var(--text-secondary); }
+.dividend-unavailable summary { cursor: pointer; font-size: 13px; }
+.dividend-unavailable ul { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 6px; list-style: none; }
+.dividend-index { border-top: 1px solid var(--border); }
+
+.dividend-index summary {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) max-content minmax(140px, max-content);
+  gap: 12px;
+  align-items: center;
+  padding: 11px 18px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.dividend-index summary::-webkit-details-marker { display: none; }
+.dividend-index summary::before { content: '▸'; color: var(--text-secondary); }
+.dividend-index[open] summary::before { content: '▾'; }
+.dividend-index summary:hover, .dividend-index[open] summary { background: var(--bg-card-hover); }
+.dividend-index summary:focus-visible, .dividend-toolbar input:focus-visible, .dividend-panel button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.dividend-index-name, .dividend-index-counts { display: flex; gap: 4px 10px; flex-wrap: wrap; align-items: baseline; }
+.dividend-index code, .dividend-index-date, .dividend-market { color: var(--text-secondary); font-size: 12px; }
+.dividend-index time, .dividend-index-counts { font-variant-numeric: tabular-nums; }
+.dividend-added { color: var(--green); }
+.dividend-removed { color: var(--red); }
+.dividend-rule-label { color: var(--gold); }
+.dividend-index-body { display: grid; gap: 12px; padding: 12px 18px 16px; font-size: 13px; }
+.dividend-member-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dividend-member-columns h4, .dividend-rule h4 { margin-bottom: 6px; font-size: 13px; }
+.dividend-stock-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 4px 8px; }
+.dividend-stock-list li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 6px; background: var(--bg-primary); padding: 4px 7px; border-radius: 4px; }
+.dividend-rule { border-left: 2px solid var(--gold); padding-left: 10px; line-height: 1.55; }
+.dividend-sources { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.dividend-sources a { color: var(--blue); font-size: 12px; }
+
+@media (max-width: 900px) {
+  .dividend-rank-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .dividend-index summary { grid-template-columns: .6rem minmax(0, 1fr) max-content; gap: 4px 8px; }
+  .dividend-index-counts { grid-column: 2 / -1; }
+  .dividend-index summary, .dividend-index-body { padding-left: 10px; padding-right: 10px; }
+  .dividend-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dividend-stat-grid > :last-child { grid-column: 1 / -1; }
+  .dividend-stat-grid dd { font-size: 17px; }
+  .dividend-member-columns { gap: 7px; }
+  .dividend-stock-list { grid-template-columns: 1fr; }
+}
