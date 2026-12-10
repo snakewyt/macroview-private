@@ -22,7 +22,7 @@
    │  TTL 缓存 + 并发补充 + 统一 signal_engine 评分
    ▼
 数据层（data/public_snapshot.json & data/bull_liquidity.json）
-   └─ scripts/refresh_all.py（或 GitHub Actions 工作日定时刷新）
+   └─ scripts/refresh_all.py（或 GitHub Actions 每日北京时间 17:00 定时刷新）
 ```
 
 ---
@@ -99,7 +99,7 @@ python -m unittest discover -s backend -p "test_*.py" -v
 ## 部署
 
 - **Vercel**：[vercel.json](vercel.json) 已配置前端静态构建（`frontend/package.json`）与后端 Serverless 入口（[api/index.py](api/index.py)）。
-- **定时数据更新**：[.github/workflows/update-data.yml](.github/workflows/update-data.yml) 支持工作日自动刷新或手动触发。
+- **定时数据更新**：[.github/workflows/update-data.yml](.github/workflows/update-data.yml) 每日北京时间 17:00 开始刷新，也支持手动触发。校验后推送；若仅刷新时间变化则跳过提交。行情按实际报价日期展示。
 - **PR 自动检查**：[.github/workflows/ci.yml](.github/workflows/ci.yml) 运行后端单元测试、快照结构检查和前端生产构建。
 
 ### 环境变量

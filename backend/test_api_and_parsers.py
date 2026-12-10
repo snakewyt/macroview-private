@@ -1,5 +1,6 @@
 """后端 API 路由、趋势工具与快照解析函数的单元测试（不访问外网）。"""
 
+from datetime import datetime, timezone
 import os
 import sys
 import unittest
@@ -14,6 +15,13 @@ from scripts import fetch_public_snapshot as snap
 
 
 class TrendAndParserTests(unittest.TestCase):
+    def test_quote_uses_market_date_not_refresh_date(self):
+        stamp = int(datetime(2026, 12, 11, 1, tzinfo=timezone.utc).timestamp())
+        row = {"f2": 7258.07, "f124": stamp}
+        self.assertEqual(snap._dated_quote(row, 2, "America/New_York")["date"], "2026-12-10")
+        self.assertEqual(snap._dated_quote(row, 2, "Asia/Shanghai")["date"], "2026-12-11")
+        self.assertIsNone(snap._dated_quote({"f2": 7258.07, "f124": "-"}, 2, "America/New_York"))
+
     def test_get_trend_invert_for_us_yield_proxy(self):
         # 美债收益率从 4.0 升到 4.5，倒挂走阔 -> invert=True 应返回 "走阔"
         history = [{"date": f"2026-10-{i:02d}", "value": 4.0} for i in range(1, 15)]

@@ -2,16 +2,24 @@ name: Update Macro Data
 
 on:
   schedule:
-    # 北京时间每周一至周五 09:15 自动刷新
-    - cron: "15 1 * * 1-5"
+    # 北京时间每天 17:00 = UTC 09:00。
+    - cron: "0 9 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: macroview-data-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,18 +40,32 @@ jobs:
       - name: Validate snapshot
         run: python scripts/validate_snapshot.py
 
-      - name: Send optional macro brief alert
-        env:
-          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-          ALERT_MODE: ${{ vars.ALERT_MODE }}
-        run: python scripts/send_alert.py
-
       - name: Commit updated data
+        id: publish
         run: |
+          result=0
+          python scripts/has_new_snapshot_data.py || result=$?
+          if [ "$result" -eq 3 ]; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$result" -ne 0 ]; then
+            exit "$result"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/public_snapshot.json data/bull_liquidity.json data/meta.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): automated macro data refresh"
             git push
+            echo "published=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Send optional macro brief alert
+        if: steps.publish.outputs.published == 'true'
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          ALERT_MODE: ${{ vars.ALERT_MODE }}
+        run: |
+          # Preserve the existing weekday alert cadence on scheduled runs.
+          if [ "${{ github.event_name }}" = schedule ] && [ "$(date +%u)" -gt 5 ]; then exit 0; fi
+          python scripts/send_alert.py

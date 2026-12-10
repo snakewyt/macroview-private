@@ -399,7 +399,7 @@ def em_clist(filter_text, page_size="20"):
                     "fltt": "2",
                     "invt": "2",
                     "fs": filter_text,
-                    "fields": "f12,f14,f2",
+                    "fields": "f12,f14,f2,f124",
                     "pn": "1",
                     "pz": page_size,
                 },
@@ -436,8 +436,19 @@ def latest_sina_quotes():
     return found
 
 
+def _dated_quote(row, digits, market_tz):
+    try:
+        stamp = int(row["f124"])
+        if stamp <= 0:
+            return None
+        as_of = datetime.fromtimestamp(stamp, ZoneInfo(market_tz))
+        value = round(float(row["f2"]), digits)
+    except (KeyError, TypeError, ValueError, OverflowError, OSError):
+        return None
+    return _point(value, as_of.date().isoformat(), "东方财富", as_of=as_of.isoformat())
+
+
 def latest_quotes():
-    today = datetime.now().strftime("%Y-%m-%d")
     found = {}
     batches = [
         ("i:1.000300,i:100.HSI,i:100.N225,i:100.SPX,i:100.UDI", "20"),
@@ -450,22 +461,22 @@ def latest_quotes():
         time.sleep(0.8)
     by_code = {str(row.get("f12")): row for row in rows if row.get("f2") not in (None, "-")}
     mapping = {
-        "spx": ("SPX", 2),
-        "hs300": ("000300", 2),
-        "hsi": ("HSI", 2),
-        "nk225": ("N225", 2),
-        "dxy_idx": ("UDI", 2),
-        "usd_cnh": ("USDCNH", 4),
-        "usd_jpy": ("USDJPY", 4),
-        "gold_spot": ("GC00Y", 2),
-        "wti_oil": ("CL00Y", 2),
+        "spx": ("SPX", 2, "America/New_York"),
+        "hs300": ("000300", 2, "Asia/Shanghai"),
+        "hsi": ("HSI", 2, "Asia/Hong_Kong"),
+        "nk225": ("N225", 2, "Asia/Tokyo"),
+        "dxy_idx": ("UDI", 2, "America/New_York"),
+        "usd_cnh": ("USDCNH", 4, "Europe/London"),
+        "usd_jpy": ("USDJPY", 4, "Europe/London"),
+        "gold_spot": ("GC00Y", 2, "America/New_York"),
+        "wti_oil": ("CL00Y", 2, "America/New_York"),
     }
-    for key, (code, digits) in mapping.items():
-        row = by_code.get(code)
-        if not row:
-            print(f"行情缺失 {key}")
-            continue
-        found[key] = _point(round(float(row["f2"]), digits), today, "东方财富")
+    for key, (code, digits, market_tz) in mapping.items():
+        point = _dated_quote(by_code.get(code) or {}, digits, market_tz)
+        if point is None:
+            print(f"行情或报价日期缺失 {key}")
+        else:
+            found[key] = point
     return found
 
 
@@ -758,9 +769,9 @@ def main():
 
     def keep(section, key):
         fresh = quotes.get(key)
-        if fresh:
-            return fresh
         old = (previous.get(section) or {}).get(key)
+        if fresh and (not old or fresh["date"] >= (old.get("date") or "")):
+            return fresh
         if old:
             print(f"{key} 这次没取到，沿用 {old.get('date')}")
         return old
@@ -824,6 +835,11 @@ def main():
         print(f"隔夜逆回购失败: {exc}")
         snapshot["global_macro"]["on_rrp_balance"] = (previous.get("global_macro") or {}).get("on_rrp_balance")
     previous_global = previous.get("global_macro") or {}
+    # These disclosures can be added to the stored snapshot independently of
+    # the live dashboard overlay; do not erase them during a routine refresh.
+    for key in ("us_cpi_yy", "fed_funds_rate"):
+        if previous_global.get(key):
+            snapshot["global_macro"][key] = previous_global[key]
     snapshot["global_macro"]["us_core_pce_yy"] = previous_global.get("us_core_pce_yy")
     snapshot["global_macro"]["fed_balance_sheet"] = previous_global.get("fed_balance_sheet")
     try:
