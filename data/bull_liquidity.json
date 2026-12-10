@@ -19,7 +19,7 @@
       "name": "政策利率转入下行",
       "status": "met",
       "rule": "一年期 LPR 六个月下行，或 LPR 不再上调且 10 年国债收益率三个月下行至少 10bp",
-      "detail": "一年期 LPR 3.00% → 3.00%。10 年国债 1.68% → 1.55%。",
+      "detail": "一年期 LPR 3.00% → 3.00%。10 年国债 1.68% → 1.52%。",
       "value": 3.0,
       "unit": "%"
     },
@@ -70,7 +70,7 @@
       "status": "unmet",
       "rule": "融资余额一个月上升",
       "detail": "融资余额没有上升。",
-      "value": 2188012901797.0,
+      "value": 2197244756397.0,
       "unit": ""
     },
     {
@@ -105,7 +105,7 @@
         "name": "利率不再向下",
         "status": "unmet",
         "rule": "一年期 LPR 六个月上行，或 LPR 不再下调且 10 年国债三个月上行至少 10bp",
-        "detail": "一年期 LPR 3.00% → 3.00%。10 年国债 1.68% → 1.55%。",
+        "detail": "一年期 LPR 3.00% → 3.00%。10 年国债 1.68% → 1.52%。",
         "value": 3.0,
         "unit": "%"
       },
@@ -115,7 +115,7 @@
         "name": "宽松中断",
         "status": "unmet",
         "rule": "过去 12 个月没有降息、降准，同时 10 年国债收益率抬升（2% 以下低利率维持期除外）",
-        "detail": "过去 12 个月降息、降准合计 0 次。10 年国债 1.85% → 1.55%。 当前仍处 2% 以下低利率维持期，不判为宽松中断。",
+        "detail": "过去 12 个月降息、降准合计 0 次。10 年国债 1.84% → 1.52%。 当前仍处 2% 以下低利率维持期，不判为宽松中断。",
         "value": 0.0,
         "unit": "次"
       },
@@ -155,8 +155,8 @@
         "name": "增量资金撤出",
         "status": "met",
         "rule": "融资余额一个月下降，或 GC001 不低于 3.0%（近5日均值不低于 2.5%）",
-        "detail": "融资余额 22549亿 → 21880亿；GC001 1.015%。",
-        "value": 1.015,
+        "detail": "融资余额 22604亿 → 21972亿；GC001 1.305%。",
+        "value": 1.305,
         "unit": ""
       },
       {
@@ -878,7 +878,7 @@
     },
     {
       "date": "2021-08",
-      "bull_met": 3,
+      "bull_met": 2,
       "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
@@ -900,7 +900,7 @@
     },
     {
       "date": "2021-09",
-      "bull_met": 3,
+      "bull_met": 2,
       "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
@@ -923,7 +923,7 @@
     {
       "date": "2021-10",
       "bull_met": 0,
-      "bear_met": 6,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4908.77,
@@ -944,7 +944,7 @@
     },
     {
       "date": "2021-11",
-      "bull_met": 1,
+      "bull_met": 0,
       "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
@@ -967,7 +967,7 @@
     {
       "date": "2021-12",
       "bull_met": 3,
-      "bear_met": 5,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4940.37,
@@ -989,7 +989,7 @@
     {
       "date": "2022-01",
       "bull_met": 3,
-      "bear_met": 5,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4563.77,
@@ -1011,7 +1011,7 @@
     {
       "date": "2022-02",
       "bull_met": 3,
-      "bear_met": 5,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4581.65,
@@ -1033,7 +1033,7 @@
     {
       "date": "2022-03",
       "bull_met": 4,
-      "bear_met": 4,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4222.6,
@@ -1055,7 +1055,7 @@
     {
       "date": "2022-04",
       "bull_met": 6,
-      "bear_met": 2,
+      "bear_met": 1,
       "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
       "hs300": 4016.24,
@@ -1076,9 +1076,9 @@
     },
     {
       "date": "2022-05",
-      "bull_met": 7,
+      "bull_met": 6,
       "bear_met": 1,
-      "bull_stage": "资金进场",
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
       "hs300": 4091.52,
       "forward": {
@@ -1098,7 +1098,7 @@
     },
     {
       "date": "2022-06",
-      "bull_met": 5,
+      "bull_met": 4,
       "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1120,7 +1120,7 @@
     },
     {
       "date": "2022-07",
-      "bull_met": 4,
+      "bull_met": 3,
       "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1143,7 +1143,7 @@
     {
       "date": "2022-08",
       "bull_met": 5,
-      "bear_met": 1,
+      "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
       "hs300": 4078.84,
@@ -1165,7 +1165,7 @@
     {
       "date": "2022-09",
       "bull_met": 5,
-      "bear_met": 1,
+      "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
       "hs300": 3804.89,
@@ -1187,7 +1187,7 @@
     {
       "date": "2022-10",
       "bull_met": 4,
-      "bear_met": 1,
+      "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
       "hs300": 3508.7,
@@ -1208,7 +1208,7 @@
     },
     {
       "date": "2022-11",
-      "bull_met": 3,
+      "bull_met": 2,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1231,7 +1231,7 @@
     {
       "date": "2022-12",
       "bull_met": 3,
-      "bear_met": 2,
+      "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3871.63,
@@ -1253,7 +1253,7 @@
     {
       "date": "2023-01",
       "bull_met": 4,
-      "bear_met": 2,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
       "hs300": 4156.86,
@@ -1274,7 +1274,7 @@
     },
     {
       "date": "2023-02",
-      "bull_met": 6,
+      "bull_met": 5,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1296,7 +1296,7 @@
     },
     {
       "date": "2023-03",
-      "bull_met": 5,
+      "bull_met": 4,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1318,7 +1318,7 @@
     },
     {
       "date": "2023-04",
-      "bull_met": 5,
+      "bull_met": 4,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1340,7 +1340,7 @@
     },
     {
       "date": "2023-05",
-      "bull_met": 4,
+      "bull_met": 3,
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1363,7 +1363,7 @@
     {
       "date": "2023-06",
       "bull_met": 3,
-      "bear_met": 2,
+      "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3842.45,
@@ -1385,7 +1385,7 @@
     {
       "date": "2023-07",
       "bull_met": 4,
-      "bear_met": 3,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 4014.63,
@@ -1406,7 +1406,7 @@
     },
     {
       "date": "2023-08",
-      "bull_met": 5,
+      "bull_met": 4,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1428,7 +1428,7 @@
     },
     {
       "date": "2023-09",
-      "bull_met": 5,
+      "bull_met": 4,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1450,7 +1450,7 @@
     },
     {
       "date": "2023-10",
-      "bull_met": 6,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
@@ -1472,7 +1472,7 @@
     },
     {
       "date": "2023-11",
-      "bull_met": 6,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
@@ -1495,7 +1495,7 @@
     {
       "date": "2023-12",
       "bull_met": 4,
-      "bear_met": 4,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3431.11,
@@ -1517,7 +1517,7 @@
     {
       "date": "2024-01",
       "bull_met": 3,
-      "bear_met": 4,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3215.35,
@@ -1539,7 +1539,7 @@
     {
       "date": "2024-02",
       "bull_met": 5,
-      "bear_met": 2,
+      "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3516.08,
@@ -1560,7 +1560,7 @@
     },
     {
       "date": "2024-03",
-      "bull_met": 5,
+      "bull_met": 4,
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
@@ -1583,7 +1583,7 @@
     {
       "date": "2024-04",
       "bull_met": 4,
-      "bear_met": 2,
+      "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
       "hs300": 3604.39,
@@ -1604,7 +1604,7 @@
     },
     {
       "date": "2024-05",
-      "bull_met": 3,
+      "bull_met": 2,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
@@ -1627,7 +1627,7 @@
     {
       "date": "2024-06",
       "bull_met": 2,
-      "bear_met": 4,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3461.66,
@@ -1649,7 +1649,7 @@
     {
       "date": "2024-07",
       "bull_met": 4,
-      "bear_met": 3,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3442.08,
@@ -1671,7 +1671,7 @@
     {
       "date": "2024-08",
       "bull_met": 4,
-      "bear_met": 3,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3321.43,
@@ -1692,7 +1692,7 @@
     },
     {
       "date": "2024-09",
-      "bull_met": 5,
+      "bull_met": 4,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1714,7 +1714,7 @@
     },
     {
       "date": "2024-10",
-      "bull_met": 6,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
@@ -1736,9 +1736,9 @@
     },
     {
       "date": "2024-11",
-      "bull_met": 7,
+      "bull_met": 6,
       "bear_met": 1,
-      "bull_stage": "资金进场",
+      "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
       "hs300": 3916.58,
       "forward": {
@@ -2708,9 +2708,9 @@
       "view": "参与面收窄"
     },
     "financing": {
-      "date": "2026-12-07",
-      "change_pct": -3.2,
-      "prior_percentile": 25.8,
+      "date": "2026-12-09",
+      "change_pct": -3.34,
+      "prior_percentile": 25.0,
       "prior_count": 252
     },
     "etf_share_history": {
@@ -3076,6 +3076,10 @@
           "shares": 25013466800
         },
         {
+          "date": "2026-12-02",
+          "shares": 25035966800
+        },
+        {
           "date": "2026-12-03",
           "shares": 25261866800
         },
@@ -3086,6 +3090,18 @@
         {
           "date": "2026-12-07",
           "shares": 25213266800
+        },
+        {
+          "date": "2026-12-08",
+          "shares": 24921666800
+        },
+        {
+          "date": "2026-12-09",
+          "shares": 24853266800
+        },
+        {
+          "date": "2026-12-10",
+          "shares": 25049466800
         }
       ],
       "510300.SH": [
@@ -3450,6 +3466,10 @@
           "shares": 56102887700
         },
         {
+          "date": "2026-12-02",
+          "shares": 55624087700
+        },
+        {
           "date": "2026-12-03",
           "shares": 55731187700
         },
@@ -3460,6 +3480,18 @@
         {
           "date": "2026-12-07",
           "shares": 59671387700
+        },
+        {
+          "date": "2026-12-08",
+          "shares": 59453587700
+        },
+        {
+          "date": "2026-12-09",
+          "shares": 59346487700
+        },
+        {
+          "date": "2026-12-10",
+          "shares": 59447287700
         }
       ],
       "510500.SH": [
@@ -3824,6 +3856,10 @@
           "shares": 14254168600
         },
         {
+          "date": "2026-12-02",
+          "shares": 14025368600
+        },
+        {
           "date": "2026-12-03",
           "shares": 13979368600
         },
@@ -3834,6 +3870,18 @@
         {
           "date": "2026-12-07",
           "shares": 14471768600
+        },
+        {
+          "date": "2026-12-08",
+          "shares": 14578168600
+        },
+        {
+          "date": "2026-12-09",
+          "shares": 14289768600
+        },
+        {
+          "date": "2026-12-10",
+          "shares": 14390168600
         }
       ],
       "512100.SH": [
@@ -4198,6 +4246,10 @@
           "shares": 33007217600
         },
         {
+          "date": "2026-12-02",
+          "shares": 33567217600
+        },
+        {
           "date": "2026-12-03",
           "shares": 34041217600
         },
@@ -4208,6 +4260,18 @@
         {
           "date": "2026-12-07",
           "shares": 33159217600
+        },
+        {
+          "date": "2026-12-08",
+          "shares": 34061217600
+        },
+        {
+          "date": "2026-12-09",
+          "shares": 32967217600
+        },
+        {
+          "date": "2026-12-10",
+          "shares": 33011217600
         }
       ],
       "159915.SZ": [
@@ -4962,6 +5026,10 @@
           "shares": 104516668200
         },
         {
+          "date": "2026-12-02",
+          "shares": 103475668200
+        },
+        {
           "date": "2026-12-03",
           "shares": 104765668200
         },
@@ -4972,12 +5040,22 @@
         {
           "date": "2026-12-07",
           "shares": 103973668200
+        },
+        {
+          "date": "2026-12-08",
+          "shares": 103778668200
+        },
+        {
+          "date": "2026-12-09",
+          "shares": 102533668200
+        },
+        {
+          "date": "2026-12-10",
+          "shares": 103511668200
         }
       ]
     },
     "etf_sessions": [
-      "2026-04-15",
-      "2026-04-16",
       "2026-04-17",
       "2026-04-20",
       "2026-04-21",
@@ -5135,86 +5213,88 @@
       "2026-12-03",
       "2026-12-04",
       "2026-12-07",
-      "2026-12-08"
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10"
     ],
     "etf_shares": [
       {
         "code": "510050.SH",
         "label": "上证50ETF",
-        "date": "2026-12-07",
-        "shares": 25213266800,
+        "date": "2026-12-10",
+        "shares": 25049466800,
         "changes": {
           "1": {
-            "shares": 324000000,
-            "pct": 1.3018
+            "shares": 196200000,
+            "pct": 0.7894
           },
           "5": {
-            "shares": 182700000,
-            "pct": 0.7299
+            "shares": -212400000,
+            "pct": -0.8408
           },
           "20": {
-            "shares": 8570700000,
-            "pct": 51.4987
+            "shares": 8652600000,
+            "pct": 52.7698
           }
         }
       },
       {
         "code": "510300.SH",
         "label": "沪深300ETF",
-        "date": "2026-12-07",
-        "shares": 59671387700,
+        "date": "2026-12-10",
+        "shares": 59447287700,
         "changes": {
           "1": {
-            "shares": 1737000000,
-            "pct": 2.9982
+            "shares": 100800000,
+            "pct": 0.1698
           },
           "5": {
-            "shares": 4007700000,
-            "pct": 7.1998
+            "shares": 3716100000,
+            "pct": 6.6679
           },
           "20": {
-            "shares": 13003200000,
-            "pct": 27.8631
+            "shares": 13629600000,
+            "pct": 29.7475
           }
         }
       },
       {
         "code": "510500.SH",
         "label": "中证500ETF",
-        "date": "2026-12-07",
-        "shares": 14471768600,
+        "date": "2026-12-10",
+        "shares": 14390168600,
         "changes": {
           "1": {
-            "shares": -84000000,
-            "pct": -0.5771
+            "shares": 100400000,
+            "pct": 0.7026
           },
           "5": {
-            "shares": -82800000,
-            "pct": -0.5689
+            "shares": 410800000,
+            "pct": 2.9386
           },
           "20": {
-            "shares": 4695200000,
-            "pct": 48.025
+            "shares": 5137600000,
+            "pct": 55.5262
           }
         }
       },
       {
         "code": "512100.SH",
         "label": "中证1000ETF",
-        "date": "2026-12-07",
-        "shares": 33159217600,
+        "date": "2026-12-10",
+        "shares": 33011217600,
         "changes": {
           "1": {
-            "shares": 40000000,
-            "pct": 0.1208
+            "shares": 44000000,
+            "pct": 0.1335
           },
           "5": {
-            "shares": 452000000,
-            "pct": 1.382
+            "shares": -1030000000,
+            "pct": -3.0257
           },
           "20": {
-            "shares": 13654000000,
-            "pct": 70.0018
+            "shares": 14408000000,
+            "pct": 77.449
           }
         }
       },
@@ -5241,20 +5321,20 @@
       {
         "code": "588000.SH",
         "label": "科创50ETF",
-        "date": "2026-12-07",
-        "shares": 103973668200,
+        "date": "2026-12-10",
+        "shares": 103511668200,
         "changes": {
           "1": {
-            "shares": -210000000,
-            "pct": -0.2016
+            "shares": 978000000,
+            "pct": 0.9538
           },
           "5": {
-            "shares": -405000000,
-            "pct": -0.388
+            "shares": -1254000000,
+            "pct": -1.197
           },
           "20": {
-            "shares": -3675000000,
-            "pct": -3.4139
+            "shares": -786000000,
+            "pct": -0.7536
           }
         }
       }
@@ -5744,38 +5824,38 @@
       "financing": {
         "1": {
           "baseline": {
-            "count": 15,
-            "return_pct": -1.13,
-            "drawdown_pct": -4.79
+            "count": 6,
+            "return_pct": -5.7,
+            "drawdown_pct": -6.22
           },
           "confirmed": {
-            "count": 11,
-            "return_pct": -1.13,
-            "drawdown_pct": -4.79
+            "count": 4,
+            "return_pct": -2.04,
+            "drawdown_pct": -5.9
           }
         },
         "3": {
           "baseline": {
-            "count": 13,
-            "return_pct": -6.68,
-            "drawdown_pct": -10.91
+            "count": 4,
+            "return_pct": -11.46,
+            "drawdown_pct": -13.97
           },
           "confirmed": {
-            "count": 9,
-            "return_pct": -6.68,
-            "drawdown_pct": -10.73
+            "count": 2,
+            "return_pct": -4.41,
+            "drawdown_pct": -11.25
           }
         },
         "6": {
           "baseline": {
-            "count": 10,
-            "return_pct": -9.41,
-            "drawdown_pct": -18.38
+            "count": 1,
+            "return_pct": -2.19,
+            "drawdown_pct": -10.49
           },
           "confirmed": {
-            "count": 8,
-            "return_pct": -9.41,
-            "drawdown_pct": -18.38
+            "count": 1,
+            "return_pct": -2.19,
+            "drawdown_pct": -10.49
           }
         }
       }
@@ -5822,44 +5902,44 @@
       "financing": {
         "1": {
           "baseline": {
-            "count": 44,
-            "return_pct": -0.21,
-            "drawdown_pct": -3.87
+            "count": 15,
+            "return_pct": 1.17,
+            "drawdown_pct": -2.71
           },
           "confirmed": {
-            "count": 26,
-            "return_pct": -1.48,
-            "drawdown_pct": -4.39
+            "count": 11,
+            "return_pct": 0.31,
+            "drawdown_pct": -3.5
           }
         },
         "3": {
           "baseline": {
-            "count": 44,
-            "return_pct": -0.87,
-            "drawdown_pct": -8.69
+            "count": 15,
+            "return_pct": 1.24,
+            "drawdown_pct": -5.7
           },
           "confirmed": {
-            "count": 26,
-            "return_pct": -1.78,
-            "drawdown_pct": -8.72
+            "count": 11,
+            "return_pct": 1.14,
+            "drawdown_pct": -6.31
           }
         },
         "6": {
           "baseline": {
-            "count": 44,
-            "return_pct": -0.96,
-            "drawdown_pct": -12.12
+            "count": 15,
+            "return_pct": 6.9,
+            "drawdown_pct": -7.78
           },
           "confirmed": {
-            "count": 26,
-            "return_pct": -0.06,
-            "drawdown_pct": -11.47
+            "count": 11,
+            "return_pct": 4.13,
+            "drawdown_pct": -7.78
           }
         }
       }
     }
   },
-  "updated_at": "2026-12-08T21:18:31",
+  "updated_at": "2026-12-10T15:26:34",
   "source": "国家统计局 / 中国货币网 / 中债 / 交易所",
   "notes": {
     "credit_name": "新增人民币贷款12个月滚动同比",
@@ -5900,8 +5980,8 @@
       "value": 9.0
     },
     "cn_10y": {
-      "date": "2026-12-08",
-      "value": 1.5461
+      "date": "2026-12-10",
+      "value": 1.5245
     },
     "credit_yoy": {
       "date": "2026-10",
@@ -5914,13 +5994,13 @@
       "available_date": "2026-11-27"
     },
     "margin_balance": {
-      "date": "2026-12-07",
-      "value": 2188012901797.0
+      "date": "2026-12-09",
+      "value": 2197244756397.0
     },
     "north_money": null,
     "gc001": {
-      "date": "2026-12-07",
-      "value": 1.015
+      "date": "2026-12-10",
+      "value": 1.305
     }
   }
 }
