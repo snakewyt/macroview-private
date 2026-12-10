@@ -1,0 +1,14 @@
+.daily-changes { margin: 6px 0 24px; padding: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; scroll-margin-top: 70px; }
+.daily-changes-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.daily-changes-head h2 { font-size: 18px; margin: 0; }
+.daily-changes-head p, .daily-changes-basis, .daily-changes-empty { color: var(--text-secondary); font-size: 13px; }
+.daily-changes-head p { margin: 0; }
+.daily-changes-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 10px; padding: 0; margin: 10px 0 0; list-style: none; }
+.daily-changes-list li { padding: 11px 12px; min-width: 0; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-primary); font-size: 13px; overflow-wrap: anywhere; line-height: 1.55; }
+.daily-changes-list h3 { margin: 3px 0; font-size: 15px; }
+.daily-changes-list a { color: var(--text-primary); text-decoration: none; }
+.daily-changes-list a:hover { color: var(--blue); }
+.daily-changes-list a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.daily-changes-label { width: fit-content; padding: 1px 7px; border-radius: 12px; background: var(--surface-raised); color: var(--blue); font-size: 12px; font-weight: 650; }
+.daily-changes-basis { margin: 5px 0 0; font-variant-numeric: tabular-nums; }
+.daily-changes-empty { margin: 10px 0 0; }

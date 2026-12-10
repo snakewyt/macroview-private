@@ -151,11 +151,11 @@ export default function LiquidityBacktestChart({ history = [], method, onReload 
               y1={yCount(tick)}
               x2={width - padRight}
               y2={yCount(tick)}
-              stroke="#1f2a38"
+              stroke="var(--border)"
               strokeDasharray={tick === 4 ? '3 3' : undefined}
               strokeWidth="1"
             />
-            <text x={padLeft - 6} y={yCount(tick) + 3} textAnchor="end" fill="#6b7280" fontSize="10">
+            <text x={padLeft - 6} y={yCount(tick) + 3} textAnchor="end" fill="var(--text-dim)" fontSize="10">
               {tick}
             </text>
           </g>
@@ -163,20 +163,20 @@ export default function LiquidityBacktestChart({ history = [], method, onReload 
 
         {hasHs && (
           <>
-            <text x={width - padRight + 6} y={padTop + 8} textAnchor="start" fill="#f0c27f" fontSize="10">
+            <text x={width - padRight + 6} y={padTop + 8} textAnchor="start" fill="var(--gold)" fontSize="10">
               {Math.round(hsMax)}
             </text>
-            <text x={width - padRight + 6} y={padTop + plotH} textAnchor="start" fill="#f0c27f" fontSize="10">
+            <text x={width - padRight + 6} y={padTop + plotH} textAnchor="start" fill="var(--gold)" fontSize="10">
               {Math.round(hsMin)}
             </text>
           </>
         )}
 
         {hsPath && (
-          <path d={hsPath} fill="none" stroke="#f0c27f" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.85" />
+          <path d={hsPath} fill="none" stroke="var(--gold)" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.85" />
         )}
-        <path d={bullPath} fill="none" stroke="#4cd9a0" strokeWidth="2" strokeLinejoin="round" />
-        <path d={bearPath} fill="none" stroke="#f9757a" strokeWidth="2" strokeLinejoin="round" />
+        <path d={bullPath} fill="none" stroke="var(--green)" strokeWidth="2" strokeLinejoin="round" />
+        <path d={bearPath} fill="none" stroke="var(--red)" strokeWidth="2" strokeLinejoin="round" />
 
         {tickIndices.map((idx) => (
           <text
@@ -184,7 +184,7 @@ export default function LiquidityBacktestChart({ history = [], method, onReload 
             x={xOf(idx)}
             y={height - 6}
             textAnchor={idx === 0 ? 'start' : idx === history.length - 1 ? 'end' : 'middle'}
-            fill="#6b7280"
+            fill="var(--text-dim)"
             fontSize="10"
           >
             {history[idx].date}

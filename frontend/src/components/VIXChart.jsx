@@ -78,7 +78,7 @@ export default function VIXChart({ value, compact = false }) {
   const baselineY = yOf(baseline);
   const latestPoint = points[points.length - 1];
   const activePoint = hoverIdx != null ? points[hoverIdx] : latestPoint;
-  const lineColor = latestPoint.value >= baseline ? '#f9757a' : '#4cd9a0';
+  const lineColor = latestPoint.value >= baseline ? 'var(--red)' : 'var(--green)';
 
   const tickIndices = [0, Math.floor((points.length - 1) / 2), points.length - 1]
     .filter((v, i, arr) => arr.indexOf(v) === i);
@@ -122,15 +122,15 @@ export default function VIXChart({ value, compact = false }) {
           strokeDasharray="4 4"
           strokeWidth="1"
         />
-        <text x={width - padRight} y={baselineY - 4} textAnchor="end" fill="#7a879e" fontSize="10">
+        <text x={width - padRight} y={baselineY - 4} textAnchor="end" fill="var(--text-dim)" fontSize="10">
           恐慌线 20
         </text>
 
         {/* Y 轴上下边界 */}
-        <text x={padLeft - 6} y={padTop + 8} textAnchor="end" fill="#6b7280" fontSize="10">
+        <text x={padLeft - 6} y={padTop + 8} textAnchor="end" fill="var(--text-dim)" fontSize="10">
           {maxVal}
         </text>
-        <text x={padLeft - 6} y={padTop + plotH} textAnchor="end" fill="#6b7280" fontSize="10">
+        <text x={padLeft - 6} y={padTop + plotH} textAnchor="end" fill="var(--text-dim)" fontSize="10">
           {minVal}
         </text>
 
@@ -144,7 +144,7 @@ export default function VIXChart({ value, compact = false }) {
             x={points[idx].x}
             y={height - 6}
             textAnchor={idx === 0 ? 'start' : idx === points.length - 1 ? 'end' : 'middle'}
-            fill="#6b7280"
+            fill="var(--text-dim)"
             fontSize="10"
           >
             {points[idx].date.length > 5 ? points[idx].date.slice(5) : points[idx].date}
@@ -156,8 +156,8 @@ export default function VIXChart({ value, compact = false }) {
           cx={activePoint.x}
           cy={activePoint.y}
           r="4"
-          fill={activePoint.value >= baseline ? '#f9757a' : '#4cd9a0'}
-          stroke="#0b0e14"
+          fill={activePoint.value >= baseline ? 'var(--red)' : 'var(--green)'}
+          stroke="var(--bg-primary)"
           strokeWidth="1.5"
         />
 

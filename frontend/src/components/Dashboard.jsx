@@ -1,3 +1,5 @@
+import DailyChanges from './DailyChanges.jsx';
+import { useTheme } from '../ThemeContext';
 import { useState, useEffect } from 'react';
 import { buildDailyBrief, fetchBullLiquidity, fetchDashboard, scissorsView } from '../api/macroApi';
 import BriefModal from './BriefModal';
@@ -13,6 +15,7 @@ import VIXChart from './VIXChart';
 import '../styles/dashboard.css';
 
 const NAV_ITEMS = [
+  { id: 'sec-daily-changes', label: '今日变化' },
   { id: 'sec-overview', label: '顶层概览' },
   { id: 'sec-liquidity', label: 'A股流动性' },
   { id: 'sec-china', label: '中国内核' },
@@ -285,6 +288,17 @@ function MetricCard({ title, value, unit = '', note, item, signal, explanation }
   );
 }
 
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const light = theme === 'light';
+  return (
+    <button type="button" className="action-btn theme-toggle" onClick={toggleTheme}>
+      <span aria-hidden="true">{light ? '☾' : '☀'}</span>
+      {light ? '切换暗夜模式' : '切换明亮模式'}
+    </button>
+  );
+}
+
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [bull, setBull] = useState(null);
@@ -331,6 +345,7 @@ export default function Dashboard() {
     return (
       <div className="error-screen">
         <p>数据加载失败，请确认后端接口已启动或稍后重试</p>
+        <ThemeToggle />
         <button className="retry-btn" onClick={() => fetchAll(true)}>重新加载</button>
       </div>
     );
@@ -341,6 +356,7 @@ export default function Dashboard() {
       <div className="dashboard">
         <div className="header">
           <h1>宏观量化仪表盘 · 中国视角</h1>
+          <div className="header-actions"><ThemeToggle /></div>
         </div>
         <BullLiquidity report={bull} />
         <div className="error-screen">
@@ -359,6 +375,8 @@ export default function Dashboard() {
     assets = {},
     risk_monitor = {},
     events = [],
+    recent_events: recentEvents = [],
+    calendar_as_of: calendarAsOf,
     meta = {},
   } = data;
 
@@ -381,6 +399,7 @@ export default function Dashboard() {
       <div className="header">
         <h1>📊 宏观量化仪表盘 · 中国视角</h1>
         <div className="header-actions">
+          <ThemeToggle />
           <span className={`update-time${isStale ? ' stale' : ''}`}>
             📅 快照生成于 {meta.data_date || '--'}
             {isStale ? `（快照已距今 ${snapshotDaysOld} 天）` : ''}
@@ -407,6 +426,8 @@ export default function Dashboard() {
           </a>
         ))}
       </nav>
+
+      <DailyChanges confirmations={bull?.confirmations} recentEvents={recentEvents} snapshotDate={meta.data_date} />
 
       {/* ========== 一、顶层概览 ========== */}
       <div id="sec-overview" className="section-title" style={{ marginTop: 0 }}>
@@ -436,7 +457,7 @@ export default function Dashboard() {
             )}
           </div>
           {overview.narrative && (
-            <div style={{ marginTop: 10, fontSize: 13, color: 'var(--text-secondary)', borderTop: '1px solid #1e2a3a', paddingTop: 10, lineHeight: 1.5 }}>
+            <div style={{ marginTop: 10, fontSize: 13, color: 'var(--text-secondary)', borderTop: '1px solid var(--border)', paddingTop: 10, lineHeight: 1.5 }}>
               📌 {overview.narrative}
             </div>
           )}
@@ -605,7 +626,7 @@ export default function Dashboard() {
       <VIXChart value={risk_monitor.vix?.value} />
 
       {/* ========== 七、宏观事件日历 ========== */}
-      <MacroCalendar events={events} />
+      <MacroCalendar events={events} recentEvents={recentEvents} asOf={calendarAsOf} />
       <DividendRebalances />
 
       {/* 底部 */}

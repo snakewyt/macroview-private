@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import DividendRebalanceBrief from './DividendRebalanceBrief';
 import report from '../data/dividendRebalances.json';
 import {
-  analyzeRebalances, DECEMBER_2026_READINGS, DIVIDEND_MARKETS,
+  analyzeRebalances, DIVIDEND_MARKETS,
   dividendMarket, dividendStockCode, dividendStockName, groupDividendStrategies,
 } from './dividendRebalanceAnalysis';
 import '../styles/dividendRebalances.css';
@@ -9,8 +10,7 @@ import '../styles/dividendRebalances.css';
 const marketReports = DIVIDEND_MARKETS.map((market) => {
   const indices = report.indices.filter((index) => dividendMarket(index.market) === market.id);
   const unavailable = (report.unavailableIndices || []).filter((index) => dividendMarket(index.market) === market.id);
-  const readings = report.batch === '2026 年 12 月定期调仓' ? DECEMBER_2026_READINGS[market.id] : [];
-  return { ...market, indices, unavailable, readings, analysis: analyzeRebalances(indices) };
+  return { ...market, indices, unavailable, analysis: analyzeRebalances(indices) };
 });
 
 function matchesQuery(index, query) {
@@ -109,13 +109,6 @@ function MarketAnalysis({ market, onSelect }) {
         <div><dt>涉及股票（去重）</dt><dd>{unique}<small> 只</small></dd></div>
         <div><dt>合计调样次数</dt><dd><span className="dividend-added">{totals.added} 入</span><small> / </small><span className="dividend-removed">{totals.removed} 出</span></dd></div>
       </dl>
-      {market.readings.length > 0 && (
-        <ul className="dividend-readings">
-          {market.readings.map(({ title, text, label, url }) => (
-            <li key={title}><h4>{title}</h4><p>{text}</p><a href={url} target="_blank" rel="noreferrer">{label}</a></li>
-          ))}
-        </ul>
-      )}
       <div className="dividend-rank-grid">
         <StockRanks title="共同调入" stocks={added} direction="added" onSelect={onSelect} />
         <StockRanks title="共同调出" stocks={removed} direction="removed" onSelect={onSelect} />
@@ -141,6 +134,7 @@ export default function DividendRebalances() {
   return (
     <section id="sec-dividend-rebalances" aria-labelledby="dividend-heading">
       <h2 id="dividend-heading" className="section-title">红利指数调仓</h2>
+      <DividendRebalanceBrief report={report} />
       <div className="dividend-panel">
         <div className="dividend-toolbar">
           <div>

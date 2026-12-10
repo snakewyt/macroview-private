@@ -1,0 +1,27 @@
+.calendar-surprise {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0 0 .5rem;
+}
+.calendar-surprise-badge {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--surface-neutral);
+  padding: .13rem .5rem;
+  color: var(--text-primary);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.calendar-surprise-badge[data-result="above"] {
+  background: var(--surface-raised);
+  color: var(--blue);
+}
+.calendar-surprise-badge[data-result="below"] {
+  background: var(--surface-warn);
+  color: var(--gold);
+}

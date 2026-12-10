@@ -1,3 +1,4 @@
+import { useTheme } from '../ThemeContext';
 import { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts';
 import { fetchLiquidityProxy } from '../api/macroApi';
@@ -40,7 +41,10 @@ function ChangeRow({ name, change }) {
   );
 }
 
-function chartOption(points, period, observationLabel) {
+function chartOption(points, period, observationLabel, theme) {
+  const light = theme === 'light';
+  const muted = light ? '#4c6079' : '#9ba9be';
+  const border = light ? '#d5deea' : '#1f2a38';
   const visible = PERIODS.find((item) => item.id === period).initialBars;
   const startValue = Math.max(0, points.length - visible);
   return {
@@ -48,14 +52,14 @@ function chartOption(points, period, observationLabel) {
     animation: false,
     legend: {
       top: 0,
-      textStyle: { color: '#9aa8be', fontSize: 12 },
+      textStyle: { color: muted, fontSize: 12 },
       data: ['全球', '中国', '中国减全球'],
     },
     tooltip: {
       trigger: 'axis',
-      backgroundColor: '#121a26',
-      borderColor: '#1f2a38',
-      textStyle: { color: '#e8edf5', fontSize: 12 },
+      backgroundColor: (light ? '#ffffff' : '#121a26'),
+      borderColor: border,
+      textStyle: { color: light ? '#1b2a3e' : '#e8edf5', fontSize: 12 },
       formatter(params) {
         const row = points[params[0]?.dataIndex];
         if (!row) return '';
@@ -72,18 +76,18 @@ function chartOption(points, period, observationLabel) {
     xAxis: {
       type: 'category',
       data: points.map((row) => row.date),
-      axisLabel: { color: '#6b7280', fontSize: 11 },
-      axisLine: { lineStyle: { color: '#1f2a38' } },
+      axisLabel: { color: muted, fontSize: 11 },
+      axisLine: { lineStyle: { color: border } },
     },
     yAxis: {
       type: 'value',
       scale: true,
-      axisLabel: { color: '#6b7280', fontSize: 11 },
-      splitLine: { lineStyle: { color: '#1f2a38' } },
+      axisLabel: { color: muted, fontSize: 11 },
+      splitLine: { lineStyle: { color: border } },
     },
     dataZoom: [
       { type: 'inside', startValue, endValue: points.length - 1 },
-      { type: 'slider', startValue, endValue: points.length - 1, height: 18, bottom: 12, borderColor: '#1f2a38', fillerColor: 'rgba(122,169,255,0.15)', textStyle: { color: '#6b7280' } },
+      { type: 'slider', startValue, endValue: points.length - 1, height: 18, bottom: 12, borderColor: border, fillerColor: 'rgba(122,169,255,0.15)', textStyle: { color: muted } },
     ],
     series: [
       {
@@ -123,6 +127,7 @@ function chartOption(points, period, observationLabel) {
 }
 
 export default function LiquidityProxyChart() {
+  const { theme } = useTheme();
   const host = useRef(null);
   const [period, setPeriod] = useState('month');
   const [reports, setReports] = useState({});
@@ -156,14 +161,14 @@ export default function LiquidityProxyChart() {
   useEffect(() => {
     if (!host.current || !report?.points?.length) return undefined;
     const chart = echarts.init(host.current);
-    chart.setOption(chartOption(report.points, period, observationLabel));
+    chart.setOption(chartOption(report.points, period, observationLabel, theme));
     const onResize = () => chart.resize();
     window.addEventListener('resize', onResize);
     return () => {
       window.removeEventListener('resize', onResize);
       chart.dispose();
     };
-  }, [report, period, observationLabel]);
+  }, [report, period, observationLabel, theme]);
 
   const last = points[points.length - 1];
   const note = last && report.regime ? `${report.regime}。零线表示滚动历史平均。` : report?.narrative;

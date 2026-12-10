@@ -112,6 +112,40 @@ class ApiRouteTests(unittest.TestCase):
             self.assertTrue(any("ECB" in t for t in rate_titles))
             self.assertTrue(any("BOJ" in t for t in rate_titles))
 
+    def test_calendar_preserves_outcomes_and_consensus(self):
+        from datetime import date
+
+        body = backend_main.build_calendar_payload(date(2026, 12, 11), days=49)
+        self.assertEqual(body["calendar_timezone"], "Asia/Shanghai")
+        past = {e["id"]: e for e in body["recent_events"]}
+        self.assertEqual(past["us_fomc"]["date"], "2026-12-10")
+        self.assertEqual(past["us_fomc"]["time"], "03:00")
+        self.assertEqual(past["us_fomc"]["status"], "released")
+        self.assertIn("4.25%", past["us_fomc"]["actual"])
+        self.assertIn("收盘", past["us_fomc"]["reaction"])
+        future = body["events"]
+        self.assertEqual([e["date"] for e in future if e["id"] == "us_cpi"], ["2027-01-13"])
+        self.assertEqual([e["date"] for e in future if e["id"] == "us_pce" and e["date"].startswith("2026-12")], ["2026-12-23"])
+        self.assertEqual([e["date"] for e in future if e["id"] == "us_nfp"], ["2027-01-08"])
+        fed = [e for e in future if e["id"] == "us_fomc"]
+        self.assertEqual([e["date"] for e in fed], ["2027-01-28"])
+        self.assertNotIn("actual", fed[0])
+        boe = next(e for e in future if e["id"] == "uk_boe")
+        self.assertEqual(len(boe["forecast"]), 2)
+        self.assertTrue(all(e["url"] and e["as_of"] for e in boe["forecast"]))
+
+    def test_calendar_same_day_outcomes_and_unfilled_results(self):
+        from datetime import date
+
+        same_day = backend_main.build_calendar_payload(date(2026, 12, 10))
+        self.assertIn("us_cpi", [e["id"] for e in same_day["recent_events"]])
+        historical = backend_main.build_calendar_payload(date(2026, 12, 9))
+        fed = next(e for e in historical["events"] if e["id"] == "us_fomc")
+        self.assertNotIn("actual", fed)
+        later = backend_main.build_calendar_payload(date(2026, 12, 19))
+        boe = next(e for e in later["recent_events"] if e["id"] == "uk_boe")
+        self.assertEqual(boe["status"], "pending_result")
+
     def test_bull_liquidity_endpoint(self):
         body = backend_main.get_bull_liquidity()
         self.assertIn("stage", body)

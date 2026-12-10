@@ -1,3 +1,4 @@
+import { useTheme } from '../ThemeContext';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as echarts from 'echarts';
 
@@ -47,6 +48,7 @@ function groupCandles(points, period) {
 }
 
 export default function MarginBalanceTrend({ history = [] }) {
+  const { theme } = useTheme();
   const host = useRef(null);
   const [period, setPeriod] = useState('day');
   const [range, setRange] = useState('half');
@@ -67,6 +69,8 @@ export default function MarginBalanceTrend({ history = [] }) {
       : Math.min(selectedPeriod?.windows?.[range] || candles.length, candles.length);
     const start = Math.max(0, 100 - (visible / candles.length) * 100);
     const candleData = candles.map(({ open, close, low, high }) => [open, close, low, high]);
+    const light = theme === 'light';
+    const muted = light ? '#4c6079' : '#9ba9be';
     const chart = echarts.init(host.current);
     chart.setOption({
       animation: false,
@@ -91,18 +95,18 @@ export default function MarginBalanceTrend({ history = [] }) {
         type: 'category',
         data: candles.map((candle) => candle.label),
         boundaryGap: true,
-        axisLine: { lineStyle: { color: 'rgba(255,255,255,.16)' } },
-        axisLabel: { color: '#8c96a8', hideOverlap: true },
+        axisLine: { lineStyle: { color: light ? '#bcc9d9' : 'rgba(255,255,255,.16)' } },
+        axisLabel: { color: muted, hideOverlap: true },
       },
       yAxis: {
         scale: true,
         splitNumber: 4,
-        axisLabel: { color: '#8c96a8', formatter: (value) => `${(value / 1e12).toFixed(2)} 万亿` },
-        splitLine: { lineStyle: { color: 'rgba(255,255,255,.07)' } },
+        axisLabel: { color: muted, formatter: (value) => `${(value / 1e12).toFixed(2)} 万亿` },
+        splitLine: { lineStyle: { color: light ? '#d5deea' : 'rgba(255,255,255,.07)' } },
       },
       dataZoom: [
         { type: 'inside', start, end: 100 },
-        { type: 'slider', start, end: 100, height: 16, bottom: 2, borderColor: 'transparent', fillerColor: 'rgba(240,185,11,.16)', textStyle: { color: '#8c96a8' } },
+        { type: 'slider', start, end: 100, height: 16, bottom: 2, borderColor: 'transparent', fillerColor: 'rgba(240,185,11,.16)', textStyle: { color: muted } },
       ],
       series: [{
         name: '两融余额',
@@ -123,7 +127,7 @@ export default function MarginBalanceTrend({ history = [] }) {
       window.removeEventListener('resize', resize);
       chart.dispose();
     };
-  }, [candles, period, range]);
+  }, [candles, period, range, theme]);
 
   if (points.length < 2) {
     return <p className="margin-trend-empty">两融历史趋势将在抓取到至少两个交易日数据后显示。</p>;

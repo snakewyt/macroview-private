@@ -15,6 +15,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from typing import Optional, Dict, Any, Callable, Literal
 
 import requests
@@ -532,7 +533,7 @@ def _build_dashboard_payload() -> dict:
         "fx_liquidity": fx_liquidity,
         "assets": assets,
         "risk_monitor": risk_monitor,
-        "events": build_macro_calendar(now.date(), days=30),
+        **build_calendar_payload(days=49),
     }
 
 
@@ -618,54 +619,122 @@ def _last_friday(year: int, month: int) -> date:
     return d - timedelta(days=offset)
 
 
-def build_macro_calendar(today: Optional[date] = None, days: int = 30) -> list:
-    """生成未来 N 天内全球主要央行议息会议与中美核心宏观数据的发布窗口。"""
-    base = today or datetime.now().date()
-    end = base + timedelta(days=max(days, 1))
-    months_to_check = {(base.year, base.month), (end.year, end.month)}
-    mid = base + timedelta(days=15)
-    months_to_check.add((mid.year, mid.month))
+CALENDAR_TZ = ZoneInfo("Asia/Shanghai")
+CALENDAR_FILE = os.path.join(DATA_DIR, "macro_events.json")
+RATE_SERIES = {"US": "us_fomc", "EU": "eu_ecb", "JP": "jp_boj"}
+RATE_SOURCES = {
+    "US": ("美联储会议日程", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"),
+    "EU": ("欧洲央行日程", "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"),
+    "JP": ("日本央行日程", "https://www.boj.or.jp/en/about/calendar/index.htm"),
+}
 
-    events = []
-    # 1. 官方央行议息会议
-    for date_str, region, title, note in CENTRAL_BANK_MEETINGS:
-        ev_date = date.fromisoformat(date_str)
-        if base <= ev_date <= end:
-            events.append({
-                "date": date_str,
-                "days_away": (ev_date - base).days,
-                "region": region,
-                "category": "rate",
-                "title": title,
-                "impact": "高",
-                "note": note,
+
+def _load_calendar_snapshot() -> dict:
+    try:
+        with open(CALENDAR_FILE, encoding="utf-8") as handle:
+            return json.load(handle)
+    except FileNotFoundError:
+        return {}
+
+
+try:
+    from .macro_surprise import compare_market_surprise
+except ImportError:  # Support direct execution from backend/.
+    from macro_surprise import compare_market_surprise
+
+
+def build_calendar_payload(today: Optional[date] = None, days: int = 30) -> dict:
+    """Return recent outcomes and upcoming dates in Beijing time."""
+    now = datetime.now(CALENDAR_TZ)
+    base = today or now.date()
+    end = base + timedelta(days=max(days, 1))
+    start = base - timedelta(days=14)
+    snapshot = _load_calendar_snapshot()
+    entries = snapshot.get("events", [])
+    as_of = snapshot.get("as_of")
+    snapshot_visible = not as_of or datetime.fromisoformat(as_of).date() <= base
+    bank_keys = {(e["id"], e.get("local_date", e["date"])) for e in entries if e["category"] == "rate"}
+    month_keys = {(e["id"], e["date"][:7]) for e in entries if e["category"] != "rate"}
+    recent, upcoming = [], []
+
+    for row in entries:
+        event_date = date.fromisoformat(row["date"])
+        if not start <= event_date <= end:
+            continue
+        event = dict(row, days_away=(event_date - base).days)
+        evidence = event.pop("comparison_evidence", None)
+        if event_date > base:
+            for key in ("actual", "reaction", "conclusion") if row.get("actual") else ():
+                event.pop(key, None)
+            if event.get("date_kind") == "reported":
+                event["date_kind"] = "official"
+        if not snapshot_visible:
+            event.pop("forecast", None)
+        if event_date < base or event.get("actual"):
+            event["status"] = "released" if event.get("actual") else "pending_result"
+            surprise = compare_market_surprise(event, evidence)
+            if surprise is not None:
+                event["surprise"] = surprise
+            recent.append(event)
+        else:
+            upcoming.append(dict(event, status="upcoming"))
+
+    for local_date, region, title, note in CENTRAL_BANK_MEETINGS:
+        series = RATE_SERIES[region]
+        if (series, local_date) in bank_keys:
+            continue
+        event_date = date.fromisoformat(local_date)
+        release_time = None
+        if region == "US":
+            et = ZoneInfo("America/New_York")
+            release = datetime(event_date.year, event_date.month, event_date.day, 14, tzinfo=et).astimezone(CALENDAR_TZ)
+            event_date, release_time = release.date(), release.strftime("%H:%M")
+        elif region == "EU":
+            cet = ZoneInfo("Europe/Berlin")
+            release = datetime(event_date.year, event_date.month, event_date.day, 14, 15, tzinfo=cet).astimezone(CALENDAR_TZ)
+            event_date, release_time = release.date(), release.strftime("%H:%M")
+        if base <= event_date <= end:
+            label, url = RATE_SOURCES[region]
+            upcoming.append({
+                "id": series, "date": event_date.isoformat(), "time": release_time,
+                "days_away": (event_date - base).days, "region": region, "category": "rate",
+                "title": title, "impact": "高", "note": note, "date_kind": "official",
+                "status": "upcoming", "sources": [{"label": label, "url": url}],
             })
 
-    # 2. 中美月度核心数据常规发布窗口
-    for year, month in sorted(months_to_check):
+    first = base.replace(day=1)
+    while first <= end:
+        year, month = first.year, first.month
         candidates = [
-            (_next_weekday(date(year, month, 1)), "CN", "财新制造业 PMI", "中", "常规月初首工作日公布"),
-            (_first_friday(year, month), "US", "美国非农就业 (NFP)", "高", "常规每月首个周五公布"),
-            (_next_weekday(date(year, month, 9)), "CN", "中国 CPI / PPI 同比", "高", "常规每月 9–10 日公布"),
-            (_next_weekday(date(year, month, 12)), "CN", "中国社融 / M1 / M2", "高", "常规每月 10–15 日窗口"),
-            (_next_weekday(date(year, month, 13)), "US", "美国 CPI 通胀数据", "高", "常规每月中旬公布"),
-            (_next_weekday(date(year, month, 20)), "CN", "中国 1Y / 5Y LPR 报价", "高", "每月 20 日（遇节假日顺延）"),
-            (_last_friday(year, month), "US", "美国核心 PCE 同比", "高", "常规每月末最后一个周五"),
-            (_month_end(year, month), "CN", "中国官方制造业 PMI", "高", "常规每月末最后一日公布"),
+            ("cn_caixin", _next_weekday(first), "CN", "财新制造业 PMI", "中", "常规月初首工作日公布"),
+            ("us_nfp", _first_friday(year, month), "US", "美国非农就业 (NFP)", "高", "常规每月首个周五公布"),
+            ("cn_cpi", _next_weekday(first.replace(day=9)), "CN", "中国 CPI / PPI 同比", "高", "常规每月 9–10 日公布"),
+            ("cn_credit", _next_weekday(first.replace(day=12)), "CN", "中国社融 / M1 / M2", "高", "常规每月 10–15 日窗口"),
+            ("us_cpi", _next_weekday(first.replace(day=13)), "US", "美国 CPI 通胀数据", "高", "常规每月中旬公布"),
+            ("cn_lpr", _next_weekday(first.replace(day=20)), "CN", "中国 1Y / 5Y LPR 报价", "高", "每月 20 日（遇节假日顺延）"),
+            ("us_pce", _last_friday(year, month), "US", "美国核心 PCE 同比", "高", "大致按月末估计，以官方为准"),
+            ("cn_pmi", _month_end(year, month), "CN", "中国官方制造业 PMI", "高", "常规每月末公布"),
         ]
-        for ev_date, region, title, impact, note in candidates:
-            if base <= ev_date <= end:
-                events.append({
-                    "date": ev_date.isoformat(),
-                    "days_away": (ev_date - base).days,
-                    "region": region,
-                    "category": "data",
-                    "title": title,
-                    "impact": impact,
-                    "note": note,
+        for series, event_date, region, title, impact, note in candidates:
+            if base <= event_date <= end and (series, first.strftime("%Y-%m")) not in month_keys:
+                upcoming.append({
+                    "id": series, "date": event_date.isoformat(), "days_away": (event_date - base).days,
+                    "region": region, "category": "data", "title": title, "impact": impact,
+                    "note": note, "date_kind": "estimated", "status": "upcoming",
                 })
-    events.sort(key=lambda item: (item["date"], 0 if item["category"] == "rate" else 1, item["region"], item["title"]))
-    return events
+        first = _month_end(year, month) + timedelta(days=1)
+
+    upcoming.sort(key=lambda e: (e["date"], e.get("time") or "23:59", e["region"], e["title"]))
+    recent.sort(key=lambda e: (e["date"], e.get("time") or ""), reverse=True)
+    return {
+        "events": upcoming, "recent_events": recent, "calendar_timezone": "Asia/Shanghai",
+        "calendar_as_of": as_of if snapshot_visible else None,
+    }
+
+
+def build_macro_calendar(today: Optional[date] = None, days: int = 30) -> list:
+    """Backward compatible upcoming-only calendar."""
+    return build_calendar_payload(today, days)["events"]
 
 
 # ============ API 端点 ============
@@ -720,9 +789,9 @@ def get_risk(refresh: bool = False):
 
 @app.get("/api/v1/events")
 def get_events(days: int = 30):
-    """未来央行议息会议与宏观数据常规发布窗口"""
+    """已公布结果及未来宏观事件（北京时间）。"""
     safe_days = max(7, min(days, 90))
-    return {"events": build_macro_calendar(datetime.now().date(), days=safe_days)}
+    return build_calendar_payload(days=safe_days)
 
 
 def _frame_points(frame, date_name: str, value_name: str) -> list:
