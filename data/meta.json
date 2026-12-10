@@ -1,11 +1,11 @@
 {
   "data_date": "2026-12-10",
-  "updated_at": "2026-12-10T15:23:44",
+  "updated_at": "2026-12-10T23:31:18",
   "data_freshness": "fresh",
   "source_status": {
     "cn_pmi_official": "东方财富",
-    "cn_cpi_yy": "东方财富",
-    "cn_ppi_yy": "东方财富",
+    "cn_cpi_yy": "国家统计局",
+    "cn_ppi_yy": "国家统计局",
     "cn_lpr_1y": "中国货币网",
     "cn_social_financing": "人民银行",
     "cn_pmi_caixin": "财新",
@@ -19,23 +19,25 @@
     "on_rrp_balance": "纽约联储",
     "us_core_pce_yy": "美国商务部",
     "fed_balance_sheet": "美联储",
+    "us_cpi_yy": "美国劳工统计局",
+    "fed_funds_rate": "美联储",
     "dxy_idx": "东方财富",
-    "usd_cnh": "东方财富",
-    "usd_jpy": "东方财富",
-    "spx": "东方财富",
+    "usd_cnh": "雅虎财经（盘中）",
+    "usd_jpy": "雅虎财经（盘中）",
+    "spx": "东方财富（盘中）",
     "hs300": "东方财富",
     "hsi": "东方财富",
     "nk225": "东方财富",
     "gold_spot": "东方财富",
-    "wti_oil": "东方财富",
-    "nasdaq": "新浪财经",
+    "wti_oil": "雅虎财经（盘中）",
+    "nasdaq": "新浪财经（盘中）",
     "vix": "芝加哥期权交易所",
     "move_idx": "雅虎财经",
     "cn_vix": "50ETF期权",
     "hy_spread_oas": "ICE BofA",
     "ted_spread": "美联储票据减国债"
   },
-  "coverage": "32/33",
+  "coverage": "34/35",
   "version": 3,
   "metric_dates": {
     "cn_pmi_official": {
@@ -44,11 +46,11 @@
     },
     "cn_cpi_yy": {
       "date": "2026年11月份",
-      "source": "东方财富"
+      "source": "国家统计局"
     },
     "cn_ppi_yy": {
       "date": "2026年11月份",
-      "source": "东方财富"
+      "source": "国家统计局"
     },
     "cn_lpr_1y": {
       "date": "2026-11-20",
@@ -102,45 +104,53 @@
       "date": "2026-12-02",
       "source": "美联储"
     },
+    "us_cpi_yy": {
+      "date": "2026-11",
+      "source": "美国劳工统计局"
+    },
+    "fed_funds_rate": {
+      "date": "2026-12-10",
+      "source": "美联储"
+    },
     "dxy_idx": {
-      "date": "2026-12-07",
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "usd_cnh": {
-      "date": "2026-11-20",
-      "source": "东方财富"
+      "date": "2026-12-10",
+      "source": "雅虎财经（盘中）"
     },
     "usd_jpy": {
-      "date": "2026-11-20",
-      "source": "东方财富"
+      "date": "2026-12-10",
+      "source": "雅虎财经（盘中）"
     },
     "spx": {
-      "date": "2026-12-07",
-      "source": "东方财富"
+      "date": "2026-12-10",
+      "source": "东方财富（盘中）"
     },
     "hs300": {
-      "date": "2026-12-07",
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "hsi": {
-      "date": "2026-12-07",
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "nk225": {
-      "date": "2026-12-07",
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "gold_spot": {
-      "date": "2026-12-07",
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "wti_oil": {
-      "date": "2026-11-20",
-      "source": "东方财富"
+      "date": "2026-12-10",
+      "source": "雅虎财经（盘中）"
     },
     "nasdaq": {
       "date": "2026-12-10",
-      "source": "新浪财经"
+      "source": "新浪财经（盘中）"
     },
     "vix": {
       "date": "2026-12-09",

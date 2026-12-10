@@ -878,7 +878,7 @@
     },
     {
       "date": "2021-08",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
@@ -900,7 +900,7 @@
     },
     {
       "date": "2021-09",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
@@ -923,7 +923,7 @@
     {
       "date": "2021-10",
       "bull_met": 0,
-      "bear_met": 5,
+      "bear_met": 6,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4908.77,
@@ -944,7 +944,7 @@
     },
     {
       "date": "2021-11",
-      "bull_met": 0,
+      "bull_met": 1,
       "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
@@ -967,7 +967,7 @@
     {
       "date": "2021-12",
       "bull_met": 3,
-      "bear_met": 4,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4940.37,
@@ -989,7 +989,7 @@
     {
       "date": "2022-01",
       "bull_met": 3,
-      "bear_met": 4,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4563.77,
@@ -1011,7 +1011,7 @@
     {
       "date": "2022-02",
       "bull_met": 3,
-      "bear_met": 4,
+      "bear_met": 5,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4581.65,
@@ -1033,7 +1033,7 @@
     {
       "date": "2022-03",
       "bull_met": 4,
-      "bear_met": 3,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
       "hs300": 4222.6,
@@ -1055,7 +1055,7 @@
     {
       "date": "2022-04",
       "bull_met": 6,
-      "bear_met": 1,
+      "bear_met": 2,
       "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
       "hs300": 4016.24,
@@ -1076,9 +1076,9 @@
     },
     {
       "date": "2022-05",
-      "bull_met": 6,
+      "bull_met": 7,
       "bear_met": 1,
-      "bull_stage": "启动土壤",
+      "bull_stage": "资金进场",
       "bear_stage": "条件未齐",
       "hs300": 4091.52,
       "forward": {
@@ -1098,7 +1098,7 @@
     },
     {
       "date": "2022-06",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1120,7 +1120,7 @@
     },
     {
       "date": "2022-07",
-      "bull_met": 3,
+      "bull_met": 4,
       "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1143,7 +1143,7 @@
     {
       "date": "2022-08",
       "bull_met": 5,
-      "bear_met": 0,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
       "hs300": 4078.84,
@@ -1165,7 +1165,7 @@
     {
       "date": "2022-09",
       "bull_met": 5,
-      "bear_met": 0,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
       "hs300": 3804.89,
@@ -1187,7 +1187,7 @@
     {
       "date": "2022-10",
       "bull_met": 4,
-      "bear_met": 0,
+      "bear_met": 1,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
       "hs300": 3508.7,
@@ -1208,7 +1208,7 @@
     },
     {
       "date": "2022-11",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1231,7 +1231,7 @@
     {
       "date": "2022-12",
       "bull_met": 3,
-      "bear_met": 1,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3871.63,
@@ -1253,7 +1253,7 @@
     {
       "date": "2023-01",
       "bull_met": 4,
-      "bear_met": 1,
+      "bear_met": 2,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
       "hs300": 4156.86,
@@ -1274,7 +1274,7 @@
     },
     {
       "date": "2023-02",
-      "bull_met": 5,
+      "bull_met": 6,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1296,7 +1296,7 @@
     },
     {
       "date": "2023-03",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1318,7 +1318,7 @@
     },
     {
       "date": "2023-04",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 0,
       "bull_stage": "信用接棒",
       "bear_stage": "条件未齐",
@@ -1340,7 +1340,7 @@
     },
     {
       "date": "2023-05",
-      "bull_met": 3,
+      "bull_met": 4,
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1363,7 +1363,7 @@
     {
       "date": "2023-06",
       "bull_met": 3,
-      "bear_met": 1,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3842.45,
@@ -1385,7 +1385,7 @@
     {
       "date": "2023-07",
       "bull_met": 4,
-      "bear_met": 2,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 4014.63,
@@ -1406,7 +1406,7 @@
     },
     {
       "date": "2023-08",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1428,7 +1428,7 @@
     },
     {
       "date": "2023-09",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1450,7 +1450,7 @@
     },
     {
       "date": "2023-10",
-      "bull_met": 5,
+      "bull_met": 6,
       "bear_met": 2,
       "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
@@ -1472,7 +1472,7 @@
     },
     {
       "date": "2023-11",
-      "bull_met": 5,
+      "bull_met": 6,
       "bear_met": 2,
       "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
@@ -1495,7 +1495,7 @@
     {
       "date": "2023-12",
       "bull_met": 4,
-      "bear_met": 3,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3431.11,
@@ -1517,7 +1517,7 @@
     {
       "date": "2024-01",
       "bull_met": 3,
-      "bear_met": 3,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3215.35,
@@ -1539,7 +1539,7 @@
     {
       "date": "2024-02",
       "bull_met": 5,
-      "bear_met": 1,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3516.08,
@@ -1560,7 +1560,7 @@
     },
     {
       "date": "2024-03",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 1,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
@@ -1583,7 +1583,7 @@
     {
       "date": "2024-04",
       "bull_met": 4,
-      "bear_met": 1,
+      "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
       "hs300": 3604.39,
@@ -1604,7 +1604,7 @@
     },
     {
       "date": "2024-05",
-      "bull_met": 2,
+      "bull_met": 3,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "信用先缩",
@@ -1627,7 +1627,7 @@
     {
       "date": "2024-06",
       "bull_met": 2,
-      "bear_met": 3,
+      "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3461.66,
@@ -1649,7 +1649,7 @@
     {
       "date": "2024-07",
       "bull_met": 4,
-      "bear_met": 2,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3442.08,
@@ -1671,7 +1671,7 @@
     {
       "date": "2024-08",
       "bull_met": 4,
-      "bear_met": 2,
+      "bear_met": 3,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
       "hs300": 3321.43,
@@ -1692,7 +1692,7 @@
     },
     {
       "date": "2024-09",
-      "bull_met": 4,
+      "bull_met": 5,
       "bear_met": 2,
       "bull_stage": "条件未齐",
       "bear_stage": "条件未齐",
@@ -1714,7 +1714,7 @@
     },
     {
       "date": "2024-10",
-      "bull_met": 5,
+      "bull_met": 6,
       "bear_met": 2,
       "bull_stage": "启动土壤",
       "bear_stage": "条件未齐",
@@ -1736,9 +1736,9 @@
     },
     {
       "date": "2024-11",
-      "bull_met": 6,
+      "bull_met": 7,
       "bear_met": 1,
-      "bull_stage": "启动土壤",
+      "bull_stage": "资金进场",
       "bear_stage": "条件未齐",
       "hs300": 3916.58,
       "forward": {
@@ -4662,6 +4662,18 @@
         {
           "date": "2026-12-07",
           "shares": 59989454936
+        },
+        {
+          "date": "2026-12-08",
+          "shares": 59938454936
+        },
+        {
+          "date": "2026-12-09",
+          "shares": 59937454936
+        },
+        {
+          "date": "2026-12-10",
+          "shares": 59680454936
         }
       ],
       "588000.SH": [
@@ -5301,20 +5313,20 @@
       {
         "code": "159915.SZ",
         "label": "创业板ETF",
-        "date": "2026-12-07",
-        "shares": 59989454936,
+        "date": "2026-12-10",
+        "shares": 59680454936,
         "changes": {
           "1": {
-            "shares": 1496000000,
-            "pct": 2.5576
+            "shares": -257000000,
+            "pct": -0.4288
           },
           "5": {
-            "shares": 2261000000,
-            "pct": 3.9166
+            "shares": 1863000000,
+            "pct": 3.2222
           },
           "20": {
-            "shares": 14127000000,
-            "pct": 30.803
+            "shares": 14897000000,
+            "pct": 33.2645
           }
         }
       },
@@ -5824,38 +5836,38 @@
       "financing": {
         "1": {
           "baseline": {
-            "count": 6,
-            "return_pct": -5.7,
-            "drawdown_pct": -6.22
+            "count": 15,
+            "return_pct": -1.13,
+            "drawdown_pct": -4.79
           },
           "confirmed": {
-            "count": 4,
-            "return_pct": -2.04,
-            "drawdown_pct": -5.9
+            "count": 11,
+            "return_pct": -1.13,
+            "drawdown_pct": -4.79
           }
         },
         "3": {
           "baseline": {
-            "count": 4,
-            "return_pct": -11.46,
-            "drawdown_pct": -13.97
+            "count": 13,
+            "return_pct": -6.68,
+            "drawdown_pct": -10.91
           },
           "confirmed": {
-            "count": 2,
-            "return_pct": -4.41,
-            "drawdown_pct": -11.25
+            "count": 9,
+            "return_pct": -6.68,
+            "drawdown_pct": -10.73
           }
         },
         "6": {
           "baseline": {
-            "count": 1,
-            "return_pct": -2.19,
-            "drawdown_pct": -10.49
+            "count": 10,
+            "return_pct": -9.41,
+            "drawdown_pct": -18.38
           },
           "confirmed": {
-            "count": 1,
-            "return_pct": -2.19,
-            "drawdown_pct": -10.49
+            "count": 8,
+            "return_pct": -9.41,
+            "drawdown_pct": -18.38
           }
         }
       }
@@ -5902,44 +5914,44 @@
       "financing": {
         "1": {
           "baseline": {
-            "count": 15,
-            "return_pct": 1.17,
-            "drawdown_pct": -2.71
+            "count": 44,
+            "return_pct": -0.21,
+            "drawdown_pct": -3.87
           },
           "confirmed": {
-            "count": 11,
-            "return_pct": 0.31,
-            "drawdown_pct": -3.5
+            "count": 26,
+            "return_pct": -1.48,
+            "drawdown_pct": -4.39
           }
         },
         "3": {
           "baseline": {
-            "count": 15,
-            "return_pct": 1.24,
-            "drawdown_pct": -5.7
+            "count": 44,
+            "return_pct": -0.87,
+            "drawdown_pct": -8.69
           },
           "confirmed": {
-            "count": 11,
-            "return_pct": 1.14,
-            "drawdown_pct": -6.31
+            "count": 26,
+            "return_pct": -1.78,
+            "drawdown_pct": -8.72
           }
         },
         "6": {
           "baseline": {
-            "count": 15,
-            "return_pct": 6.9,
-            "drawdown_pct": -7.78
+            "count": 44,
+            "return_pct": -0.96,
+            "drawdown_pct": -12.12
           },
           "confirmed": {
-            "count": 11,
-            "return_pct": 4.13,
-            "drawdown_pct": -7.78
+            "count": 26,
+            "return_pct": -0.06,
+            "drawdown_pct": -11.47
           }
         }
       }
     }
   },
-  "updated_at": "2026-12-10T15:26:34",
+  "updated_at": "2026-12-10T23:32:24",
   "source": "国家统计局 / 中国货币网 / 中债 / 交易所",
   "notes": {
     "credit_name": "新增人民币贷款12个月滚动同比",
