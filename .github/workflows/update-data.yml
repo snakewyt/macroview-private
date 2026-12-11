@@ -2,8 +2,8 @@ name: Update Macro Data
 
 on:
   schedule:
-    # 北京时间每天 17:00 = UTC 09:00。
-    - cron: "0 9 * * *"
+    # 北京时间每天 17:07 = UTC 09:07。
+    - cron: "7 9 * * *"
   workflow_dispatch:
 
 permissions:
