@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T23:31:18",
+  "updated_at": "2026-12-11T21:19:34",
   "china_core": {
     "cn_pmi_official": {
       "value": 49.4,
@@ -9,14 +9,12 @@
     "cn_cpi_yy": {
       "value": 0.6,
       "date": "2026年11月份",
-      "source": "国家统计局",
-      "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html"
+      "source": "东方财富"
     },
     "cn_ppi_yy": {
       "value": 5.3,
       "date": "2026年11月份",
-      "source": "国家统计局",
-      "source_url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261209_1966049.html"
+      "source": "东方财富"
     },
     "cn_lpr_1y": {
       "value": 3.0,
@@ -45,19 +43,13 @@
       "date_6m": "2026年04月份"
     },
     "cn_margin_balance": {
-      "date": "2026-12-09",
-      "value": 2227863327872.0,
-      "financing_balance": 2197244756397.0,
-      "securities_lending_balance": 30618571475.0,
+      "date": "2026-12-10",
+      "value": 2236174300582.0,
+      "financing_balance": 2205968194387.0,
+      "securities_lending_balance": 30206106195.0,
       "unit": "CNY",
       "source": "东方财富两融账户统计",
       "history": [
-        {
-          "date": "2021-07-29",
-          "value": 1803842000000.0,
-          "financing_balance": 1648303000000.0,
-          "securities_lending_balance": 155539000000.0
-        },
         {
           "date": "2021-07-30",
           "value": 1802944000000.0,
@@ -7851,51 +7843,46 @@
           "value": 2227863327872.0,
           "financing_balance": 2197244756397.0,
           "securities_lending_balance": 30618571475.0
+        },
+        {
+          "date": "2026-12-10",
+          "value": 2236174300582.0,
+          "financing_balance": 2205968194387.0,
+          "securities_lending_balance": 30206106195.0
         }
       ]
     },
     "cn_10y_yield": {
-      "value": 1.5368,
-      "date": "2026-12-09",
+      "value": 1.5245,
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "hs300_pe": {
-      "value": 29.36,
-      "date": "2026-12-10",
+      "value": 28.99,
+      "date": "2026-12-11",
       "source": "乐咕乐股"
     },
     "cn_repo_gc001": {
-      "value": 1.305,
-      "date": "2026-12-10",
+      "value": 1.075,
+      "date": "2026-12-11",
       "source": "上交所"
     }
   },
   "global_macro": {
     "us_10y_yield": {
-      "value": 4.92,
-      "date": "2026-12-09",
+      "value": 4.93,
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "us_2y_yield": {
       "value": 4.78,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "on_rrp_balance": {
-      "value": 281000000.0,
-      "date": "2026-12-09",
+      "value": 2645000000.0,
+      "date": "2026-12-10",
       "source": "纽约联储"
-    },
-    "us_core_pce_yy": {
-      "value": 3.3,
-      "date": "2026-10",
-      "source": "美国商务部"
-    },
-    "fed_balance_sheet": {
-      "value": 6737773000000.0,
-      "date": "2026-12-02",
-      "source": "美联储",
-      "weekly_change": 5729000000.0
     },
     "us_cpi_yy": {
       "value": 3.7,
@@ -7915,6 +7902,17 @@
       "name": "联邦基金利率目标区间",
       "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "decision_date": "2026-12-09"
+    },
+    "us_core_pce_yy": {
+      "value": 3.3,
+      "date": "2026-10",
+      "source": "美国商务部"
+    },
+    "fed_balance_sheet": {
+      "value": 6743107000000.0,
+      "date": "2026-12-09",
+      "source": "美联储",
+      "weekly_change": 5334000000.0
     }
   },
   "fx_liquidity": {
@@ -7940,8 +7938,8 @@
   },
   "assets": {
     "us_10y_yield": {
-      "value": 4.92,
-      "date": "2026-12-09",
+      "value": 4.93,
+      "date": "2026-12-10",
       "source": "东方财富"
     },
     "spx": {
@@ -7978,19 +7976,19 @@
     },
     "btc_usd": null,
     "nasdaq": {
-      "value": 23711.59,
-      "date": "2026-12-10",
-      "source": "新浪财经（盘中）"
+      "value": 23334.34,
+      "date": "2026-12-11",
+      "source": "新浪财经"
     }
   },
   "risk_monitor": {
     "vix": {
-      "value": 20.73,
-      "date": "2026-12-09",
+      "value": 26.23,
+      "date": "2026-12-10",
       "source": "芝加哥期权交易所"
     },
     "move_idx": {
-      "value": 83.73,
+      "value": 86.09,
       "date": "2026-12-10",
       "source": "雅虎财经"
     },
@@ -8000,13 +7998,13 @@
       "source": "50ETF期权"
     },
     "hy_spread_oas": {
-      "value": 360.0,
-      "date": "2026-12-08",
+      "value": 365.0,
+      "date": "2026-12-09",
       "source": "ICE BofA"
     },
     "ted_spread": {
-      "value": -5.0,
-      "date": "2026-12-08",
+      "value": -21.0,
+      "date": "2026-12-09",
       "source": "美联储票据减国债"
     }
   }
