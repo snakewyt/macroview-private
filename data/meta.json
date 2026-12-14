@@ -1,6 +1,6 @@
 {
-  "data_date": "2026-12-13",
-  "updated_at": "2026-12-13T09:06:20",
+  "data_date": "2026-12-14",
+  "updated_at": "2026-12-14T08:46:18",
   "data_freshness": "fresh",
   "source_status": {
     "cn_pmi_official": "东方财富",
@@ -69,7 +69,7 @@
       "source": "东方财富"
     },
     "cn_margin_balance": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "source": "东方财富两融账户统计"
     },
     "cn_10y_yield": {
@@ -113,7 +113,7 @@
       "source": "美联储"
     },
     "dxy_idx": {
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "source": "东方财富"
     },
     "usd_cnh": {
@@ -137,11 +137,11 @@
       "source": "东方财富"
     },
     "nk225": {
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "source": "东方财富"
     },
     "gold_spot": {
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "source": "东方财富"
     },
     "wti_oil": {

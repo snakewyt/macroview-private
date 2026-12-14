@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T09:06:20",
+  "updated_at": "2026-12-14T08:46:18",
   "china_core": {
     "cn_pmi_official": {
       "value": 49.4,
@@ -43,19 +43,13 @@
       "date_6m": "2026年04月份"
     },
     "cn_margin_balance": {
-      "date": "2026-12-10",
-      "value": 2236174300582.0,
-      "financing_balance": 2205968194387.0,
-      "securities_lending_balance": 30206106195.0,
+      "date": "2026-12-11",
+      "value": 2226759399907.0,
+      "financing_balance": 2196963930730.0,
+      "securities_lending_balance": 29795469177.0,
       "unit": "CNY",
       "source": "东方财富两融账户统计",
       "history": [
-        {
-          "date": "2021-07-30",
-          "value": 1802944000000.0,
-          "financing_balance": 1647372000000.0,
-          "securities_lending_balance": 155572000000.0
-        },
         {
           "date": "2021-08-02",
           "value": 1817254000000.0,
@@ -7849,6 +7843,12 @@
           "value": 2236174300582.0,
           "financing_balance": 2205968194387.0,
           "securities_lending_balance": 30206106195.0
+        },
+        {
+          "date": "2026-12-11",
+          "value": 2226759399907.0,
+          "financing_balance": 2196963930730.0,
+          "securities_lending_balance": 29795469177.0
         }
       ]
     },
@@ -7917,10 +7917,10 @@
   },
   "fx_liquidity": {
     "dxy_idx": {
-      "value": 105.49,
-      "date": "2026-12-11",
+      "value": 105.51,
+      "date": "2026-12-13",
       "source": "东方财富",
-      "as_of": "2026-12-11T16:58:58-05:00"
+      "as_of": "2026-12-13T19:46:17-05:00"
     },
     "usd_cnh": {
       "value": 6.6801,
@@ -7962,16 +7962,16 @@
       "as_of": "2026-12-11T16:08:58+08:00"
     },
     "nk225": {
-      "value": 57564.61,
-      "date": "2026-12-11",
+      "value": 58806.82,
+      "date": "2026-12-14",
       "source": "东方财富",
-      "as_of": "2026-12-11T15:30:00+09:00"
+      "as_of": "2026-12-14T09:46:33+09:00"
     },
     "gold_spot": {
-      "value": 3753.4,
-      "date": "2026-12-11",
+      "value": 3764.2,
+      "date": "2026-12-13",
       "source": "东方财富",
-      "as_of": "2026-12-11T17:00:00-05:00"
+      "as_of": "2026-12-13T19:36:46-05:00"
     },
     "wti_oil": {
       "value": 82.28,

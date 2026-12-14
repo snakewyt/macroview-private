@@ -70,7 +70,7 @@
       "status": "unmet",
       "rule": "融资余额一个月上升",
       "detail": "融资余额没有上升。",
-      "value": 2205968194387.0,
+      "value": 2196963930730.0,
       "unit": ""
     },
     {
@@ -155,7 +155,7 @@
         "name": "增量资金撤出",
         "status": "met",
         "rule": "融资余额一个月下降，或 GC001 不低于 3.0%（近5日均值不低于 2.5%）",
-        "detail": "融资余额 22657亿 → 22060亿；GC001 1.075%。",
+        "detail": "融资余额 22731亿 → 21970亿；GC001 1.075%。",
         "value": 1.075,
         "unit": ""
       },
@@ -878,7 +878,7 @@
     },
     {
       "date": "2021-08",
-      "bull_met": 3,
+      "bull_met": 2,
       "bear_met": 4,
       "bull_stage": "条件未齐",
       "bear_stage": "主跌条件",
@@ -2708,9 +2708,9 @@
       "view": "参与面收窄"
     },
     "financing": {
-      "date": "2026-12-10",
-      "change_pct": -2.98,
-      "prior_percentile": 28.2,
+      "date": "2026-12-11",
+      "change_pct": -2.67,
+      "prior_percentile": 30.2,
       "prior_count": 252
     },
     "etf_share_history": {
@@ -5971,7 +5971,7 @@
       }
     }
   },
-  "updated_at": "2026-12-13T09:08:05",
+  "updated_at": "2026-12-14T08:48:25",
   "source": "国家统计局 / 中国货币网 / 中债 / 交易所",
   "notes": {
     "credit_name": "新增人民币贷款12个月滚动同比",
@@ -6026,8 +6026,8 @@
       "available_date": "2026-11-27"
     },
     "margin_balance": {
-      "date": "2026-12-10",
-      "value": 2205968194387.0
+      "date": "2026-12-11",
+      "value": 2196963930730.0
     },
     "north_money": null,
     "gc001": {
