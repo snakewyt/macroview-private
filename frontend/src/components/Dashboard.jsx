@@ -12,6 +12,7 @@ import MacroCalendar from './MacroCalendar';
 import LiquidityProxyChart from './LiquidityProxyChart';
 import MarginBalanceTrend from './MarginBalanceTrend';
 import VIXChart from './VIXChart';
+import FedPolicyHistory from './FedPolicyHistory.jsx';
 import '../styles/dashboard.css';
 
 const NAV_ITEMS = [
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { id: 'sec-liquidity', label: 'A股流动性' },
   { id: 'sec-china', label: '中国内核' },
   { id: 'sec-global', label: '全球宏观' },
+  { id: 'sec-fed-policy', label: '美联储利率' },
   { id: 'sec-fx', label: '美元与流动性' },
   { id: 'sec-assets', label: '全球资产' },
   { id: 'sec-risk', label: '波动与风险' },
@@ -566,6 +568,7 @@ export default function Dashboard() {
         />
       </div>
       {global_macro.source_note && <p className="bull-footnote">{global_macro.source_note}</p>}
+      <FedPolicyHistory />
 
       {/* ========== 四、美元与流动性 ========== */}
       <div id="sec-fx" className="section-title">

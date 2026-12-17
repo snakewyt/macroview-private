@@ -1,0 +1,62 @@
+.fed-policy-card {
+  scroll-margin-top: 80px;
+  border: 1px solid var(--border, #64748b);
+  border-radius: 16px;
+  background: var(--bg-card, Canvas);
+  padding: clamp(14px, 2.5vw, 24px);
+  margin: 16px 0 24px;
+}
+.fed-policy-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fed-policy-head h3, .fed-policy-head h4 { margin: 0; }
+.fed-policy-head p { margin: 3px 0 0; color: var(--text-secondary, inherit); font-size: .88rem; }
+.fed-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.fed-policy-card button, .fed-policy-card select {
+  color: inherit; background: var(--bg-primary, Canvas); border: 1px solid var(--border, #64748b);
+  font: inherit; font-size: .85rem; border-radius: 7px; padding: 5px 10px; cursor: pointer;
+}
+.fed-policy-card button[aria-pressed="true"] { border-color: currentColor; font-weight: 700; }
+.fed-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 8px; margin: 14px 0; }
+.fed-metrics > div { border: 1px solid var(--border, #64748b); border-radius: 10px; padding: 10px 12px; }
+.fed-metrics small, .fed-metrics span { display: block; font-size: .82rem; color: var(--text-secondary, inherit); }
+.fed-metrics strong { display: block; font-size: 1.23rem; margin: 3px 0; font-variant-numeric: tabular-nums; }
+.fed-policy-chart { width: 100%; height: 300px; }
+.fed-history-head { margin: 14px 0 8px; }
+.fed-table-scroll { overflow-x: auto; }
+.fed-policy-card table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.fed-policy-card td, .fed-policy-card th {
+  padding: 7px 9px; border-bottom: 1px solid var(--border, #64748b);
+  text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.fed-policy-card th { font-size: .8rem; color: var(--text-secondary, inherit); }
+.fed-badge { padding: 2px 6px; border: 1px solid currentColor; border-radius: 5px; }
+.fed-badge.hike { color: #fca5a5; }
+.fed-badge.cut { color: #86efac; }
+[data-theme=light] .fed-badge.hike { color: #991b1b; }
+[data-theme=light] .fed-badge.cut { color: #166534; }
+.fed-more { margin-top: 10px; }
+.fed-note { font-size: .82rem; line-height: 1.6; margin: 14px 0 0; color: var(--text-secondary, inherit); }
+.fed-note a { color: inherit; text-decoration: underline; }
+
+.fed-events { margin: 4px 0 20px; }
+.fed-event-head { display: flex; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; margin: 0 0 8px; }
+.fed-event-head h4 { margin: 0; }
+.fed-events p { margin: 4px 0; }
+.fed-event-help, .fed-event-date, .fed-event-sources { color: var(--text-secondary); font-size: .83rem; }
+.fed-event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 6px; }
+.fed-event-grid .fed-event-button { text-align: left; display: flex; align-items: center; gap: 8px; padding: 7px; }
+.fed-event-button strong, .fed-event-button small { display: block; }
+.fed-event-button small { color: var(--text-secondary); }
+.fed-event-pill { min-width: 1.4rem; height: 1.4rem; display: inline-grid; place-items: center; border-radius: 50%; font-size: .75rem; border: 1px solid currentColor; }
+.fed-event-pill.market { color: #fcd34d; }
+.fed-event-pill.bank { color: #c4b5fd; }
+.fed-event-pill.health { color: #67e8f9; }
+.fed-event-pill.inflation { color: #fda4af; }
+[data-theme=light] .fed-event-pill.market { color: #854d0e; }
+[data-theme=light] .fed-event-pill.bank { color: #6d28d9; }
+[data-theme=light] .fed-event-pill.health { color: #0e7490; }
+[data-theme=light] .fed-event-pill.inflation { color: #9f1239; }
+.fed-event-detail { margin-top: 9px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.fed-event-detail ul { display: flex; gap: 5px 15px; flex-wrap: wrap; padding-left: 17px; margin: 7px 0; font-size: .87rem; }
+.fed-event-detail a { color: inherit; text-decoration: underline; }
+.fed-policy-card tr.event-related td { background: color-mix(in srgb, currentColor 7%, transparent); }
+.fed-related { margin-left: 5px; font-size: .76rem; color: var(--text-secondary); }

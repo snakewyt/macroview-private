@@ -29,7 +29,7 @@ def run_step(script_name: str) -> None:
 def git_push() -> None:
     print("\n=== 提交并推送 data/*.json ===")
     subprocess.run(
-        ["git", "add", "data/public_snapshot.json", "data/bull_liquidity.json", "data/meta.json"],
+        ["git", "add", "data/public_snapshot.json", "data/bull_liquidity.json", "data/meta.json", "frontend/src/data/fedPolicyHistory.json"],
         cwd=ROOT,
         check=True,
     )
@@ -57,6 +57,10 @@ def main() -> None:
 
     run_step("fetch_public_snapshot.py")
     run_step("fetch_bull_liquidity.py")
+    try:
+        run_step("fetch_fed_policy_history.py")
+    except subprocess.CalledProcessError:
+        print("FRED policy history unavailable; keeping the previous snapshot.", file=sys.stderr)
     if args.push:
         git_push()
     print("\n全部刷新完成。")

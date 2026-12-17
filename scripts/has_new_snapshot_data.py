@@ -8,6 +8,7 @@ FILES = {
     "data/public_snapshot.json": {"updated_at"},
     "data/bull_liquidity.json": {"updated_at"},
     "data/meta.json": {"updated_at", "data_date"},
+    "frontend/src/data/fedPolicyHistory.json": {"policy_through"},
 }
 
 
