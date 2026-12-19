@@ -1,6 +1,6 @@
 {
-  "data_date": "2026-12-18",
-  "updated_at": "2026-12-18T23:42:54",
+  "data_date": "2026-12-19",
+  "updated_at": "2026-12-19T22:56:57",
   "data_freshness": "fresh",
   "source_status": {
     "cn_pmi_official": "东方财富",
@@ -73,7 +73,7 @@
       "source": "东方财富两融账户统计"
     },
     "cn_10y_yield": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "source": "东方财富"
     },
     "hs300_pe": {
@@ -85,15 +85,15 @@
       "source": "上交所"
     },
     "us_10y_yield": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "source": "东方财富"
     },
     "us_2y_yield": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "source": "东方财富"
     },
     "on_rrp_balance": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "source": "纽约联储"
     },
     "us_cpi_yy": {
@@ -149,11 +149,11 @@
       "source": "雅虎财经（盘中）"
     },
     "nasdaq": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "source": "新浪财经"
     },
     "vix": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "source": "芝加哥期权交易所"
     },
     "move_idx": {
@@ -165,11 +165,11 @@
       "source": "50ETF期权"
     },
     "hy_spread_oas": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "source": "ICE BofA"
     },
     "ted_spread": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "source": "美联储票据减国债"
     }
   }
