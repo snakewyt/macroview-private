@@ -106,6 +106,10 @@ python -m unittest discover -s backend -p "test_*.py" -v
 
 复制 `.env.example` 为后端运行目录下的 `.env`，按需填写：`FRED_API_KEY`（可选）、`CORS_ORIGINS`、`CACHE_TTL_SECONDS`、`BULL_LIQUIDITY_REFRESH_TOKEN` 和告警 Webhook。跨域部署时，将 [frontend/.env.example](frontend/.env.example) 复制为 `frontend/.env.local` 并设置 `VITE_API_URL`。不要把真实密钥提交到仓库。GitHub Actions 告警使用仓库 Secret `ALERT_WEBHOOK_URL`；生产环境应将 `CORS_ORIGINS` 限制为实际前端域名。
 
+**美元与流动性 K 线**：后端设置 `FRED_API_KEY` 后，会优先走 [FRED 官方历史数据 API](https://fred.stlouisfed.org/docs/api/fred/series_observations.html)。未配置、API 请求失败或无有效数据时，使用同一序列的公开 CSV，再退回官方历史数据表。数据单位和 K 线计算不变。
+
+本地从仓库根目录启动。若已将密钥填入根目录的 `.env`，请用 `uvicorn backend.main:app --reload --port 8000 --env-file .env` 显式加载；若已设置进程环境变量，则无需 `--env-file`。线上部署请在后端托管平台的环境变量中设置，不要将密钥写入前端变量或提交到 GitHub。
+
 ### 数据口径与限制
 
 - 两融数据来自东方财富融资融券账户统计，快照保留融资余额、融券余额、合计余额及最近 1,300 个交易日历史（约五年）；K 线支持日、周、月周期，可缩放查看历史。页面按实际指标日期展示，数据通常滞后交易日。

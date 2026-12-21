@@ -119,7 +119,8 @@ def fetch_fred_series(series_id: str, limit: int = 30) -> list:
                 for obs in reversed(data["observations"])
             ]
     except Exception as e:
-        print(f"FRED history error for {series_id}: {e}")
+        # HTTP exceptions can contain the request URL, including the FRED key.
+        print(f"FRED history error for {series_id}: {type(e).__name__}")
     return []
 
 
@@ -867,7 +868,10 @@ def _load_liquidity_inputs():
         "dxy": "DTWEXBGS", "hy": "BAA10Y", "usdjpy": "DEXJPUS", "usdcny": "DEXCHUS", "eurusd": "DEXUSEU",
     }
     with ThreadPoolExecutor(max_workers=len(fred)) as pool:
-        jobs = {name: pool.submit(fetch_public_fred_history, series) for name, series in fred.items()}
+        jobs = {
+            name: pool.submit(fetch_public_fred_history, series, api_key=FRED_API_KEY)
+            for name, series in fred.items()
+        }
         # AKShare 取数沿用串行调用，FRED 与这批请求共用等待时间。
         loaded = {"pboc": _pboc_total_assets(), "cn10y": _cn10y_history(), "shibor": _shibor_1w()}
         dates = (load_bull_liquidity_report().get("release_dates") or {}).get("m2_yoy") or {}
@@ -881,7 +885,7 @@ def _load_liquidity_inputs():
 
 @app.get("/api/v1/liquidity-proxy")
 def get_liquidity_proxy(refresh: bool = False, period: Literal["day", "week", "month"] = "month"):
-    """用相同的公开数据源，分别计算全球与中国流动性的日、周、月线。"""
+    """使用原始数据序列计算全球与中国流动性的日、周、月线。"""
     with _LIQUIDITY_INPUT_LOCK:
         loaded = _cached("liquidity_proxy_inputs", CACHE_TTL_SECONDS, _load_liquidity_inputs, force_refresh=refresh)
     core = load_public_snapshot().get("china_core") or {}
