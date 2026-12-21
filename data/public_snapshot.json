@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T22:56:57",
+  "updated_at": "2026-12-22T02:51:55",
   "china_core": {
     "cn_pmi_official": {
       "value": 49.4,
@@ -18,7 +18,7 @@
     },
     "cn_lpr_1y": {
       "value": 3.0,
-      "date": "2026-11-20",
+      "date": "2026-12-21",
       "source": "中国货币网"
     },
     "cn_social_financing": {
@@ -43,19 +43,13 @@
       "date_6m": "2026年05月份"
     },
     "cn_margin_balance": {
-      "date": "2026-12-17",
-      "value": 2232887780863.0,
-      "financing_balance": 2203968259512.0,
-      "securities_lending_balance": 28919521351.0,
+      "date": "2026-12-18",
+      "value": 2226034696197.0,
+      "financing_balance": 2197468738327.0,
+      "securities_lending_balance": 28565957870.0,
       "unit": "CNY",
       "source": "东方财富两融账户统计",
       "history": [
-        {
-          "date": "2021-08-06",
-          "value": 1832589000000.0,
-          "financing_balance": 1670677000000.0,
-          "securities_lending_balance": 161912000000.0
-        },
         {
           "date": "2021-08-09",
           "value": 1839801000000.0,
@@ -7849,6 +7843,12 @@
           "value": 2232887780863.0,
           "financing_balance": 2203968259512.0,
           "securities_lending_balance": 28919521351.0
+        },
+        {
+          "date": "2026-12-18",
+          "value": 2226034696197.0,
+          "financing_balance": 2197468738327.0,
+          "securities_lending_balance": 28565957870.0
         }
       ]
     },
@@ -7858,13 +7858,13 @@
       "source": "东方财富"
     },
     "hs300_pe": {
-      "value": 30.49,
-      "date": "2026-12-18",
+      "value": 30.69,
+      "date": "2026-12-21",
       "source": "乐咕乐股"
     },
     "cn_repo_gc001": {
-      "value": 1.425,
-      "date": "2026-12-18",
+      "value": 1.325,
+      "date": "2026-12-21",
       "source": "上交所"
     }
   },
@@ -7880,8 +7880,8 @@
       "source": "东方财富"
     },
     "on_rrp_balance": {
-      "value": 468000000.0,
-      "date": "2026-12-18",
+      "value": 296000000.0,
+      "date": "2026-12-21",
       "source": "纽约联储"
     },
     "us_cpi_yy": {
@@ -7982,8 +7982,8 @@
     },
     "btc_usd": null,
     "nasdaq": {
-      "value": 24888.18,
-      "date": "2026-12-19",
+      "value": 24961.36,
+      "date": "2026-12-22",
       "source": "新浪财经"
     }
   },
@@ -7994,8 +7994,8 @@
       "source": "芝加哥期权交易所"
     },
     "move_idx": {
-      "value": 87.04,
-      "date": "2026-12-18",
+      "value": 86.92,
+      "date": "2026-12-21",
       "source": "雅虎财经"
     },
     "cn_vix": {
