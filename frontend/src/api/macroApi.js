@@ -29,9 +29,9 @@ export const fetchBullLiquidityStatus = async () => {
   return resp.data;
 };
 
-export const fetchLiquidityProxy = async (period = 'month', signal) => {
+export const fetchLiquidityProxy = async (period = 'month', signal, refresh = false) => {
   const resp = await api.get('/api/v1/liquidity-proxy', {
-    params: { period },
+    params: { period, ...(refresh ? { refresh: true } : {}) },
     signal,
     timeout: 60000,
     headers: { 'Cache-Control': 'no-cache' },

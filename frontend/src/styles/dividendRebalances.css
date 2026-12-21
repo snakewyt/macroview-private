@@ -172,3 +172,17 @@
   .dividend-brief { padding: 13px; }
   .dividend-brief-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.dividend-weights { margin: 14px 0; }
+.dividend-weights > h4 { font-size: 15px; margin-bottom: 5px; }
+.dividend-weight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; margin: 10px 0; }
+.dividend-weight-card { padding: 12px; min-width: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-primary); }
+.dividend-weight-card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; margin-bottom: 3px; }
+.dividend-weight-card header code { color: var(--text-secondary); font-size: 12px; }
+.dividend-weight-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 9px 0; }
+.dividend-weight-card dl > div { padding: 6px 7px; border: 1px solid var(--border); border-radius: 6px; }
+.dividend-weight-card dt { font-size: 12px; color: var(--text-secondary); }
+.dividend-weight-card dd { margin: 3px 0 0; font-weight: 650; font-size: 15px; font-variant-numeric: tabular-nums; }
+.dividend-weight-notes { color: var(--text-secondary); font-size: 13px; margin-top: 9px; }
+.dividend-weight-notes summary { cursor: pointer; }
+.dividend-weight-card .dividend-sources { margin-top: 6px; flex-wrap: wrap; }

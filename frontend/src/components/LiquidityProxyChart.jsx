@@ -132,6 +132,8 @@ export default function LiquidityProxyChart() {
   const [period, setPeriod] = useState('month');
   const [reports, setReports] = useState({});
   const [errors, setErrors] = useState({});
+  const [retries, setRetries] = useState({});
+  const retryCount = retries[period] || 0;
   const report = reports[period];
   const error = errors[period];
   const selection = PERIODS.find((item) => item.id === period);
@@ -141,7 +143,7 @@ export default function LiquidityProxyChart() {
   useEffect(() => {
     if (report || error) return undefined;
     const controller = new AbortController();
-    fetchLiquidityProxy(period, controller.signal)
+    fetchLiquidityProxy(period, controller.signal, retryCount > 0)
       .then((data) => {
         if (controller.signal.aborted) return;
         if (period !== 'month' && data?.period !== period) {
@@ -156,7 +158,7 @@ export default function LiquidityProxyChart() {
         }
       });
     return () => controller.abort();
-  }, [period, report, error]);
+  }, [period, report, error, retryCount]);
 
   useEffect(() => {
     if (!host.current || !report?.points?.length) return undefined;
@@ -170,6 +172,11 @@ export default function LiquidityProxyChart() {
     };
   }, [report, period, observationLabel, theme]);
 
+  const retry = () => {
+    setReports(current => ({ ...current, [period]: undefined }));
+    setErrors(current => ({ ...current, [period]: undefined }));
+    setRetries(current => ({ ...current, [period]: (current[period] || 0) + 1 }));
+  };
   const last = points[points.length - 1];
   const note = last && report.regime ? `${report.regime}。零线表示滚动历史平均。` : report?.narrative;
 
@@ -191,8 +198,8 @@ export default function LiquidityProxyChart() {
           <p className="liq-proxy-note" aria-live="polite">
             {error || note || `正在计算流动性${selection.label}…`}
           </p>
-          {error && (
-            <button className="action-btn" type="button" onClick={() => setErrors((current) => ({ ...current, [period]: undefined }))}>
+          {(error || (report && !last)) && (
+            <button className="action-btn" type="button" onClick={retry}>
               重试
             </button>
           )}

@@ -30,8 +30,10 @@ except ImportError:
 
 try:
     from backend.liquidity_proxy import build_liquidity_proxy, build_tv_proxy
+    from backend.fred_public_history import fetch_public_fred_history
 except ImportError:
     from liquidity_proxy import build_liquidity_proxy, build_tv_proxy
+    from fred_public_history import fetch_public_fred_history
 
 app = FastAPI(title="宏观仪表盘 API", version="2.1.0")
 
@@ -856,31 +858,6 @@ def _china_m2_level() -> list:
         return []
 
 
-def _fred_csv(series_id: str) -> list:
-    """读取 FRED 公开 CSV 中可用的历史。"""
-    try:
-        resp = requests.get(
-            "https://fred.stlouisfed.org/graph/fredgraph.csv",
-            params={"id": series_id},
-            timeout=20,
-        )
-        resp.raise_for_status()
-    except Exception as exc:
-        print(f"FRED csv error for {series_id}: {exc}")
-        return []
-    points = []
-    for line in resp.text.strip().splitlines()[1:]:
-        date, _, raw = line.partition(",")
-        raw = raw.strip()
-        if not date or not raw or raw == ".":
-            continue
-        try:
-            points.append({"date": date[:10], "value": float(raw)})
-        except ValueError:
-            continue
-    return [point for point in points if point["date"] >= "2012-01-01"]
-
-
 _LIQUIDITY_INPUT_LOCK = threading.Lock()
 
 
@@ -890,7 +867,7 @@ def _load_liquidity_inputs():
         "dxy": "DTWEXBGS", "hy": "BAA10Y", "usdjpy": "DEXJPUS", "usdcny": "DEXCHUS", "eurusd": "DEXUSEU",
     }
     with ThreadPoolExecutor(max_workers=len(fred)) as pool:
-        jobs = {name: pool.submit(_fred_csv, series) for name, series in fred.items()}
+        jobs = {name: pool.submit(fetch_public_fred_history, series) for name, series in fred.items()}
         # AKShare 取数沿用串行调用，FRED 与这批请求共用等待时间。
         loaded = {"pboc": _pboc_total_assets(), "cn10y": _cn10y_history(), "shibor": _shibor_1w()}
         dates = (load_bull_liquidity_report().get("release_dates") or {}).get("m2_yoy") or {}
