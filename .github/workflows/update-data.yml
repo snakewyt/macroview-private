@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Refresh snapshot and liquidity reports
+      - name: Refresh snapshot, liquidity and macro calendar
         env:
           TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
         run: python scripts/refresh_all.py
@@ -53,7 +53,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/public_snapshot.json data/bull_liquidity.json data/meta.json frontend/src/data/fedPolicyHistory.json
+          git add data/public_snapshot.json data/bull_liquidity.json data/meta.json frontend/src/data/fedPolicyHistory.json data/macro_events.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): automated macro data refresh"
             git push

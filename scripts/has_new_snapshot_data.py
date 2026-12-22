@@ -9,6 +9,7 @@ FILES = {
     "data/bull_liquidity.json": {"updated_at"},
     "data/meta.json": {"updated_at", "data_date"},
     "frontend/src/data/fedPolicyHistory.json": {"policy_through"},
+    "data/macro_events.json": {"as_of"},
 }
 
 

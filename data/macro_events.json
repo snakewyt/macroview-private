@@ -1,6 +1,58 @@
 {
-  "as_of": "2026-12-11T00:10:00+08:00",
+  "as_of": "2026-12-22T12:43:24+08:00",
   "events": [
+    {
+      "id": "jp_gdp",
+      "date": "2026-12-08",
+      "time": "07:50",
+      "region": "JP",
+      "category": "data",
+      "title": "日本 GDP",
+      "impact": "中",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP101702/overview"
+        }
+      ],
+      "actual": "三季度实际GDP年化季环比终值 -0.8%",
+      "conclusion": "日历转录结果：三季度实际GDP年化季环比终值 -0.8%。首次公布口径及市场反应尚未独立核实。",
+      "previous": "三季度实际GDP年化季环比终值 -0.1%（日历前值，可能含修订）"
+    },
+    {
+      "id": "cn_trade",
+      "date": "2026-12-08",
+      "time": "10:30",
+      "region": "CN",
+      "category": "data",
+      "title": "中国进出口",
+      "impact": "高",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131320/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131321/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131326/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131327/overview"
+        }
+      ],
+      "actual": "11月出口同比(按美元计) 30.2%；11月进口同比(按美元计) 41.8%；11月出口同比(按人民币计) 23.4%；11月进口同比(按人民币计) 34.3%",
+      "conclusion": "日历转录结果：11月出口同比(按美元计) 30.2%；11月进口同比(按美元计) 41.8%；11月出口同比(按人民币计) 23.4%；11月进口同比(按人民币计) 34.3%。首次公布口径及市场反应尚未独立核实。",
+      "previous": "11月出口同比(按美元计) 35.2%；11月进口同比(按美元计) 41.6%；11月出口同比(按人民币计) 28.7%；11月进口同比(按人民币计) 34.7%（日历前值，可能含修订）"
+    },
     {
       "id": "cn_cpi",
       "date": "2026-12-09",
@@ -104,6 +156,26 @@
       "conclusion": "财政继续发力、货币保持适度宽松；通稿未给出降息时点。"
     },
     {
+      "id": "us_claims",
+      "date": "2026-12-10",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "actual": "12月5日当周首次申请失业救济人数(万人) 19.3万人",
+      "conclusion": "日历转录结果：12月5日当周首次申请失业救济人数(万人) 19.3万人。首次公布口径及市场反应尚未独立核实。",
+      "previous": "12月5日当周首次申请失业救济人数(万人) 18.1万人（日历前值，可能含修订）"
+    },
+    {
       "id": "us_cpi",
       "date": "2026-12-10",
       "time": "21:30",
@@ -159,6 +231,62 @@
       }
     },
     {
+      "id": "uk_gdp",
+      "date": "2026-12-11",
+      "time": "15:00",
+      "region": "GB",
+      "category": "data",
+      "title": "英国 GDP",
+      "impact": "中",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK104030/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK104031/overview"
+        }
+      ],
+      "actual": "10月GDP环比 0%；10月三个月GDP环比 0.6%",
+      "conclusion": "日历转录结果：10月GDP环比 0%；10月三个月GDP环比 0.6%。首次公布口径及市场反应尚未独立核实。",
+      "previous": "10月GDP环比 0.2%；10月三个月GDP环比 0.7%（日历前值，可能含修订）"
+    },
+    {
+      "id": "cn_credit",
+      "date": "2026-12-14",
+      "time": "12:02",
+      "region": "CN",
+      "category": "data",
+      "title": "中国社融 / M1 / M2",
+      "impact": "中",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN191441/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN191442/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131335/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131334/overview"
+        }
+      ],
+      "actual": "11月M1货币供应同比 4.2%；11月M2货币供应同比 7.1%；1至11月新增人民币贷款(亿人民币) 116400亿人民币；1至11月社会融资规模增量(亿人民币) 302100亿人民币",
+      "conclusion": "日历转录结果：11月M1货币供应同比 4.2%；11月M2货币供应同比 7.1%；1至11月新增人民币贷款(亿人民币) 116400亿人民币；1至11月社会融资规模增量(亿人民币) 302100亿人民币。首次公布口径及市场反应尚未独立核实。",
+      "previous": "11月M1货币供应同比 4.4%；11月M2货币供应同比 7.1%；1至11月新增人民币贷款(亿人民币) 114200亿人民币；1至11月社会融资规模增量(亿人民币) 286100亿人民币（日历前值，可能含修订）"
+    },
+    {
       "id": "cn_activity",
       "date": "2026-12-15",
       "time": "10:00",
@@ -175,10 +303,23 @@
         {
           "label": "国家统计局10月数据",
           "url": "https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965844.html"
+        },
+        {
+          "label": "国家统计局工业数据",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html"
+        },
+        {
+          "label": "国家统计局零售数据",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html"
+        },
+        {
+          "label": "国家统计局固定资产投资",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966082.html"
         }
       ],
-      "date_kind": "official",
-      "conclusion": "10 月工业增速高于零售；11 月暂无可核实共识。"
+      "date_kind": "reported",
+      "conclusion": "11月工业增加值同比 +4.6%；社会消费品零售总额同比 +0.5%；1—11月固定资产投资同比 -8.9%。",
+      "actual": "11月工业增加值同比 +4.6%；社会消费品零售总额同比 +0.5%；1—11月固定资产投资同比 -8.9%。"
     },
     {
       "id": "us_ppi",
@@ -192,10 +333,15 @@
         {
           "label": "美国劳工统计局日程",
           "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+        },
+        {
+          "label": "美国劳工统计局公告",
+          "url": "https://www.bls.gov/news.release/archives/ppi_12152026.pdf"
         }
       ],
-      "date_kind": "official",
-      "conclusion": "生产端通胀将公布，暂无可核实的市场共识。"
+      "date_kind": "reported",
+      "conclusion": "最终需求 PPI 环比 -0.1%、同比 +5.7%。",
+      "actual": "最终需求 PPI 环比 -0.1%、同比 +5.7%。"
     },
     {
       "id": "uk_cpi",
@@ -210,10 +356,15 @@
         {
           "label": "英国国家统计局日程",
           "url": "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026timeseries"
+        },
+        {
+          "label": "英国国家统计局公告",
+          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
         }
       ],
-      "date_kind": "official",
-      "conclusion": "英国通胀将在议息前一天公布，暂无可核实共识。"
+      "date_kind": "reported",
+      "conclusion": "CPI 同比 +3.6%。",
+      "actual": "CPI 同比 +3.6%。"
     },
     {
       "id": "us_retail",
@@ -232,10 +383,43 @@
         {
           "label": "美国人口普查局10月数据",
           "url": "https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117"
+        },
+        {
+          "label": "美国人口普查局公告",
+          "url": "https://www.census.gov/retail/sales.html"
         }
       ],
-      "date_kind": "official",
-      "conclusion": "前值环比增长 0.2%，这次暂无可核实共识。"
+      "date_kind": "reported",
+      "conclusion": "11月零售与餐饮销售环比基本持平（0.0%），同比 +6.2%。",
+      "actual": "11月零售与餐饮销售环比基本持平（0.0%），同比 +6.2%。"
+    },
+    {
+      "id": "eu_cpi",
+      "date": "2026-12-17",
+      "time": "18:00",
+      "region": "EU",
+      "category": "data",
+      "title": "欧元区 CPI",
+      "impact": "中",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111955/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111951/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111960/overview"
+        }
+      ],
+      "actual": "11月核心调和CPI同比终值 2.4%；11月调和CPI同比终值 3.7%；11月调和CPI环比终值 -0.6%",
+      "conclusion": "日历转录结果：11月核心调和CPI同比终值 2.4%；11月调和CPI同比终值 3.7%；11月调和CPI环比终值 -0.6%。首次公布口径及市场反应尚未独立核实。",
+      "previous": "11月核心调和CPI同比终值 2.4%；11月调和CPI同比终值 3.7%；11月调和CPI环比终值 -0.6%（日历前值，可能含修订）"
     },
     {
       "id": "uk_boe",
@@ -264,10 +448,15 @@
         {
           "label": "英国央行日程",
           "url": "https://www.bankofengland.co.uk/events/upcoming-events"
+        },
+        {
+          "label": "英国央行决议",
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026?t=1217"
         }
       ],
-      "date_kind": "official",
-      "conclusion": "调查略偏向维持利率，市场定价却明显偏向加息。"
+      "date_kind": "reported",
+      "conclusion": "银行利率维持 4.00%，投票 5 比 4。",
+      "actual": "银行利率维持 4.00%，投票 5 比 4。"
     },
     {
       "id": "eu_ecb",
@@ -290,10 +479,95 @@
         {
           "label": "欧洲央行日程",
           "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+        },
+        {
+          "label": "欧洲央行决议",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
         }
       ],
-      "date_kind": "official",
-      "conclusion": "受访经济学家一致预期加息 25 个基点至 2.75%。"
+      "date_kind": "reported",
+      "conclusion": "三项政策利率上调25个基点；存款便利 2.75%、主要再融资 2.90%、边际贷款 3.15%，12月23日起生效。",
+      "actual": "三项政策利率上调25个基点；存款便利 2.75%、主要再融资 2.90%、边际贷款 3.15%，12月23日起生效。"
+    },
+    {
+      "id": "us_claims",
+      "date": "2026-12-17",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "actual": "12月12日当周首次申请失业救济人数(万人) 18.1万人",
+      "conclusion": "日历转录结果：12月12日当周首次申请失业救济人数(万人) 18.1万人。首次公布口径及市场反应尚未独立核实。",
+      "previous": "12月12日当周首次申请失业救济人数(万人) 19.3万人（日历前值，可能含修订）"
+    },
+    {
+      "id": "jp_cpi",
+      "date": "2026-12-18",
+      "time": "07:30",
+      "region": "JP",
+      "category": "data",
+      "title": "日本 CPI",
+      "impact": "中",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111725/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111726/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111723/overview"
+        }
+      ],
+      "actual": "11月CPI(除生鲜食品)同比 2.6%；11月CPI(除生鲜食品及能源)同比 2.2%；11月CPI同比 2.5%",
+      "conclusion": "日历转录结果：11月CPI(除生鲜食品)同比 2.6%；11月CPI(除生鲜食品及能源)同比 2.2%；11月CPI同比 2.5%。首次公布口径及市场反应尚未独立核实。",
+      "previous": "11月CPI(除生鲜食品)同比 2.2%；11月CPI(除生鲜食品及能源)同比 2.2%；11月CPI同比 2.3%（日历前值，可能含修订）"
+    },
+    {
+      "id": "uk_retail",
+      "date": "2026-12-18",
+      "time": "15:00",
+      "region": "GB",
+      "category": "data",
+      "title": "英国零售销售",
+      "impact": "中",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK171654/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK171655/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK171652/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK171653/overview"
+        }
+      ],
+      "actual": "11月核心零售销售同比 2.9%；11月核心零售销售环比 0.1%；11月零售销售同比 2.7%；11月零售销售环比 0.3%",
+      "conclusion": "日历转录结果：11月核心零售销售同比 2.9%；11月核心零售销售环比 0.1%；11月零售销售同比 2.7%；11月零售销售环比 0.3%。首次公布口径及市场反应尚未独立核实。",
+      "previous": "11月核心零售销售同比 2.5%；11月核心零售销售环比 0.9%；11月零售销售同比 2.3%；11月零售销售环比 0.7%（日历前值，可能含修订）"
     },
     {
       "id": "jp_boj",
@@ -316,10 +590,85 @@
         {
           "label": "日本央行日程",
           "url": "https://www.boj.or.jp/en/about/calendar/index.htm"
+        },
+        {
+          "label": "日本央行决议",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
         }
       ],
-      "date_kind": "official",
-      "conclusion": "受访经济学家一致预期加息 25 个基点至 1.50%。"
+      "date_kind": "reported",
+      "conclusion": "政策目标约 1.50%，投票 7 比 2；新指引12月21日起生效。",
+      "actual": "政策目标约 1.50%，投票 7 比 2；新指引12月21日起生效。"
+    },
+    {
+      "id": "cn_lpr",
+      "date": "2026-12-21",
+      "time": "09:00",
+      "region": "CN",
+      "category": "data",
+      "title": "中国 LPR 报价",
+      "impact": "高",
+      "date_kind": "reported",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN191480/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN191481/overview"
+        }
+      ],
+      "actual": "12月一年期贷款市场报价利率(LPR) 3%；12月五年期贷款市场报价利率(LPR) 3.5%",
+      "conclusion": "日历转录结果：12月一年期贷款市场报价利率(LPR) 3%；12月五年期贷款市场报价利率(LPR) 3.5%。首次公布口径及市场反应尚未独立核实。",
+      "previous": "12月一年期贷款市场报价利率(LPR) 3%；12月五年期贷款市场报价利率(LPR) 3.5%（日历前值，可能含修订）"
+    },
+    {
+      "id": "uk_gdp",
+      "date": "2026-12-22",
+      "time": "15:00",
+      "region": "GB",
+      "category": "data",
+      "title": "英国 GDP",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK101507/overview"
+        }
+      ],
+      "previous": "三季度GDP同比终值 1.9%（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "us_gdp",
+      "date": "2026-12-23",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国 GDP",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US101000/overview"
+        }
+      ],
+      "previous": "三季度实际GDP年化季环比终值 4.3%（日历前值，可能含修订）",
+      "forecast": [
+        {
+          "label": "华尔街见闻预期快照",
+          "text": "三季度实际GDP年化季环比终值 4.3%",
+          "as_of": "2026-12-22T12:43+08:00",
+          "url": "https://wallstreetcn.com/calendar/US101000/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
     },
     {
       "id": "us_pce",
@@ -336,6 +685,12 @@
           "text": "总 PCE 环比约 0.0%，核心约 +0.2%。不是已确认的市场共识。",
           "as_of": "12/10",
           "url": "https://www.marketwatch.com/livecoverage/cpi-report-today-november-inflation-fed-rates-live-updates/card/fed-s-preferred-pce-index-expected-to-show-muted-inflation-zTnakFhpWt3HN1pJSNPC"
+        },
+        {
+          "label": "华尔街见闻预期快照",
+          "text": "11月PCE物价指数同比 3.7%；11月PCE物价指数环比 0%；11月核心PCE物价指数同比 3.3%；11月核心PCE物价指数环比 0.2%",
+          "as_of": "2026-12-22T12:43+08:00",
+          "url": "https://wallstreetcn.com/calendar/US111033/overview"
         }
       ],
       "sources": [
@@ -346,10 +701,240 @@
         {
           "label": "美国经济分析局10月数据",
           "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111033/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111046/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111034/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111047/overview"
         }
       ],
       "date_kind": "official",
       "conclusion": "早期估计核心 PCE 环比涨 0.2%，尚未形成可核实共识。"
+    },
+    {
+      "id": "us_claims",
+      "date": "2026-12-24",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "jp_tokyo_cpi",
+      "date": "2026-12-25",
+      "time": "07:30",
+      "region": "JP",
+      "category": "data",
+      "title": "日本东京 CPI",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111740/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111741/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111739/overview"
+        }
+      ],
+      "previous": "12月东京CPI(除生鲜食品)同比 2.9%；12月东京CPI(除生鲜食品及能源)同比 2.5%；12月东京CPI同比 2.8%（日历前值，可能含修订）",
+      "forecast": [
+        {
+          "label": "华尔街见闻预期快照",
+          "text": "12月东京CPI(除生鲜食品)同比 3.2%；12月东京CPI(除生鲜食品及能源)同比 2.7%；12月东京CPI同比 3.1%",
+          "as_of": "2026-12-22T12:43+08:00",
+          "url": "https://wallstreetcn.com/calendar/JP111740/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "cn_pmi",
+      "date": "2026-12-31",
+      "time": "09:30",
+      "region": "CN",
+      "category": "data",
+      "title": "中国官方制造业 PMI",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN151359/overview"
+        }
+      ],
+      "previous": "官方制造业PMI 49.4（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "us_claims",
+      "date": "2026-12-31",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "cn_caixin",
+      "date": "2027-01-04",
+      "time": "09:45",
+      "region": "CN",
+      "category": "data",
+      "title": "中国财新/民间制造业 PMI",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN151371/overview"
+        }
+      ],
+      "previous": "RatingDog制造业PMI 51.6（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "us_ism",
+      "date": "2027-01-05",
+      "time": "23:00",
+      "region": "US",
+      "category": "data",
+      "title": "美国 ISM PMI",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US151132/overview"
+        }
+      ],
+      "previous": "12月ISM制造业指数 55.4（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "eu_cpi",
+      "date": "2027-01-06",
+      "time": "18:00",
+      "region": "EU",
+      "category": "data",
+      "title": "欧元区 CPI",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111955/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111951/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111960/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "cn_cpi",
+      "date": "2027-01-07",
+      "time": "12:02",
+      "region": "CN",
+      "category": "data",
+      "title": "中国 CPI / PPI",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN111275/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN111291/overview"
+        }
+      ],
+      "previous": "12月CPI同比 0.6%；12月PPI同比 5.3%（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "us_claims",
+      "date": "2027-01-07",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "us_ism",
+      "date": "2027-01-07",
+      "time": "23:00",
+      "region": "US",
+      "category": "data",
+      "title": "美国 ISM PMI",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US151138/overview"
+        }
+      ],
+      "previous": "12月ISM非制造业指数 55.8（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
     },
     {
       "id": "us_nfp",
@@ -363,10 +948,81 @@
         {
           "label": "美国劳工统计局日程",
           "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121050/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121058/overview"
         }
       ],
       "date_kind": "official",
-      "conclusion": "12 月就业报告将公布，暂无可核实的市场共识。"
+      "conclusion": "12 月就业报告将公布，暂无可核实的市场共识。",
+      "previous": "失业率 4%；非农就业人口变动(万人) -0.6万人（日历前值，可能含修订）"
+    },
+    {
+      "id": "cn_credit",
+      "date": "2027-01-09",
+      "time": "12:02",
+      "region": "CN",
+      "category": "data",
+      "title": "中国社融 / M1 / M2",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN191441/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN191442/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131335/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131334/overview"
+        }
+      ],
+      "previous": "12月M1货币供应同比 4.2%；12月M2货币供应同比 7.1%；1至12月新增人民币贷款(亿人民币) 116400亿人民币；1至12月社会融资规模增量(亿人民币) 302100亿人民币（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "cn_trade",
+      "date": "2027-01-12",
+      "time": "12:02",
+      "region": "CN",
+      "category": "data",
+      "title": "中国进出口",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131326/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131320/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131327/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN131321/overview"
+        }
+      ],
+      "previous": "12月出口同比(按人民币计) 23.4%；12月出口同比(按美元计) 30.2%；12月进口同比(按人民币计) 34.3%；12月进口同比(按美元计) 41.8%（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
     },
     {
       "id": "us_cpi",
@@ -380,10 +1036,270 @@
         {
           "label": "美国劳工统计局日程",
           "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111017/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111044/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111018/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111045/overview"
         }
       ],
       "date_kind": "official",
-      "conclusion": "这是 1 月议息前的 CPI，暂无可核实的市场共识。"
+      "conclusion": "这是 1 月议息前的 CPI，暂无可核实的市场共识。",
+      "previous": "CPI同比 3.7%；CPI环比 -0.1%；核心CPI同比 2.9%；核心CPI环比 0.2%（日历前值，可能含修订）"
+    },
+    {
+      "id": "us_claims",
+      "date": "2027-01-14",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "us_ppi",
+      "date": "2027-01-14",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国 PPI",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111042/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111048/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111043/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111049/overview"
+        }
+      ],
+      "previous": "PPI同比 5.7%；PPI环比 -0.1%；核心PPI同比 4.9%；核心PPI环比 0.4%（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "uk_gdp",
+      "date": "2027-01-15",
+      "time": "15:00",
+      "region": "GB",
+      "category": "data",
+      "title": "英国 GDP",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK104030/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK104031/overview"
+        }
+      ],
+      "previous": "GDP环比 0%；三个月GDP环比 0.6%（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "us_retail",
+      "date": "2027-01-15",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国零售销售",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US171206/overview"
+        }
+      ],
+      "previous": "零售销售环比 0%（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "eu_cpi",
+      "date": "2027-01-19",
+      "time": "18:00",
+      "region": "EU",
+      "category": "data",
+      "title": "欧元区 CPI",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111955/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111951/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA111960/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "cn_lpr",
+      "date": "2027-01-20",
+      "time": "09:00",
+      "region": "CN",
+      "category": "data",
+      "title": "中国 LPR 报价",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN191480/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN191481/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "uk_cpi",
+      "date": "2027-01-20",
+      "time": "15:00",
+      "region": "GB",
+      "category": "data",
+      "title": "英国 CPI",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK111514/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK111527/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK111515/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK111512/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "us_claims",
+      "date": "2027-01-21",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "jp_cpi",
+      "date": "2027-01-22",
+      "time": "07:30",
+      "region": "JP",
+      "category": "data",
+      "title": "日本 CPI",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111725/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111726/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111723/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "uk_retail",
+      "date": "2027-01-22",
+      "time": "15:00",
+      "region": "GB",
+      "category": "data",
+      "title": "英国零售销售",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK171654/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK171655/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK171652/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/UK171653/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
     },
     {
       "id": "us_fomc",

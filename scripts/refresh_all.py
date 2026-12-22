@@ -2,7 +2,8 @@
 一键刷新本地宏观数据：
 1. 先运行 fetch_public_snapshot.py 生成 data/public_snapshot.json（含 GC001）
 2. 再运行 fetch_bull_liquidity.py 生成 data/bull_liquidity.json
-3. 可选传 --push 自动提交并推送 data/*.json 到 GitHub
+3. 刷新宏观事件日历并保留可核实的结果
+4. 可选传 --push 自动提交并推送 data/*.json 到 GitHub
 
 用法：
     python scripts/refresh_all.py
@@ -29,7 +30,7 @@ def run_step(script_name: str) -> None:
 def git_push() -> None:
     print("\n=== 提交并推送 data/*.json ===")
     subprocess.run(
-        ["git", "add", "data/public_snapshot.json", "data/bull_liquidity.json", "data/meta.json", "frontend/src/data/fedPolicyHistory.json"],
+        ["git", "add", "data/public_snapshot.json", "data/bull_liquidity.json", "data/meta.json", "frontend/src/data/fedPolicyHistory.json", "data/macro_events.json"],
         cwd=ROOT,
         check=True,
     )
@@ -55,6 +56,10 @@ def main() -> None:
     parser.add_argument("--push", action="store_true", help="刷新后自动 git commit & push")
     args = parser.parse_args()
 
+    try:
+        run_step("fetch_macro_calendar.py")
+    except subprocess.CalledProcessError:
+        print("WARNING: macro calendar unavailable; keeping the previous snapshot.", file=sys.stderr)
     run_step("fetch_public_snapshot.py")
     run_step("fetch_bull_liquidity.py")
     try:

@@ -1,0 +1,416 @@
+{
+  "as_of": "2026-12-11T00:10:00+08:00",
+  "events": [
+    {
+      "id": "cn_cpi",
+      "date": "2026-12-09",
+      "time": "09:30",
+      "region": "CN",
+      "category": "data",
+      "title": "中国11月 CPI / PPI",
+      "impact": "高",
+      "actual": "CPI 同比 +0.6%；PPI 同比 +5.3%。",
+      "previous": "CPI 同比 +0.7%；PPI 同比 +5.7%。",
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html"
+        }
+      ],
+      "date_kind": "reported",
+      "conclusion": "CPI 和 PPI 同比均为正，但涨幅较上月收窄。"
+    },
+    {
+      "id": "us_fomc",
+      "date": "2026-12-10",
+      "time": "03:00",
+      "region": "US",
+      "category": "rate",
+      "title": "美联储 FOMC 议息决议（含点阵图）",
+      "impact": "高",
+      "local_date": "2026-12-09",
+      "previous": "目标区间 3.75%–4.00%。",
+      "forecast": [
+        {
+          "label": "机构会前预测",
+          "text": "U.S. Bank Economics 预计加息 25 个基点。",
+          "as_of": "12/04",
+          "url": "https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-04-26.pdf"
+        }
+      ],
+      "actual": "一致通过加息 25 个基点至 4.00%–4.25%；2027 年末利率点阵图中值由 4.1% 上调至 4.6%。",
+      "reaction": "美东 12/09：标普 500 决议后盘中一度跌约 1.4%，收盘 +0.01%；纳指收盘 +0.16%。",
+      "sources": [
+        {
+          "label": "美联储决议",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+        },
+        {
+          "label": "美联储经济预测",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+        },
+        {
+          "label": "美联社收盘报道",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-462bbf048c25bf89daa57e629a7ef3ca"
+        }
+      ],
+      "date_kind": "reported",
+      "conclusion": "加息 25 个基点，明年利率预期上调；标普 500 先跌后收平。",
+      "comparison_evidence": {
+        "initial": {
+          "series": "us_fed_funds_target_upper",
+          "period": "2026-12-09",
+          "unit": "%",
+          "kind": "initial_release",
+          "metric": "联邦基金利率目标上限",
+          "value": 4.25,
+          "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+        },
+        "consensus": {
+          "series": "us_fed_funds_target_upper",
+          "period": "2026-12-09",
+          "unit": "%",
+          "kind": "market_consensus",
+          "value": 4.25,
+          "as_of": "2026-12-04T00:00:00-05:00",
+          "as_of_precision": "date",
+          "source_label": "SMBC 周报所载市场中位数",
+          "as_of_label": "2026-12-04（美东日期）",
+          "source_url": "https://www.smbcgroup.com/americas/getmedia/4c98246b-9e55-4711-9c39-88b6c08d10db/US%20Rates%20Weekly%2020261204.pdf#page=6"
+        }
+      }
+    },
+    {
+      "id": "cn_cewc",
+      "date": "2026-12-10",
+      "time": "18:10",
+      "region": "CN",
+      "category": "policy",
+      "title": "中央经济工作会议通稿",
+      "impact": "高",
+      "actual": "部署 2027 年经济工作，继续实施更加积极的财政政策和适度宽松的货币政策，着力扩大内需。通稿未公布降准降息日期或幅度。",
+      "reaction": "通稿在 A 股收盘后发布；当日上证 +0.49%、深证成指 +1.20%、创业板指 +1.52%，不能算作通稿发布后的反应。",
+      "sources": [
+        {
+          "label": "新华社会议通稿",
+          "url": "https://www.news.cn/politics/20261210/4f661a9b1f3f428595737c75a5cbffda/c.html"
+        },
+        {
+          "label": "新华财经 A 股收盘",
+          "url": "https://www.cnfin.com/yw-lb/detail/20261210/4507238_1.html"
+        }
+      ],
+      "date_kind": "reported",
+      "conclusion": "财政继续发力、货币保持适度宽松；通稿未给出降息时点。"
+    },
+    {
+      "id": "us_cpi",
+      "date": "2026-12-10",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国11月 CPI",
+      "impact": "高",
+      "previous": "前月总 CPI 环比 +0.4%；核心环比 +0.3%。",
+      "forecast": [
+        {
+          "label": "路透调查",
+          "text": "总 CPI 环比 −0.1%。",
+          "as_of": "12/10",
+          "url": "https://www.reuters.com/markets/us/view-soft-inflation-report-does-little-reduce-inflation-concerns-2026-12-10/"
+        }
+      ],
+      "actual": "总 CPI 环比 −0.1%、同比 +3.7%；核心环比 +0.2%、同比 +2.9%。",
+      "reaction": "美东 12/10 早盘快照：2 年期美债收益率升约 6 个基点至 4.84%，10 年期上升约 3 个基点至 4.97%，不是收盘数据。",
+      "sources": [
+        {
+          "label": "美国劳工统计局 CPI",
+          "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+        },
+        {
+          "label": "路透市场反应",
+          "url": "https://www.reuters.com/markets/us/view-soft-inflation-report-does-little-reduce-inflation-concerns-2026-12-10/"
+        }
+      ],
+      "date_kind": "reported",
+      "conclusion": "总 CPI 环比回落，但核心仍涨，美债收益率早盘反升。",
+      "comparison_evidence": {
+        "initial": {
+          "series": "us_cpi_headline_yoy",
+          "period": "2026-11",
+          "unit": "%",
+          "kind": "initial_release",
+          "metric": "总 CPI 同比",
+          "value": 3.7,
+          "source_url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+        },
+        "consensus": {
+          "series": "us_cpi_headline_yoy",
+          "period": "2026-11",
+          "unit": "%",
+          "kind": "market_consensus",
+          "value": 3.8,
+          "as_of": "2026-12-04T00:00:00-05:00",
+          "as_of_precision": "date",
+          "source_label": "SMBC 周报所载市场中位数",
+          "as_of_label": "2026-12-04（美东日期）",
+          "source_url": "https://www.smbcgroup.com/americas/getmedia/4c98246b-9e55-4711-9c39-88b6c08d10db/US%20Rates%20Weekly%2020261204.pdf#page=6"
+        }
+      }
+    },
+    {
+      "id": "cn_activity",
+      "date": "2026-12-15",
+      "time": "10:00",
+      "region": "CN",
+      "category": "data",
+      "title": "中国11月工业、零售与投资数据",
+      "impact": "高",
+      "previous": "10 月工业增加值同比 +4.8%，社零同比 +0.4%。",
+      "sources": [
+        {
+          "label": "国家统计局发布日程",
+          "url": "https://www.stats.gov.cn/sj/fbrc/bnxxfb/"
+        },
+        {
+          "label": "国家统计局10月数据",
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965844.html"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "10 月工业增速高于零售；11 月暂无可核实共识。"
+    },
+    {
+      "id": "us_ppi",
+      "date": "2026-12-15",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国11月 PPI",
+      "impact": "中",
+      "sources": [
+        {
+          "label": "美国劳工统计局日程",
+          "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "生产端通胀将公布，暂无可核实的市场共识。"
+    },
+    {
+      "id": "uk_cpi",
+      "date": "2026-12-16",
+      "time": "15:00",
+      "region": "GB",
+      "category": "data",
+      "title": "英国11月 CPI",
+      "impact": "高",
+      "previous": "10 月 CPI 同比 +3.6%。",
+      "sources": [
+        {
+          "label": "英国国家统计局日程",
+          "url": "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026timeseries"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "英国通胀将在议息前一天公布，暂无可核实共识。"
+    },
+    {
+      "id": "us_retail",
+      "date": "2026-12-16",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国11月零售销售",
+      "impact": "中",
+      "previous": "10 月零售销售环比 +0.2%。",
+      "sources": [
+        {
+          "label": "美国人口普查局日程",
+          "url": "https://www.census.gov/retail/release_schedule.html"
+        },
+        {
+          "label": "美国人口普查局10月数据",
+          "url": "https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "前值环比增长 0.2%，这次暂无可核实共识。"
+    },
+    {
+      "id": "uk_boe",
+      "date": "2026-12-17",
+      "time": "20:00",
+      "region": "GB",
+      "category": "rate",
+      "title": "英国央行 BOE 议息决议",
+      "impact": "高",
+      "previous": "银行利率 4.00%。",
+      "forecast": [
+        {
+          "label": "路透经济学家调查",
+          "text": "30/56 预期维持 4.00%，26/56 预期加息 25 个基点。",
+          "as_of": "12/08–12/10",
+          "url": "https://www.reuters.com/world/boe-hold-rates-400-december-17-says-narrow-majority-economists-2026-12-10/"
+        },
+        {
+          "label": "利率市场定价",
+          "text": "路透援引 Barclays：加息概率接近 90%。",
+          "as_of": "12/10",
+          "url": "https://www.reuters.com/world/boe-hold-rates-400-december-17-says-narrow-majority-economists-2026-12-10/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "英国央行日程",
+          "url": "https://www.bankofengland.co.uk/events/upcoming-events"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "调查略偏向维持利率，市场定价却明显偏向加息。"
+    },
+    {
+      "id": "eu_ecb",
+      "date": "2026-12-17",
+      "time": "21:15",
+      "region": "EU",
+      "category": "rate",
+      "title": "欧洲央行 ECB 议息决议",
+      "impact": "高",
+      "previous": "存款机制利率 2.50%。",
+      "forecast": [
+        {
+          "label": "路透经济学家调查",
+          "text": "73/73 预计加息 25 个基点至 2.75%。",
+          "as_of": "12/07–12/09",
+          "url": "https://www.reuters.com/world/ecb-hike-rates-december-17-again-next-quarter-economists-say-2026-12-09/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "欧洲央行日程",
+          "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "受访经济学家一致预期加息 25 个基点至 2.75%。"
+    },
+    {
+      "id": "jp_boj",
+      "date": "2026-12-18",
+      "time": null,
+      "region": "JP",
+      "category": "rate",
+      "title": "日本央行 BOJ 议息决议",
+      "impact": "高",
+      "previous": "政策利率 1.25%。",
+      "forecast": [
+        {
+          "label": "路透经济学家调查",
+          "text": "70/70 预计加息 25 个基点至 1.50%。",
+          "as_of": "12/01–12/09",
+          "url": "https://www.reuters.com/world/boj-raise-rates-december-twice-more-reach-2-next-year-2026-12-09/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本央行日程",
+          "url": "https://www.boj.or.jp/en/about/calendar/index.htm"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "受访经济学家一致预期加息 25 个基点至 1.50%。"
+    },
+    {
+      "id": "us_pce",
+      "date": "2026-12-23",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国11月 PCE 通胀",
+      "impact": "高",
+      "previous": "10 月核心 PCE 环比 +0.3%、同比 +3.3%。",
+      "forecast": [
+        {
+          "label": "媒体报道的早期估计",
+          "text": "总 PCE 环比约 0.0%，核心约 +0.2%。不是已确认的市场共识。",
+          "as_of": "12/10",
+          "url": "https://www.marketwatch.com/livecoverage/cpi-report-today-november-inflation-fed-rates-live-updates/card/fed-s-preferred-pce-index-expected-to-show-muted-inflation-zTnakFhpWt3HN1pJSNPC"
+        }
+      ],
+      "sources": [
+        {
+          "label": "美国经济分析局日程",
+          "url": "https://www.bea.gov/news/schedule"
+        },
+        {
+          "label": "美国经济分析局10月数据",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "早期估计核心 PCE 环比涨 0.2%，尚未形成可核实共识。"
+    },
+    {
+      "id": "us_nfp",
+      "date": "2027-01-08",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国12月非农就业",
+      "impact": "高",
+      "sources": [
+        {
+          "label": "美国劳工统计局日程",
+          "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "12 月就业报告将公布，暂无可核实的市场共识。"
+    },
+    {
+      "id": "us_cpi",
+      "date": "2027-01-13",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国12月 CPI",
+      "impact": "高",
+      "sources": [
+        {
+          "label": "美国劳工统计局日程",
+          "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "这是 1 月议息前的 CPI，暂无可核实的市场共识。"
+    },
+    {
+      "id": "us_fomc",
+      "date": "2027-01-28",
+      "time": "03:00",
+      "region": "US",
+      "category": "rate",
+      "title": "美联储 FOMC 1月议息决议",
+      "impact": "高",
+      "local_date": "2027-01-27",
+      "previous": "12 月目标区间 4.00%–4.25%。",
+      "forecast": [
+        {
+          "label": "CME FedWatch 期货定价",
+          "text": "再加息 25 个基点至 4.25%–4.50% 的概率约 78.1%；这是当时定价，不是联储预测。",
+          "as_of": "12/10 22:21（北京时间）",
+          "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-digest-fed-hawkish-outlook-cpi-costco/card/fed-funds-futures-point-to-slightly-stronger-chance-of-another-rate-hike-in-january-J7COPbCRVsezmLT7hvTJ"
+        }
+      ],
+      "sources": [
+        {
+          "label": "美联储会议日程",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        }
+      ],
+      "date_kind": "official",
+      "conclusion": "12 月 10 日的期货定价显示，1 月再加息概率约 78%。"
+    }
+  ]
+}

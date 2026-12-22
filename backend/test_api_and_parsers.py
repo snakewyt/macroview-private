@@ -114,6 +114,12 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_calendar_preserves_outcomes_and_consensus(self):
         from datetime import date
+        from pathlib import Path
+        from unittest.mock import patch
+        fixture = Path(__file__).resolve().parent / "fixtures/macro_events_2026_12_11.json"
+        patcher = patch.object(backend_main, "CALENDAR_FILE", str(fixture))
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
         body = backend_main.build_calendar_payload(date(2026, 12, 11), days=49)
         self.assertEqual(body["calendar_timezone"], "Asia/Shanghai")
@@ -136,6 +142,12 @@ class ApiRouteTests(unittest.TestCase):
 
     def test_calendar_same_day_outcomes_and_unfilled_results(self):
         from datetime import date
+        from pathlib import Path
+        from unittest.mock import patch
+        fixture = Path(__file__).resolve().parent / "fixtures/macro_events_2026_12_11.json"
+        patcher = patch.object(backend_main, "CALENDAR_FILE", str(fixture))
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
         same_day = backend_main.build_calendar_payload(date(2026, 12, 10))
         self.assertIn("us_cpi", [e["id"] for e in same_day["recent_events"]])
