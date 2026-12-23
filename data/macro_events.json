@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-23T00:22:32+08:00",
+  "as_of": "2026-12-24T00:30:25+08:00",
   "events": [
     {
       "id": "jp_gdp",
@@ -998,7 +998,7 @@
       "category": "data",
       "title": "美国三季度 GDP 第三次估计",
       "impact": "高",
-      "date_kind": "official",
+      "date_kind": "reported",
       "sources": [
         {
           "label": "BEA日程",
@@ -1024,7 +1024,9 @@
           "url": "https://wallstreetcn.com/calendar/US101000/overview"
         }
       ],
-      "conclusion": "市场预计年化季增4.3%不变；与PCE同刻公布，不能孤立归因市场反应。"
+      "conclusion": "日历转录结果：三季度实际GDP年化季环比终值 4.3%。首次公布口径及市场反应尚未独立核实。",
+      "actual": "三季度实际GDP年化季环比终值 4.3%",
+      "calendar_provider": "wallstreetcn"
     },
     {
       "id": "us_pce",
@@ -1081,8 +1083,10 @@
           "url": "https://wallstreetcn.com/calendar/US111047/overview"
         }
       ],
-      "date_kind": "official",
-      "conclusion": "核心PCE环比预期+0.2%；同比预测3.3%–3.4%，仍高于2%目标。"
+      "date_kind": "reported",
+      "conclusion": "日历转录结果：11月PCE物价指数同比 3.8%；11月PCE物价指数环比 0.1%；11月核心PCE物价指数同比 3.41%；11月核心PCE物价指数环比 0.2%。首次公布口径及市场反应尚未独立核实。",
+      "actual": "11月PCE物价指数同比 3.8%；11月PCE物价指数环比 0.1%；11月核心PCE物价指数同比 3.41%；11月核心PCE物价指数环比 0.2%",
+      "calendar_provider": "wallstreetcn"
     },
     {
       "id": "us_claims",
