@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24T00:30:25+08:00",
+  "as_of": "2026-12-25T00:22:48+08:00",
   "events": [
     {
       "id": "jp_gdp",
@@ -965,6 +965,24 @@
       }
     },
     {
+      "id": "us_claims",
+      "date": "2026-12-23",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "conclusion": "尚未取得可核实结果。"
+    },
+    {
       "id": "us_durable",
       "date": "2026-12-23",
       "time": "21:30",
@@ -1009,7 +1027,7 @@
           "url": "https://wallstreetcn.com/calendar/US101000/overview"
         }
       ],
-      "previous": "第二次估计：年化季环比 +4.3%。",
+      "previous": "三季度实际GDP年化季环比终值 4.3%（日历前值，可能含修订）",
       "forecast": [
         {
           "label": "U.S. Bank周报所载市场共识",
@@ -1036,7 +1054,7 @@
       "category": "data",
       "title": "美国11月 PCE 通胀",
       "impact": "高",
-      "previous": "10 月核心 PCE 环比 +0.3%、同比 +3.3%。",
+      "previous": "11月PCE物价指数同比 3.8%；11月PCE物价指数环比 0.3%；11月核心PCE物价指数同比 3.3%；11月核心PCE物价指数环比 0.3%（日历前值，可能含修订）",
       "forecast": [
         {
           "label": "U.S. Bank周报所载市场共识",
