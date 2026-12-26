@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T00:28:06",
+  "updated_at": "2026-12-26T23:39:30",
   "china_core": {
     "cn_pmi_official": {
       "value": 49.4,
@@ -7917,10 +7917,10 @@
   },
   "fx_liquidity": {
     "dxy_idx": {
-      "value": 106.15,
+      "value": 105.96,
       "date": "2026-12-25",
       "source": "东方财富",
-      "as_of": "2026-12-25T11:00:31-05:00"
+      "as_of": "2026-12-25T16:58:32-05:00"
     },
     "usd_cnh": {
       "value": 6.6801,
