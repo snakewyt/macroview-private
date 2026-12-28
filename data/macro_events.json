@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-26T00:28:05+08:00",
+  "as_of": "2026-12-29T03:57:55+08:00",
   "events": [
     {
       "id": "jp_gdp",
@@ -1963,6 +1963,24 @@
       ],
       "date_kind": "official",
       "conclusion": "在1月议息决议之后公布；本期共识及11月实际尚未可用。"
+    },
+    {
+      "id": "jp_tokyo_cpi",
+      "date": "2027-01-29",
+      "time": "07:30",
+      "region": "JP",
+      "category": "data",
+      "title": "日本东京 CPI",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111739/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
     }
   ]
 }
