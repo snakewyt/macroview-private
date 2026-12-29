@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-29T03:57:55+08:00",
+  "as_of": "2026-12-30T01:08:03+08:00",
   "events": [
     {
       "id": "jp_gdp",
@@ -1274,8 +1274,8 @@
       "forecast": [
         {
           "label": "华尔街见闻预期快照",
-          "text": "12月ISM制造业指数 55",
-          "as_of": "2026-12-26T00:28+08:00",
+          "text": "12月ISM制造业指数 55.1",
+          "as_of": "2026-12-30T01:08+08:00",
           "url": "https://wallstreetcn.com/calendar/US151132/overview"
         }
       ]
@@ -1333,29 +1333,6 @@
       ]
     },
     {
-      "id": "cn_cpi",
-      "date": "2027-01-07",
-      "time": "12:02",
-      "region": "CN",
-      "category": "data",
-      "title": "中国 CPI / PPI",
-      "impact": "高",
-      "date_kind": "estimated",
-      "calendar_provider": "wallstreetcn",
-      "sources": [
-        {
-          "label": "华尔街见闻财经日历",
-          "url": "https://wallstreetcn.com/calendar/CN111275/overview"
-        },
-        {
-          "label": "华尔街见闻财经日历",
-          "url": "https://wallstreetcn.com/calendar/CN111291/overview"
-        }
-      ],
-      "previous": "12月CPI同比 0.6%；12月PPI同比 5.3%（日历前值，可能含修订）",
-      "conclusion": "财经日历排期，待官方确认。"
-    },
-    {
       "id": "us_claims",
       "date": "2027-01-07",
       "time": "21:30",
@@ -1394,8 +1371,8 @@
       "forecast": [
         {
           "label": "华尔街见闻预期快照",
-          "text": "12月ISM非制造业指数 55.1",
-          "as_of": "2026-12-26T00:28+08:00",
+          "text": "12月ISM非制造业指数 55.2",
+          "as_of": "2026-12-30T01:08+08:00",
           "url": "https://wallstreetcn.com/calendar/US151138/overview"
         }
       ]
@@ -1436,11 +1413,34 @@
       "forecast": [
         {
           "label": "华尔街见闻预期快照",
-          "text": "失业率 4.1%",
-          "as_of": "2026-12-26T00:28+08:00",
+          "text": "12月非农就业人口变动(万人) 7万人；失业率 4.1%",
+          "as_of": "2026-12-30T01:08+08:00",
           "url": "https://wallstreetcn.com/calendar/US121058/overview"
         }
       ]
+    },
+    {
+      "id": "cn_cpi",
+      "date": "2027-01-09",
+      "time": "09:30",
+      "region": "CN",
+      "category": "data",
+      "title": "中国 CPI / PPI",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN111275/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN111291/overview"
+        }
+      ],
+      "previous": "12月CPI同比 0.6%；12月PPI同比 5.3%（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
     },
     {
       "id": "cn_credit",
@@ -1674,7 +1674,7 @@
     {
       "id": "cn_activity",
       "date": "2027-01-18",
-      "time": "12:02",
+      "time": "10:00",
       "region": "CN",
       "category": "data",
       "title": "中国工业、零售与投资",
@@ -1709,7 +1709,7 @@
     {
       "id": "cn_gdp",
       "date": "2027-01-18",
-      "time": "12:02",
+      "time": "10:00",
       "region": "CN",
       "category": "data",
       "title": "中国 GDP",
@@ -1931,6 +1931,24 @@
       "conclusion": "市场12月22日定价1月加息概率超80%；后续可受PCE与就业、CPI数据改变。"
     },
     {
+      "id": "us_claims",
+      "date": "2027-01-28",
+      "time": "21:30",
+      "region": "US",
+      "category": "data",
+      "title": "美国初请失业金",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US121055/overview"
+        }
+      ],
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
       "id": "us_gdp",
       "date": "2027-01-28",
       "time": "21:30",
@@ -1942,10 +1960,15 @@
         {
           "label": "BEA 2027官方日程",
           "url": "https://www.bea.gov/news/schedule/next-year"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US101000/overview"
         }
       ],
       "date_kind": "official",
-      "conclusion": "首次公布四季度增长，暂无可核实市场共识。"
+      "conclusion": "首次公布四季度增长，暂无可核实市场共识。",
+      "previous": "四季度实际GDP年化季环比初值 4.3%（日历前值，可能含修订）"
     },
     {
       "id": "us_pce",
@@ -1959,10 +1982,27 @@
         {
           "label": "BEA 2027官方日程",
           "url": "https://www.bea.gov/news/schedule/next-year"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111033/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111046/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111034/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/US111047/overview"
         }
       ],
       "date_kind": "official",
-      "conclusion": "在1月议息决议之后公布；本期共识及11月实际尚未可用。"
+      "conclusion": "在1月议息决议之后公布；本期共识及11月实际尚未可用。",
+      "previous": "12月PCE物价指数同比 3.8%；12月PCE物价指数环比 0.1%；12月核心PCE物价指数同比 3.4%；12月核心PCE物价指数环比 0.2%（日历前值，可能含修订）"
     },
     {
       "id": "jp_tokyo_cpi",
@@ -1978,8 +2018,40 @@
         {
           "label": "华尔街见闻财经日历",
           "url": "https://wallstreetcn.com/calendar/JP111739/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111740/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/JP111741/overview"
         }
       ],
+      "conclusion": "财经日历排期，待官方确认。",
+      "previous": "1月东京CPI(除生鲜食品)同比 3.1%；1月东京CPI(除生鲜食品及能源)同比 2.6%；东京CPI同比 3.1%（日历前值，可能含修订）"
+    },
+    {
+      "id": "eu_gdp",
+      "date": "2027-01-29",
+      "time": "18:00",
+      "region": "EU",
+      "category": "data",
+      "title": "欧元区 GDP",
+      "impact": "中",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA101916/overview"
+        },
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/EA101917/overview"
+        }
+      ],
+      "previous": "四季度GDP同比初值 1.3%；四季度GDP季环比初值 0.4%（日历前值，可能含修订）",
       "conclusion": "财经日历排期，待官方确认。"
     }
   ]
