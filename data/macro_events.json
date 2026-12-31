@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-30T01:08:03+08:00",
+  "as_of": "2027-01-01T01:06:39+08:00",
   "events": [
     {
       "id": "jp_gdp",
@@ -1189,7 +1189,7 @@
       "category": "data",
       "title": "中国12月官方制造业 PMI",
       "impact": "高",
-      "date_kind": "official",
+      "date_kind": "reported",
       "sources": [
         {
           "label": "国家统计局官方日程",
@@ -1205,7 +1205,9 @@
         }
       ],
       "previous": "11月49.4。",
-      "conclusion": "11月制造业仍在收缩区间；目前暂无可核实的12月调查共识。"
+      "conclusion": "日历转录结果：12月官方制造业PMI 49.5。首次公布口径及市场反应尚未独立核实。",
+      "actual": "12月官方制造业PMI 49.5",
+      "calendar_provider": "wallstreetcn"
     },
     {
       "id": "us_claims",
@@ -1215,7 +1217,7 @@
       "category": "data",
       "title": "美国初请失业金",
       "impact": "高",
-      "date_kind": "estimated",
+      "date_kind": "reported",
       "calendar_provider": "wallstreetcn",
       "sources": [
         {
@@ -1223,8 +1225,8 @@
           "url": "https://wallstreetcn.com/calendar/US121055/overview"
         }
       ],
-      "conclusion": "财经日历排期，待官方确认。",
-      "previous": "首次申请失业救济人数(万人) 18.1万人（日历前值，可能含修订）",
+      "conclusion": "日历转录结果：12月26日当周首次申请失业救济人数(万人) 18.8万人。首次公布口径及市场反应尚未独立核实。",
+      "previous": "12月26日当周首次申请失业救济人数(万人) 18.1万人（日历前值，可能含修订）",
       "forecast": [
         {
           "label": "华尔街见闻预期快照",
@@ -1232,7 +1234,8 @@
           "as_of": "2026-12-26T00:28+08:00",
           "url": "https://wallstreetcn.com/calendar/US121055/overview"
         }
-      ]
+      ],
+      "actual": "12月26日当周首次申请失业救济人数(万人) 18.8万人"
     },
     {
       "id": "cn_caixin",
@@ -1250,7 +1253,7 @@
           "url": "https://wallstreetcn.com/calendar/CN151371/overview"
         }
       ],
-      "previous": "RatingDog制造业PMI 51.6（日历前值，可能含修订）",
+      "previous": "12月RatingDog制造业PMI 51.6（日历前值，可能含修订）",
       "conclusion": "财经日历排期，待官方确认。"
     },
     {
@@ -1274,8 +1277,8 @@
       "forecast": [
         {
           "label": "华尔街见闻预期快照",
-          "text": "12月ISM制造业指数 55.1",
-          "as_of": "2026-12-30T01:08+08:00",
+          "text": "12月ISM制造业指数 55.2",
+          "as_of": "2027-01-01T01:06+08:00",
           "url": "https://wallstreetcn.com/calendar/US151132/overview"
         }
       ]
@@ -1322,12 +1325,12 @@
         }
       ],
       "conclusion": "财经日历排期，待官方确认。",
-      "previous": "核心调和CPI同比 2.4%；调和CPI同比 3.7%；调和CPI环比 -0.6%（日历前值，可能含修订）",
+      "previous": "12月核心调和CPI同比初值 2.4%；12月调和CPI同比初值 3.7%；12月调和CPI环比初值 -0.6%（日历前值，可能含修订）",
       "forecast": [
         {
           "label": "华尔街见闻预期快照",
-          "text": "核心调和CPI同比 2.5%；调和CPI同比 3.7%；调和CPI环比 0.2%",
-          "as_of": "2026-12-26T00:28+08:00",
+          "text": "12月核心调和CPI同比初值 2.5%；12月调和CPI同比初值 3.7%；12月调和CPI环比初值 0.2%",
+          "as_of": "2027-01-01T01:06+08:00",
           "url": "https://wallstreetcn.com/calendar/EA111955/overview"
         }
       ]
@@ -1413,9 +1416,9 @@
       "forecast": [
         {
           "label": "华尔街见闻预期快照",
-          "text": "12月非农就业人口变动(万人) 7万人；失业率 4.1%",
-          "as_of": "2026-12-30T01:08+08:00",
-          "url": "https://wallstreetcn.com/calendar/US121058/overview"
+          "text": "12月失业率 4.1%；12月非农就业人口变动(万人) 7.3万人",
+          "as_of": "2027-01-01T01:06+08:00",
+          "url": "https://wallstreetcn.com/calendar/US121050/overview"
         }
       ]
     },
@@ -1649,7 +1652,7 @@
           "url": "https://wallstreetcn.com/calendar/UK104031/overview"
         }
       ],
-      "previous": "GDP环比 0%；三个月GDP环比 0.6%（日历前值，可能含修订）",
+      "previous": "11月GDP环比 0%；11月三个月GDP环比 0.6%（日历前值，可能含修订）",
       "conclusion": "财经日历排期，待官方确认。"
     },
     {
@@ -1668,7 +1671,7 @@
           "url": "https://wallstreetcn.com/calendar/US171206/overview"
         }
       ],
-      "previous": "零售销售环比 0%（日历前值，可能含修订）",
+      "previous": "12月零售销售环比 0%（日历前值，可能含修订）",
       "conclusion": "财经日历排期，待官方确认。"
     },
     {
@@ -1776,7 +1779,7 @@
         }
       ],
       "conclusion": "财经日历排期，待官方确认。",
-      "previous": "一年期贷款市场报价利率(LPR) 3%；五年期贷款市场报价利率(LPR) 3.5%（日历前值，可能含修订）"
+      "previous": "1月一年期贷款市场报价利率(LPR) 3%；1月五年期贷款市场报价利率(LPR) 3.5%（日历前值，可能含修订）"
     },
     {
       "id": "uk_cpi",
@@ -1807,7 +1810,7 @@
         }
       ],
       "conclusion": "财经日历排期，待官方确认。",
-      "previous": "CPI同比 3.6%；CPI环比 -0.3%；核心CPI同比 2.8%；调和CPI同比 3.6%（日历前值，可能含修订）"
+      "previous": "12月CPI同比 3.6%；12月CPI环比 -0.3%；12月核心CPI同比 2.8%；12月调和CPI同比 3.6%（日历前值，可能含修订）"
     },
     {
       "id": "us_claims",
@@ -1852,7 +1855,7 @@
         }
       ],
       "conclusion": "财经日历排期，待官方确认。",
-      "previous": "CPI(除生鲜食品)同比 2.6%；CPI(除生鲜食品及能源)同比 2.2%；CPI同比 2.5%（日历前值，可能含修订）"
+      "previous": "12月CPI(除生鲜食品)同比 2.6%；12月CPI(除生鲜食品及能源)同比 2.2%；12月CPI同比 2.5%（日历前值，可能含修订）"
     },
     {
       "id": "uk_retail",
@@ -1883,7 +1886,7 @@
         }
       ],
       "conclusion": "财经日历排期，待官方确认。",
-      "previous": "核心零售销售同比 2.9%；核心零售销售环比 0.1%；零售销售同比 2.7%；零售销售环比 0.3%（日历前值，可能含修订）"
+      "previous": "12月核心零售销售同比 2.9%；12月核心零售销售环比 0.1%；12月零售销售同比 2.7%；12月零售销售环比 0.3%（日历前值，可能含修订）"
     },
     {
       "id": "us_confidence",
@@ -2029,7 +2032,7 @@
         }
       ],
       "conclusion": "财经日历排期，待官方确认。",
-      "previous": "1月东京CPI(除生鲜食品)同比 3.1%；1月东京CPI(除生鲜食品及能源)同比 2.6%；东京CPI同比 3.1%（日历前值，可能含修订）"
+      "previous": "1月东京CPI(除生鲜食品)同比 3.1%；1月东京CPI(除生鲜食品及能源)同比 2.6%；1月东京CPI同比 3.1%（日历前值，可能含修订）"
     },
     {
       "id": "eu_gdp",
@@ -2052,6 +2055,25 @@
         }
       ],
       "previous": "四季度GDP同比初值 1.3%；四季度GDP季环比初值 0.4%（日历前值，可能含修订）",
+      "conclusion": "财经日历排期，待官方确认。"
+    },
+    {
+      "id": "cn_pmi",
+      "date": "2027-01-31",
+      "time": "09:30",
+      "region": "CN",
+      "category": "data",
+      "title": "中国官方制造业 PMI",
+      "impact": "高",
+      "date_kind": "estimated",
+      "calendar_provider": "wallstreetcn",
+      "sources": [
+        {
+          "label": "华尔街见闻财经日历",
+          "url": "https://wallstreetcn.com/calendar/CN151359/overview"
+        }
+      ],
+      "previous": "1月官方制造业PMI 49.5（日历前值，可能含修订）",
       "conclusion": "财经日历排期，待官方确认。"
     }
   ]
