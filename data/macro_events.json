@@ -1,5 +1,5 @@
 {
-  "as_of": "2027-01-01T01:06:39+08:00",
+  "as_of": "2027-01-02T01:16:48+08:00",
   "events": [
     {
       "id": "jp_gdp",
@@ -1204,7 +1204,7 @@
           "url": "https://wallstreetcn.com/calendar/CN151359/overview"
         }
       ],
-      "previous": "11月49.4。",
+      "previous": "12月官方制造业PMI 49.4（日历前值，可能含修订）",
       "conclusion": "日历转录结果：12月官方制造业PMI 49.5。首次公布口径及市场反应尚未独立核实。",
       "actual": "12月官方制造业PMI 49.5",
       "calendar_provider": "wallstreetcn"
